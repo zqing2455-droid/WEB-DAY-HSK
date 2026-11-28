@@ -154,6 +154,61 @@ button{font:inherit;cursor:pointer}
 .polar.mo .dap .hoi{display:none}
 .polar.mo .dap .zh,.polar.mo .dap .py,.polar.mo .dap .vi{display:block}
 
+/* ── 🖼 vận dụng: nhìn tranh đặt câu ── */
+.vd-cong{display:flex;justify-content:center;align-items:center;gap:10px;font:800 21px "Nunito";margin:-2px 0 12px}
+.vd-cong b{font-family:var(--zh);font-size:28px;color:var(--do)}
+.vd-cong .cong{background:#fff;border:2.5px dashed var(--vien);border-radius:999px;padding:4px 22px}
+.vd-tranh{display:flex;justify-content:center;gap:26px}
+.vdt{width:330px;background:#fff;border:0;border-radius:14px;padding:12px 12px 10px;box-shadow:0 6px 16px rgba(70,90,40,.16);display:flex;flex-direction:column;gap:6px;text-align:center;transition:.2s}
+.vdt:hover{transform:translateY(-3px)}
+.vdt img{width:100%;height:196px;object-fit:cover;border-radius:8px}
+.vdt-canh{font-weight:800;font-size:16.5px;color:var(--muc)}
+.vdt-goi{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.vdt-goi .pill{font-size:16px;padding:2px 12px}
+.vdt-dap{min-height:76px;border-top:2px dashed var(--vien);padding-top:6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vdt-dap .zh{font-size:27px;font-weight:700;visibility:hidden}.vdt-dap .py{font-size:15px;visibility:hidden}
+.vdt-dap::before{content:"?";font:900 40px "Nunito";color:var(--vien);position:absolute}
+.vdt{position:relative}.vdt .vdt-dap{position:relative}
+.vdt.mo .vdt-dap .zh,.vdt.mo .vdt-dap .py{visibility:visible}.vdt.mo .vdt-dap::before{display:none}
+.vd-luot{margin:14px auto 0;width:max-content;max-width:100%;background:var(--vang);border-radius:8px;padding:6px 18px;font-weight:800;font-size:15.5px}
+.vd-bon .vdt{width:250px}.vd-bon .vdt img{height:150px}.vd-bon .vdt-dap .zh{font-size:23px}
+/* ── 🎧 nghe chọn đáp án ── */
+.ng{display:grid;grid-template-columns:400px 1fr;gap:28px;height:calc(100% - 84px)}
+.ng-trai{display:flex;flex-direction:column;gap:12px}
+.ng-trai .anh{border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 4px 12px rgba(70,90,40,.15);height:240px;cursor:zoom-in}
+.ng-trai .anh img{width:100%;height:100%;object-fit:cover;display:block}
+.ng-ghi{font-size:15px;line-height:1.45}
+.ng-phai{display:flex;flex-direction:column;gap:16px}
+.ng-cau{background:#fff;border-radius:20px;padding:14px 20px;box-shadow:0 4px 0 rgba(120,150,80,.12)}
+.ng-hoi{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ng-hoi .so{flex:none;width:32px;height:32px;border-radius:50%;background:var(--la);color:#fff;display:grid;place-items:center;font:800 16px "Nunito";align-self:center}
+.ng-hoi .zh{font-size:30px;font-weight:700}.ng-hoi small{flex-basis:100%;padding-left:42px;color:var(--muc-phu);font-size:14.5px}
+.ng-chon{display:flex;gap:12px;margin:10px 0 0 42px;flex-wrap:wrap}
+.ng-chon button{border:2px solid var(--vien);background:var(--la-nhat);border-radius:14px;padding:6px 18px;display:flex;align-items:baseline;gap:8px;transition:.15s}
+.ng-chon button b{font:800 16px "Nunito";color:var(--la-dam)}.ng-chon button .zh{font-size:26px}
+.ng-chon button:hover{border-color:var(--la)}
+.ng-chon button.dung{background:var(--la);border-color:var(--la);color:#fff}.ng-chon button.dung b{color:#fff}
+.ng-chon button.sai{background:#FBE3DF;border-color:#E59A8E;opacity:.7}
+.ng-giai{display:none;margin:8px 0 0 42px;font-size:15px;color:var(--la-dam);font-weight:700}
+.ng-cau.xong .ng-giai{display:block}
+/* ── 🏮 văn hoá ── */
+.vh{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:0;margin:0 10px}
+.vh-o{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:24px;padding:16px 18px;box-shadow:0 4px 0 rgba(120,150,80,.12);min-height:300px}
+.vh-anh{flex:none;width:210px;margin:0;cursor:zoom-in}.vh-anh img{height:170px}
+.vh-ten{font-size:40px;font-weight:700;cursor:pointer;line-height:1.1}.vh-vi{font-weight:800;color:var(--muc-phu);margin:2px 0 6px}
+.vh-o ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.5}
+.vh-giua{text-align:center;font:900 34px "Nunito";color:var(--la)}
+.vh-noi{margin-top:16px;background:#fff;border:2.5px dashed var(--vien);border-radius:22px;padding:10px 22px;display:flex;flex-direction:column;gap:2px}
+.vh-noi>b{color:var(--la-dam);font-size:15px}
+.vh-noi .np-cau .zh{font-size:26px;font-weight:700}
+
+/* ── trang ảnh to sau thẻ từ (tu[].sauThe) ── */
+.at{display:flex;flex-direction:column;align-items:center;gap:8px;height:calc(100% - 96px)}
+.at-anh{flex:1;min-height:0;max-width:100%;object-fit:contain;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(60,80,30,.2);cursor:zoom-in}
+.at-cau{display:flex;gap:14px;flex:none}
+.at-c{display:flex;align-items:baseline;gap:10px;background:#fff;border:2px dashed var(--vien);border-radius:999px;padding:3px 20px}
+.at-c:hover{background:var(--la-nhat)}
+.at-c .zh{font-size:25px;font-weight:700}
+.at-c .py{font-size:15px}
 /* ── mở chương ── */
 .so-tron{width:86px;height:86px;border-radius:50%;background:var(--la);color:#fff;display:grid;place-items:center;font:800 26px "Baloo 2";box-shadow:0 4px 0 var(--la-dam);margin-bottom:10px;line-height:1}
 .so-tron small{font:700 15px var(--zh);display:block;text-align:center}
@@ -267,6 +322,13 @@ button{font:inherit;cursor:pointer}
 .dong .av{width:70px;height:70px;border-radius:50%;margin:0 auto;border:3px solid var(--mau);overflow:hidden;background:#fff;display:grid;place-items:center}
 .dong .av img{width:100%;height:100%;object-fit:cover;object-position:center}
 .dong .av svg{width:44px;height:44px}
+.av-ghep{display:flex;width:100%;height:100%}.dong .av .av-ghep img{width:50%;height:100%;object-fit:cover}.av-ghep img+img{border-left:2px solid #fff}
+/* bài khoá dạng tin nhắn (phan.kieu = 'tin'): một người gửi, ảnh mặt chỉ hiện ở dòng đầu */
+.tin-dau{align-self:flex-start;margin-left:96px;background:#fff;border:2px dashed var(--vien);border-radius:999px;padding:3px 16px;font:800 14.5px "Nunito";color:var(--la-dam)}
+.tin-dau .zh{font-size:16px}
+.thoai.tin .dong.noi-tiep .ai{visibility:hidden}
+.thoai.tin .bong{border-radius:22px 22px 22px 8px}
+.thoai.tin .dong.noi-tiep .bong::before{display:none}
 .dong .ten{font-family:var(--zh);font-weight:700;font-size:15px;color:var(--mau);display:block;margin-top:2px}
 .dong .ten-py{font-size:11px;color:var(--muc-phu);display:block;line-height:1}
 .bong{position:relative;flex:1;background:#fff;border:2.5px solid var(--mau);border-radius:20px;padding:8px 20px 10px;transition:.2s}
@@ -342,7 +404,7 @@ button{font:inherit;cursor:pointer}
 .nhan-mat b{font-family:var(--zh);font-size:22px;color:var(--muc);letter-spacing:.2em}
 
 /* ── bộ thủ ── */
-.luoi6{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.luoi6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .bt{background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 4px 0 rgba(120,150,80,.14);display:grid;grid-template-columns:96px 1fr;gap:6px 14px;cursor:pointer;min-height:176px;align-content:start}
 .bt .mi{width:96px;height:96px;font-size:70px;grid-row:span 2}
 .bt h4{margin:2px 0 0;font:800 21px "Baloo 2"}
@@ -414,6 +476,7 @@ button{font:inherit;cursor:pointer}
 .np-phai{background:#fff;border-radius:24px;padding:20px 26px;box-shadow:0 4px 0 rgba(120,150,80,.15);overflow:hidden}
 .np-ct{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
 .np-o{display:flex;flex-direction:column;align-items:center;background:var(--m);color:#fff;border-radius:16px;padding:6px 20px;min-width:118px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.np-ct:has(> :nth-child(11)){gap:7px}.np-ct:has(> :nth-child(11)) .np-o{min-width:0;padding-left:13px !important;padding-right:13px !important}.np-ct:has(> :nth-child(11)) .cong{font-size:24px}
 .np-o b{font-size:30px;line-height:1.2}
 .np-o small{font-size:13px;font-weight:800}
 .cong{font:900 30px "Baloo 2";color:var(--muc-phu)}
@@ -425,6 +488,47 @@ button{font:inherit;cursor:pointer}
 .np-cau .py{margin-left:14px;font-size:16px}
 .np-ghi{margin-top:12px;background:var(--la-nhat);border-radius:14px;padding:10px 16px;font-size:16.5px;line-height:1.5}
 .np-ghi b{color:var(--la-dam)}
+.np-phai:not(.hien-py) .np-cau .py,.np-phai:not(.hien-py) .nb-py{display:none}   /* ngữ pháp: câu ví dụ ẩn phiên âm sẵn; nút 🔤 / phím P để hiện */
+.np-duoi{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.np-duoi .nut{font-size:13.5px;padding:6px 12px}
+/* ── ngữ pháp · công thức THEO BƯỚC (np.buoc): mỗi công thức đi liền ví dụ của nó, chữ nằm thẳng cột dưới ô công thức; mở từng bước ── */
+.nb-vande{display:flex;align-items:center;gap:7px;background:#FBEAE8;border:2px dashed #E59A8E;border-radius:14px;padding:6px 14px;margin-bottom:10px}
+.nb-vande .x{font:900 24px "Nunito";color:#C0392B;margin-right:2px}
+.nb-vande .c{font-family:var(--zh);font-size:31px;font-weight:700;padding:0 3px;border-bottom:4px solid var(--m);line-height:1.3;white-space:nowrap}
+.nb-vande .c.can{border:2.5px dashed #C0392B;border-radius:9px;color:#C0392B;background:#fff;padding:0 7px}
+.nb-vande small{margin-left:12px;font-size:16.5px;line-height:1.35;font-weight:700;color:#7A2E25}
+.nb-vande small b{color:#C0392B}
+.nb{border:2px solid var(--la-nhat);border-radius:16px;margin-bottom:8px;overflow:hidden;background:#fff}
+.nb.mo{border-color:var(--la)}
+.nb-dau{display:flex;align-items:center;gap:10px;width:100%;background:var(--la-nhat);border:0;padding:6px 14px;text-align:left;font:800 17.5px "Nunito";color:var(--muc)}
+.nb-dau:hover{filter:brightness(.97)}
+.nb.mo .nb-dau{background:var(--la);color:#fff}
+.nb-so{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--la);color:#fff;font:800 16px "Baloo 2";flex:none;padding-top:1px}
+.nb.mo .nb-so{background:#fff;color:var(--la-dam)}
+.nb-dau small{font-weight:700;font-size:14.5px;opacity:.85}
+.nb-dau .tom{margin-left:auto;font-family:var(--zh);font-size:21px;font-weight:700;color:var(--la-dam);white-space:nowrap}
+.nb-dau .goi{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--muc-phu)}
+.nb.da-xem .goi,.nb.mo .goi,.nb.mo .tom,.nb:not(.da-xem) .tom{display:none}
+.nb-than{display:none;padding:10px 18px 9px}
+.nb.mo .nb-than{display:block}
+.nb-luoi{display:grid;column-gap:20px;row-gap:5px;align-items:end;justify-content:start}
+.nb-o{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--m);color:#fff;border-radius:12px;padding:4px 16px 5px;min-width:70px;min-height:52px;box-shadow:0 3px 0 rgba(0,0,0,.12);margin-bottom:4px}
+.nb-o b{font-family:var(--zh);font-size:26px;line-height:1.15;white-space:nowrap}
+.nb-o small{font:800 13px "Nunito";white-space:nowrap}
+.nb-o + .nb-o::before{content:"+";position:absolute;left:-16px;top:50%;transform:translateY(-50%);font:900 20px "Baloo 2";color:var(--muc-phu)}
+.nb-hang{display:contents;cursor:pointer}
+.nb-c{font-family:var(--zh);font-size:34px;font-weight:700;border-bottom:5px solid var(--m);text-align:center;padding:0 4px;line-height:1.35;white-space:nowrap}
+.nb-hang:hover .nb-c{background:var(--la-nhat)}
+.nb-py{align-self:center;padding-left:6px;font-size:16.5px;line-height:1.3;grid-row:var(--r)}
+/* câu dài: phiên âm xuống dưới câu (py-duoi), chữ thu một nấc (hep) hoặc hai nấc (hep2) — do vuaLuoi() gắn sau khi đo */
+.nb-luoi.py-duoi{grid-template-columns:repeat(var(--n),max-content) !important}
+.nb-luoi.py-duoi .nb-py{grid-column:1 / -1 !important;grid-row:calc(var(--r) + 1);padding:0 4px 4px;align-self:start}
+.nb-luoi.hep{column-gap:13px}.nb-luoi.hep .nb-c{font-size:29px}.nb-luoi.hep .nb-o{min-width:0;padding:3px 10px 4px}.nb-luoi.hep .nb-o b{font-size:23px}.nb-luoi.hep .nb-o + .nb-o::before{left:-12px;font-size:17px}
+.nb-luoi.hep2{column-gap:9px}.nb-luoi.hep2 .nb-c{font-size:25px;padding:0 2px}.nb-luoi.hep2 .nb-o{padding:2px 7px 3px}.nb-luoi.hep2 .nb-o b{font-size:20px}.nb-luoi.hep2 .nb-o small{font-size:11.5px}.nb-luoi.hep2 .nb-o + .nb-o::before{left:-9px;font-size:14px}
+.np-phai:has(.nb:not(.da-xem)) .nb ~ .np-ghi{display:none}   /* ô ghi nhớ chỉ hiện khi đã mở hết các bước */
+.nb-ghi{margin-top:7px;font-size:15.5px;line-height:1.4;font-weight:700;color:var(--muc-phu)}
+.nb-ghi b{color:var(--la-dam)}
+.np-phai.chat .nb-vande{padding:3px 14px;margin-bottom:6px}.np-phai.chat .nb{margin-bottom:5px}.np-phai.chat .nb-dau{padding:4px 14px;font-size:16.5px}.np-phai.chat .nb-than{padding:7px 18px 6px}.np-phai.chat .nb-c{font-size:28px}.np-phai.chat .nb-o{min-height:40px;padding:2px 13px 3px}.np-phai.chat .nb-o b{font-size:22px}.np-phai.chat .nb-vande .c{font-size:27px}.np-phai.chat .nb-luoi{row-gap:2px}
 .np-phai.chat .np-ct{margin-bottom:6px}.np-phai.chat .np-o{padding:3px 16px}.np-phai.chat .np-o b{font-size:26px}.np-phai.chat .np-vd{gap:2px}.np-phai.chat .np-cau{padding:2px 6px}.np-phai.chat .vd-o,.np-phai.chat .np-cau .dau{font-size:27px}.np-phai.chat .np-ghi{margin-top:8px;padding:7px 14px;font-size:15.5px}
 .xep-ds{display:flex;flex-direction:column;gap:14px}
 .xep{border:2px dashed var(--vien);border-radius:18px;padding:10px 16px}
@@ -452,7 +556,7 @@ button{font:inherit;cursor:pointer}
 .luoi9.nhieu{grid-template-columns:repeat(4,1fr);gap:10px}
 .luoi9.nhieu .o9 .zh{font-size:46px}
 .luoi9.rat-nhieu{grid-template-columns:repeat(6,1fr);gap:6px}.luoi9.rat-nhieu .o9{padding:3px 0 2px;border-radius:12px}.luoi9.rat-nhieu .o9 .zh{font-size:32px}.luoi9.rat-nhieu .o9 .py{font-size:12px}
-.luoi6.nhieu{grid-template-columns:repeat(4,1fr);gap:14px}
+.luoi6.nhieu{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .luoi6.nhieu .bt{grid-template-columns:72px 1fr;min-height:150px;padding:10px 12px}
 .luoi6.nhieu .bt .mi{width:72px!important;height:72px!important;font-size:52px!important}
 .luoi6.nhieu .bt h4{font-size:19px}
@@ -1337,15 +1441,19 @@ DATA.phan.forEach((p, k) => {
   // np.sau = 'khoa' → sau bài khoá
   const nps = [].concat(p.np || []);
   const npSau = dk => nps.forEach((g, n) => { if (dk(g)) them('nguphap', { c, k, n }); });
-  p.tu.forEach((w, j) => them('the', { c, k, j }));
+  p.tu.forEach((w, j) => { them('the', { c, k, j }); (w.sauThe || []).forEach((x, n) => them('anhto', { c, k, j, n })); });   // sauThe: trang ảnh to (poster mở rộng) ngay sau thẻ từ
   npSau(g => g.sau !== 'khoa');
+  (p.vanDung || []).forEach((x, n) => them('vandung', { c, k, n }));   // nhìn tranh đặt câu, sau ngữ pháp, trước bài khoá
+  if (p.nghe) them('nghe', { c, k });                                  // nghe ghi âm, chọn đáp án — trước khi đọc bài khoá
   them('khoa', { c, k });
   npSau(g => g.sau === 'khoa');
   them('tau', { c, k });   // trò xếp toa tàu: câu của bài khoá vừa học
   (p.sau || []).forEach(x => them(x, { c, k }));
 });
-them('chuong', { c: 4, k: 'chu' }); them('viettay', { c: 4 }); them('bothu', { c: 4 }); them('nham', { c: 4 });
-them('chuong', { c: 5, k: 'luyen' }); them('khoidong', { c: 5 }); if (DATA.rao) them('rao', { c: 5 }); them('quiz', { c: 5 }); them('check', { c: 5 }); them('cuoi', { c: 5 });
+const C_CHU = DATA.phan.length + 1, C_LUYEN = DATA.phan.length + 2;   // số chặng tính theo số 课文 (HSK1: 3, HSK2: 4)
+them('chuong', { c: C_CHU, k: 'chu' }); them('viettay', { c: C_CHU }); them('bothu', { c: C_CHU }); them('nham', { c: C_CHU });
+them('chuong', { c: C_LUYEN, k: 'luyen' }); them('khoidong', { c: C_LUYEN });
+(DATA.vanDungCuoi || []).forEach((x, n) => them('vandung', { c: C_LUYEN, cuoi: true, n })); if (DATA.vanHoa) them('vanhoa', { c: C_LUYEN }); if (DATA.rao) them('rao', { c: C_LUYEN }); them('quiz', { c: C_LUYEN }); them('check', { c: C_LUYEN }); them('cuoi', { c: C_LUYEN });
 const dauChuong = c => TRANG.findIndex(t => t.c === c && t.loai !== 'bia' && t.loai !== 'mucluc' && t.loai !== 'muctieu') ;
 
 /* ══════════ khung trang chuẩn ══════════ */
@@ -1383,6 +1491,59 @@ VE.khoidong = (t, el) => {
   $$('[data-kd]', el).forEach(b => b.onclick = () => { const x = DATA.khoiDong[b.dataset.kd]; b.classList.add('mo'); doc(x.zh); sao('kd' + b.dataset.kd, 1, b); });
 };
 
+/* 🖼 Vận dụng — nhìn tranh đặt câu (phan[k].vanDung[n] hoặc DATA.vanDungCuoi[n]):
+   { tieu, cong: 'A + <b>给</b> + B + động từ', vang, luot, tranh: [{ anh, canh, goi: ['打电话'], zh, py }] }
+   bấm tranh lần 1 → hiện câu mẫu (không đọc); bấm lần 2 → đọc to */
+VE.vandung = (t, el) => {
+  const x = t.cuoi ? DATA.vanDungCuoi[t.n] : DATA.phan[t.k].vanDung[t.n];
+  el.innerHTML = khung('', x.tieu, '🖼', 'Bấm tranh để xem câu mẫu', `
+    ${x.cong ? `<div class="vd-cong"><span class="pill">Công thức</span><span class="cong">${x.cong}</span></div>` : ''}
+    <div class="vd-tranh ${x.tranh.length > 3 ? 'vd-bon' : ''}">${x.tranh.map((y, i) => `<button class="vdt" data-v="${i}"><img src="${md(y.anh)}" alt="">
+      <div class="vdt-canh">${esc(y.canh)}</div><div class="vdt-goi">${(y.goi || []).map(g => `<span class="pill trang zh">${esc(g)}</span>`).join('')}</div>
+      <div class="vdt-dap"><span class="zh">${hl(y.zh)}</span><span class="py">${esc(y.py)}</span></div></button>`).join('')}</div>
+    ${x.luot ? `<div class="vd-luot">★ ${esc(x.luot)}</div>` : ''}`, x.vang || 'Nhìn tranh, nói câu theo công thức');
+  $$('[data-v]', el).forEach(b => b.onclick = () => { const y = x.tranh[b.dataset.v];
+    if (!b.classList.contains('mo')) { b.classList.add('mo'); sao(`vd${t.cuoi ? 'c' : t.k}.${t.n}-${b.dataset.v}`, 1, b); } else doc(y.zh); });
+};
+
+/* 🎧 Nghe chọn đáp án (phan[k].nghe = [{ q, qv, o: ['A', 'B', 'C'], d: chỉ số đúng, ghi }], phan[k].ngheVang) — đứng trước trang bài khoá */
+VE.nghe = (t, el) => {
+  const p = DATA.phan[t.k];
+  el.innerHTML = khung('', `Nghe bài khoá ${t.k + 1} · <span class="zh">${esc(p.zh)}</span>`, '🎧', 'Gấp sách, nghe ghi âm rồi chọn', `
+    <div class="ng"><div class="ng-trai"><div class="anh" data-anh="${p.anh}"><img src="${md(p.anh)}" alt=""></div>
+      <div class="hang-nut"><button class="nut chinh" id="ga">🎧 Ghi âm ${p.so}</button></div>
+      <div class="o-nhat ng-ghi">${esc(p.canhVi)}</div></div>
+    <div class="ng-phai">${p.nghe.map((q, i) => `<div class="ng-cau" data-q="${i}"><div class="ng-hoi"><span class="so">${i + 1}</span><span class="zh">${hl(q.q)}</span>${q.qv ? `<small>${esc(q.qv)}</small>` : ''}</div>
+      <div class="ng-chon">${q.o.map((o, j) => `<button data-o="${j}"><b>${'ABCD'[j]}</b><span class="zh">${esc(o)}</span></button>`).join('')}</div>
+      <div class="ng-giai">${q.ghi ? '✔ ' + esc(q.ghi) : '✔ Đúng rồi!'}</div></div>`).join('')}</div></div>`,
+    p.ngheVang || 'Lần 1 nghe ý chính · lần 2 nghe chi tiết rồi chọn');
+  $('#ga', el).onclick = e => phatAm([p.amKhoa], e.currentTarget);
+  $$('.ng-cau', el).forEach(c => { const q = p.nghe[c.dataset.q];
+    $$('[data-o]', c).forEach(b => b.onclick = () => { if (c.classList.contains('xong')) return;
+      if (+b.dataset.o === q.d) { b.classList.add('dung'); c.classList.add('xong'); sao(`nghe${t.k}-${c.dataset.q}`, 1, b); } else b.classList.add('sai'); }); });
+};
+
+/* 🏮 Văn hoá (DATA.vanHoa = { tieu, vang, a: { ten, py, vi, anh, y: [...] }, b: {...}, noiTieu, noi: [[zh, py], …] }) */
+// trang ẢNH TO sau thẻ từ: tu[].sauThe = [{ anh, tieu, vang?, cau?: [[zh, py]] }] — ảnh chiếm cả trang, bấm để phóng to; câu mẫu bấm để nghe
+VE.anhto = (t, el) => {
+  const x = DATA.phan[t.k].tu[t.j].sauThe[t.n];
+  el.innerHTML = khung('', x.tieu || '', '🖼', 'Bấm ảnh để phóng to', `
+    <div class="at ${x.cau ? 'co-cau' : ''}">
+      <img class="at-anh" src="${md(x.anh)}" alt="" data-anh="${x.anh}" data-tieu="${esc((x.tieu || '').replace(/<[^>]+>/g, ''))}">
+      ${x.cau ? `<div class="at-cau">${x.cau.map(c => `<button class="at-c" data-doc="${esc(c[0])}"><span class="zh">${hl(c[0])}</span><small class="py">${esc(c[1])}</small></button>`).join('')}</div>` : ''}
+    </div>`, x.vang || '');
+};
+
+VE.vanhoa = (t, el) => {
+  const v = DATA.vanHoa;
+  const o = x => `<div class="vh-o"><figure class="polar vh-anh" data-anh="${x.anh}"><img src="${md(x.anh)}" alt=""></figure>
+    <div><div class="vh-ten zh" data-doc="${esc(x.ten)}">${esc(x.ten)}</div><div class="py">${esc(x.py)}</div><div class="vh-vi">${esc(x.vi)}</div>
+    <ul>${x.y.map(s => `<li>${hl(s)}</li>`).join('')}</ul></div></div>`;
+  el.innerHTML = khung('', v.tieu, '🏮', '', `<div class="vh">${o(v.a)}<div class="vh-giua">↔</div>${o(v.b)}</div>
+    ${v.noi ? `<div class="vh-noi"><b>${esc(v.noiTieu || 'Nói theo cặp')}</b>${v.noi.map(n => `<button class="np-cau" data-doc="${esc(n[0])}"><span class="zh">${hl(n[0])}</span><small class="py">${esc(n[1])}</small></button>`).join('')}</div>` : ''}`,
+    v.vang || '');
+};
+
 VE.chuong = (t, el) => {
   let noi, anh = '';
   if (typeof t.k === 'number') {
@@ -1390,13 +1551,13 @@ VE.chuong = (t, el) => {
     noi = `<div class="so-tron"><span>0${t.k + 2}<small>课文${t.k + 1}</small></span></div>
       <div class="chuong-zh zh" data-doc="${esc(p.zh)}" style="cursor:pointer">${esc(p.zh)}</div><div class="chuong-vi">${esc(p.vi)}</div>
       <span class="vang">${esc(p.canhVi)}</span><div class="chuong-canh">${esc(p.canh)}</div>`;
-    anh = `<figure class="polar nho" data-anh="${p.anh}" style="margin:0;cursor:zoom-in"><img src="${md(p.anh)}" alt=""><figcaption>${p.tu.length} từ mới · ${p.khoa.length} câu thoại</figcaption></figure>`;
+    anh = `<figure class="polar nho" data-anh="${p.anh}" style="margin:0;cursor:zoom-in"><img src="${md(p.anh)}" alt=""><figcaption>${p.tu.length} từ mới · ${p.khoa.length} ${p.kieu === 'tin' ? 'câu' : 'câu thoại'}</figcaption></figure>`;
   } else if (t.k === 'chu') {
-    noi = `<div class="so-tron">05</div><div class="chuong-zh zh">汉字</div><div class="chuong-vi">Chữ Hán của bài</div>
+    noi = `<div class="so-tron">${String(C_CHU + 1).padStart(2, '0')}</div><div class="chuong-zh zh">汉字</div><div class="chuong-vi">Chữ Hán của bài</div>
       <span class="vang">${[...DATA.vietTay].length} chữ phải viết tay · ${DATA.boThu.length} bộ thủ · ${DATA.nham.length} cặp chữ dễ nhầm</span>`;
   } else {
-    noi = `<div class="so-tron">06</div><div class="chuong-zh zh">练一练</div><div class="chuong-vi">Luyện tập & trò chơi</div>
-      <span class="vang">${['Nhìn tranh nói lời', DATA.rao ? 'Đọc nhanh không vấp' : '', 'Em nói gì?', 'Tổng kết'].filter(Boolean).join(' · ')}</span>`;
+    noi = `<div class="so-tron">${String(C_LUYEN + 1).padStart(2, '0')}</div><div class="chuong-zh zh">练一练</div><div class="chuong-vi">Luyện tập & trò chơi</div>
+      <span class="vang">${['Nhìn tranh nói lời', ...(DATA.vanDungCuoi || []).map(x => x.nhan || 'Vận dụng'), DATA.vanHoa ? 'Văn hoá' : '', DATA.rao ? 'Đọc nhanh không vấp' : '', 'Em nói gì?', 'Tổng kết'].filter(Boolean).join(' · ')}</span>`;
   }
   el.innerHTML = `<div class="tam">${MAY}
     ${tt(KINH, 'left:110px;top:40px;width:76px;height:76px')}${tt(LAP('#F2A541'), 'left:140px;top:400px;width:26px;height:26px', 'lap')}
@@ -1489,13 +1650,29 @@ VE.nguphap = (t, el) => {
       <div class="np-trai">
         <div class="bi-kip"><span class="pill vang-p">Bí kíp</span><p>${dam(g.vi)}</p></div>
         ${MUC.map(([k, n]) => `<button class="np-muc" data-muc="${k}">${n}</button>`).join('')}
-        <button class="nut" id="np-gv" style="margin-top:auto;align-self:flex-start">🗒 Ghi chú GV</button>
+        <div class="np-duoi"><button class="nut" id="np-gv">🗒 Ghi chú GV</button><button class="nut" id="an-pyk" title="Hiện / ẩn phiên âm của câu ví dụ (phím P)">🔤 Hiện phiên âm</button></div>
       </div>
       <div class="np-phai" id="np-phai"></div>
     </div>`, '');
   const phai = $('#np-phai', el);
+  // công thức THEO BƯỚC: buoc = [{ ten, phu?, k: số thứ tự khuôn, vd: [số thứ tự ví dụ], ghi? }], vanDe? = { o: [[chữ, màu | 'x' = vật cản]], loi }
+  const ctBuoc = () => {
+    const hang = (v, K, r) => {   // đặt từng cụm của câu vào đúng cột của ô công thức cùng màu
+      let c = 0;
+      const o = v.o.map(x => { let i = K.findIndex((q, j) => j >= c && q[2] === x[1]); if (i < 0) i = Math.min(c, K.length - 1); c = i + 1; return [x[0], x[1], i]; });
+      return `<div class="nb-hang" data-doc="${esc(v.o.map(x => x[0]).join('') + v.dau)}">${o.map((x, n) => `<span class="nb-c" style="--m:${MAU_O[x[1]]};grid-column:${x[2] + 1};grid-row:${r}">${hl(x[0])}${n === o.length - 1 ? v.dau : ''}</span>`).join('')}<small class="py nb-py" style="grid-column:${K.length + 1};--r:${r}">${esc(v.py)}</small></div>`;
+    };
+    const V = g.vanDe;
+    return `${V ? `<div class="nb-vande"><span class="x">✗</span>${V.o.map(x => `<span class="c ${x[1] === 'x' ? 'can' : ''}" style="--m:${MAU_O[x[1]] || 'transparent'}">${esc(x[0])}</span>`).join('')}<small>${dam(V.loi)}</small></div>` : ''}
+      ${g.buoc.map((b, i) => { const K = g.khuon[b.k], vd = b.vd.map(j => g.vd[j]); return `<div class="nb ${i ? '' : 'mo da-xem'}" data-b="${i}">
+        <button class="nb-dau"><span class="nb-so">${i + 1}</span><span>${dam(b.ten)}</span>${b.phu ? `<small>${dam(b.phu)}</small>` : ''}<span class="tom zh">${esc(vd[0].o.map(x => x[0]).join('') + vd[0].dau)}</span><span class="goi">bấm để mở ▸</span></button>
+        <div class="nb-than"><div class="nb-luoi" style="--n:${K.length};grid-template-columns:repeat(${K.length},max-content) minmax(0,1fr)">
+          ${K.map((o, c) => `<span class="nb-o" style="--m:${MAU_O[o[2]]};grid-column:${c + 1};grid-row:1"><b>${esc(o[0])}</b>${o[1] ? `<small>${esc(o[1])}</small>` : ''}</span>`).join('')}
+          ${vd.map((v, r) => hang(v, K, r * 2 + 2)).join('')}</div>${b.ghi ? `<div class="nb-ghi">${dam(b.ghi)}</div>` : ''}</div></div>`; }).join('')}
+      ${g.ghi ? `<div class="np-ghi">💡 ${dam(g.ghi)}</div>` : ''}`;
+  };
   const VEM = {
-    ct: () => `${g.khuon.map(f => `<div class="np-ct">${f.map((o, i) => (i ? '<span class="cong">+</span>' : '') + oNP(o[0], o[1], o[2])).join('')}</div>`).join('')}
+    ct: () => g.buoc ? ctBuoc() : `${g.khuon.map(f => `<div class="np-ct">${f.map((o, i) => (i ? '<span class="cong">+</span>' : '') + oNP(o[0], o[1], o[2])).join('')}</div>`).join('')}
       <div class="np-vd">${g.vd.map(v => `<button class="np-cau" data-doc="${esc(v.o.map(o => o[0]).join('') + v.dau)}">${v.o.map(o => `<span class="vd-o" style="--m:${MAU_O[o[1]]}">${hl(o[0])}</span>`).join('')}<span class="dau">${v.dau}</span><small class="py">${esc(v.py)}</small></button>`).join('')}</div>
       <div class="np-ghi">💡 ${dam(g.ghi)}</div>`,
     xep: () => `<div class="xep-ds">${g.xep.map((x, i) => `<div class="xep" data-x="${i}"><div class="xep-kq"></div>
@@ -1503,11 +1680,24 @@ VE.nguphap = (t, el) => {
     loi: () => `<div class="loi-ds">${g.loi.map((l, i) => `<div class="loi" data-l="${i}"><span class="sai zh">✗ ${esc(l[0])}</span><span class="mui-l">→</span><span class="dung zh">✓ ${hl(l[1])}</span><small>${dam(l[2])}</small></div>`).join('')}</div>`,
     hoi: () => `<div class="hoi-hang" style="grid-template-columns:1fr;gap:18px">${g.hoi.map((h, i) => `<div class="hoi" data-hoi="${i}"><span class="so">${i + 1}</span><div class="q">${hl(h.q)}</div><div class="qv">${esc(h.qv)}</div><div class="d">→ ${hl(h.d)}</div></div>`).join('')}</div>`,
   };
+  const vuaLuoi = () => $$('.nb.mo .nb-luoi', phai).forEach(l => {   // đo lưới của bước đang mở: câu dài thì đưa phiên âm xuống dưới, vẫn tràn thì thu chữ
+    l.classList.remove('py-duoi', 'hep', 'hep2');
+    const tran = () => l.scrollWidth > l.clientWidth + 1;
+    if (tran() || $$('.nb-py', l).some(x => x.offsetHeight > 46)) l.classList.add('py-duoi');
+    if (tran()) l.classList.add('hep');
+    if (tran()) l.classList.add('hep2');
+  });
   const chon = k => {
     dungDoc();
     phai.innerHTML = VEM[k]();
     phai.classList.remove('chat'); if (phai.scrollHeight > phai.clientHeight + 2) phai.classList.add('chat');   // dư chữ thì co lại một nấc
     $$('.np-muc', el).forEach(b => b.classList.toggle('bat', b.dataset.muc === k));
+    if (k === 'ct') { $$('.nb-dau', phai).forEach(b => b.onclick = () => {   // mở một bước thì các bước khác thu lại thành một dòng (kèm câu mẫu nếu đã xem)
+      const o = b.parentElement, dang = o.classList.contains('mo');
+      $$('.nb', phai).forEach(x => x.classList.remove('mo'));
+      if (!dang) o.classList.add('mo', 'da-xem');
+      vuaLuoi();
+    }); vuaLuoi(); }
     if (k === 'xep') $$('.xep', phai).forEach(o => {
       const x = g.xep[o.dataset.x], kq = $('.xep-kq', o); let i = 0;
       $$('.chon', o).forEach(b => b.onclick = () => {
@@ -1521,13 +1711,18 @@ VE.nguphap = (t, el) => {
     if (k === 'hoi') $$('.hoi', phai).forEach(o => o.onclick = () => { if (!o.classList.contains('mo')) { o.classList.add('mo'); sao(`np${t.k}.${t.n || 0}-h${o.dataset.hoi}`, 1, o); } });   // không phát âm
   };
   $$('.np-muc', el).forEach(b => b.onclick = () => chon(b.dataset.muc));
+  $('#an-pyk', el).onclick = e => {   // phiên âm câu ví dụ: ẩn sẵn, bấm (hoặc phím P) để hiện / ẩn
+    const hien = phai.classList.toggle('hien-py');
+    e.currentTarget.classList.toggle('bat', hien); e.currentTarget.textContent = hien ? '🔤 Ẩn phiên âm' : '🔤 Hiện phiên âm';
+    vuaLuoi();
+  };
   $('#np-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `Ngữ pháp ${g.so} · <span class="zh">${esc(g.ten)}</span>`, `<dl class="ghi-gv">
       <dt>🧭 Dẫn dắt (chưa đưa công thức)</dt><dd>${dam(g.gv.dan)}</dd>
       <dt>句法 · Cú pháp</dt><dd>${dam(g.gv.cu)}</dd><dt>语义 · Ngữ nghĩa</dt><dd>${dam(g.gv.nghia)}</dd><dt>语用 · Ngữ dụng</dt><dd>${dam(g.gv.dung)}</dd>
       <dt>🎲 Luyện động</dt><dd>${dam(g.gv.luyen)}</dd><dt>★ Lưu ý</dt><dd>${dam(g.gv.sao)}</dd></dl>`);
   chon('ct');
 };
-const avatar = v => { const x = DATA.vai[v]; return x.anh ? `<img src="${md(x.anh)}" alt="">` : x.nhom ? NHOM(x.mau) : `<span class="av-chu" style="color:${x.mau}">${esc(v[0])}</span>`; };
+const avatar = v => { const x = DATA.vai[v]; if (x.ghep) return `<span class="av-ghep">${x.ghep.map(a => DATA.vai[a] && DATA.vai[a].anh ? `<img src="${md(DATA.vai[a].anh)}" alt="">` : '').join('')}</span>`; return x.anh ? `<img src="${md(x.anh)}" alt="">` : x.nhom ? NHOM(x.mau) : `<span class="av-chu" style="color:${x.mau}">${esc(v[0])}</span>`; };
 VE.khoa = (t, el) => {
   const p = DATA.phan[t.k];
   el.innerHTML = khung('', `Bài khoá ${t.k + 1} · <span class="zh">${esc(p.zh)}</span>`, '💬', '', `
@@ -1538,7 +1733,7 @@ VE.khoa = (t, el) => {
         <div class="hang-nut"><button class="nut bat" id="hc">🙈 Đang che chữ</button><button class="nut" id="dc">🇻🇳 Dịch</button><button class="nut" id="an-pyk" title="Ẩn / hiện phiên âm (phím P)"></button></div>
         ${p.tip ? `<div class="tip"><img src="${md('xiaoyu.png')}" alt=""><div><b style="color:var(--la-dam)">小语助力</b><div class="zh">${hl(p.tip.zh)}</div><small>${esc(p.tip.vi)}</small></div></div>` : ''}
       </div>
-      <div class="thoai an-chu ${p.khoa.length > 4 ? 'nhieu' : ''}" id="thoai">${p.khoa.map((d, i) => { const v = DATA.vai[d.vai]; return `<div class="dong" data-i="${i}" style="--mau:${v.mau}">
+      <div class="thoai an-chu ${p.khoa.length > 4 ? 'nhieu' : ''} ${p.kieu === 'tin' ? 'tin' : ''}" id="thoai">${p.kieu === 'tin' ? `<div class="tin-dau">${p.tinIc || '📱'} ${p.tinDau || 'Tin nhắn'}</div>` : ''}${p.khoa.map((d, i) => { const v = DATA.vai[d.vai]; return `<div class="dong ${p.kieu === 'tin' && i ? 'noi-tiep' : ''}" data-i="${i}" style="--mau:${v.mau}">
         <div class="ai"><div class="av">${avatar(d.vai)}</div><span class="ten-py">${esc(v.py)}</span><span class="ten">${esc(d.vai)}</span></div>
         <div class="bong">${(r => r ? `<span class="zh co-ruby">${r}</span>` : (console.warn('pinyin không khớp chữ:', d.zh, '|', d.py), `<span class="py">${esc(d.py)}</span><span class="zh">${hl(d.zh)}</span>`))(rubyHan(d.zh, d.py))}<span class="vi">${esc(d.vi)}</span></div></div>`; }).join('')}</div>
     </div>`, p.canhVi);
@@ -1915,7 +2110,7 @@ document.addEventListener('click', e => {
   const h = e.target.closest('[data-anh]'); if (h) { xemAnh(h.dataset.anh, h.dataset.tieu || ''); return; }
   const d = e.target.closest('[data-doc]'); if (d) { doc(d.dataset.doc); return; }
 });
-const NHAN_TRANG = { bia: 'Bìa', chuong: 'Mở chặng', bang: 'Bảng từ', tau: '🚂 Tàu', sosanh: 'So sánh', viettay: 'Viết tay', bothu: 'Bộ thủ', nham: 'Chữ dễ nhầm', khoidong: 'Nhìn tranh', rao: 'Nói nhanh', quiz: 'Quiz', check: 'Tự kiểm', cuoi: 'Kết thúc' };
+const NHAN_TRANG = { bia: 'Bìa', chuong: 'Mở chặng', bang: 'Bảng từ', tau: '🚂 Tàu', sosanh: 'So sánh', viettay: 'Viết tay', bothu: 'Bộ thủ', nham: 'Chữ dễ nhầm', khoidong: 'Nhìn tranh', vandung: '🖼 Vận dụng', nghe: '🎧 Nghe', vanhoa: '🏮 Văn hoá', anhto: '🖼 Ảnh mở rộng', rao: 'Nói nhanh', quiz: 'Quiz', check: 'Tự kiểm', cuoi: 'Kết thúc' };
 function nhanTrang(t) {
   if (t.loai === 'the') return `<span class="zh">${esc(DATA.phan[t.k].tu[t.j].w.replace(/\u200B/g, ''))}</span>`;
   if (t.loai === 'nguphap') { const g = [].concat(DATA.phan[t.k].np)[t.n || 0]; return `📘 <span class="zh">${esc(g.ten)}</span>`; }
@@ -1937,7 +2132,19 @@ $('#ds-nut').onclick = batDS;
 $('#ds-dong').onclick = dongDS;
 $('#lui').onclick = () => sang(S.i - 1);
 $('#toi').onclick = () => sang(S.i + 1);
-const toanMH = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
+// ⛶ / phím F: toàn màn hình kiểu web (requestFullscreen) làm Chrome trên Mac giấu bảng gợi ý của bộ gõ chữ Hán
+// → nhắc dùng toàn màn hình của hệ thống (Ctrl+⌘+F); vẫn để nút chọn kiểu web cho lúc không cần gõ.
+const toanMH = () => {
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  const daChiem = innerWidth >= screen.width - 2 && innerHeight >= screen.height - 2;
+  moLop('⛶ Chiếu toàn màn hình', daChiem ? 'Trình duyệt đang toàn màn hình rồi' : 'Nên chiếu bằng phím tắt của máy',
+    `<p>${daChiem ? 'Cửa sổ đã chiếm trọn màn hình (toàn màn hình của hệ thống) — gõ chữ Hán vẫn thấy gợi ý. Không cần bấm thêm gì.'
+      : 'Bấm <b>Ctrl + ⌘ + F</b> (hoặc nút tròn xanh ở góc cửa sổ) để trình duyệt chiếm trọn màn hình. Kiểu này <b>gõ chữ Hán vẫn hiện bảng gợi ý</b> để chọn chữ.'}</p>
+     <p style="font-size:14px;opacity:.75">Toàn màn hình <i>kiểu web</i> (nút dưới) hay làm Chrome trên máy Mac giấu mất bảng gợi ý của bộ gõ — chỉ dùng khi không cần gõ chữ.</p>
+     <p style="margin-top:14px"><button class="nut" id="tm-dong">Đã hiểu</button> <button class="nut" id="tm-web">Vẫn dùng toàn màn hình kiểu web</button></p>`);
+  $('#tm-dong').onclick = dongLop;
+  $('#tm-web').onclick = () => { dongLop(); document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+};
 $('#toan').onclick = toanMH;
 document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea')) return;
