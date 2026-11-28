@@ -1738,7 +1738,20 @@ function vua() {
 addEventListener('resize', vua); vua();
 $('#lui').onclick = () => sang(S.i - 1);
 $('#toi').onclick = () => sang(S.i + 1);
-$('#toan-man').onclick = () => { const d = document.documentElement; document.fullscreenElement ? document.exitFullscreen() : (d.requestFullscreen && d.requestFullscreen()); };
+// ⛶: toàn màn hình kiểu web (requestFullscreen) làm macOS/Chrome giấu bảng gợi ý của bộ gõ chữ Hán → khuyên dùng
+// toàn màn hình của hệ thống (Ctrl+⌘+F); vẫn để nút chọn kiểu web cho ai không cần gõ.
+$('#toan-man').onclick = () => {
+  const d = document.documentElement;
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  const daChiem = innerWidth >= screen.width - 2 && innerHeight >= screen.height - 2;
+  const l = moLop('⛶ Chiếu toàn màn hình', daChiem ? 'Trình duyệt đang toàn màn hình rồi' : 'Nên chiếu bằng phím tắt của máy',
+    `<p style="font-size:17px;line-height:1.5;margin:0 0 10px">${daChiem ? 'Cửa sổ đã chiếm trọn màn hình (toàn màn hình của hệ thống) — gõ chữ Hán vẫn thấy gợi ý. Không cần bấm thêm gì.'
+      : 'Bấm <b>Ctrl + ⌘ + F</b> (hoặc nút tròn xanh ở góc cửa sổ) để trình duyệt chiếm trọn màn hình. Kiểu này <b>gõ chữ Hán vẫn hiện bảng gợi ý</b> để chọn chữ.'}</p>
+     <p style="font-size:14px;color:var(--muc-phu);margin:0 0 14px">Toàn màn hình <i>kiểu web</i> (nút dưới) hay làm Chrome trên máy Mac giấu mất bảng gợi ý của bộ gõ — chỉ dùng khi không cần gõ chữ.</p>
+     <div class="hang-nut"><button class="nut chinh" id="tm-dong">Đã hiểu</button><button class="nut" id="tm-web">Vẫn dùng toàn màn hình kiểu web</button></div>`);
+  $('#tm-dong', l).onclick = dongLop;
+  $('#tm-web', l).onclick = () => { dongLop(); d.requestFullscreen && d.requestFullscreen(); };
+};
 $$('#toc button').forEach(b => b.onclick = () => { S.toc = +b.dataset.t; luu(); veHanhTrinh(); });
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
