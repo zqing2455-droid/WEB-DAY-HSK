@@ -405,10 +405,10 @@ button{font:inherit;cursor:pointer}
 
 /* ── bộ thủ ── */
 .luoi6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.bt{background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 4px 0 rgba(120,150,80,.14);display:grid;grid-template-columns:96px 1fr;gap:6px 14px;cursor:pointer;min-height:176px;align-content:start}
+.bt{background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 4px 0 rgba(120,150,80,.14);display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;cursor:pointer;min-height:176px;align-content:start}
 .bt .mi{width:96px;height:96px;font-size:70px;grid-row:span 2}
 .bt h4{margin:2px 0 0;font:800 21px "Baloo 2"}
-.bt .ng{font-size:15px;color:var(--muc-phu)}
+.bt .ng{display:block;height:auto;font-size:15px;color:var(--muc-phu)}
 .bt .an{grid-column:1/-1;border-top:2px dashed var(--vien);padding-top:6px;font-size:14px;line-height:1.45;min-height:52px}
 .bt .an .zh{font-size:24px;font-weight:700;color:var(--la-dam)}
 .bt:not(.mo) .an>*{visibility:hidden}
@@ -577,7 +577,7 @@ button{font:inherit;cursor:pointer}
 .luoi9.nhieu .o9 .zh{font-size:46px}
 .luoi9.rat-nhieu{grid-template-columns:repeat(6,1fr);gap:6px}.luoi9.rat-nhieu .o9{padding:3px 0 2px;border-radius:12px}.luoi9.rat-nhieu .o9 .zh{font-size:32px}.luoi9.rat-nhieu .o9 .py{font-size:12px}
 .luoi6.nhieu{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.luoi6.nhieu .bt{grid-template-columns:72px 1fr;min-height:150px;padding:10px 12px}
+.luoi6.nhieu .bt{grid-template-columns:72px minmax(0,1fr);min-height:150px;padding:10px 12px}
 .luoi6.nhieu .bt .mi{width:72px!important;height:72px!important;font-size:52px!important}
 .luoi6.nhieu .bt h4{font-size:19px}
 /* ── lớp phủ ── */
