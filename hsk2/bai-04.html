@@ -175,7 +175,7 @@ button{font:inherit;cursor:pointer}
 .vd-cong .cong{background:#fff;border:2.5px dashed var(--vien);border-radius:999px;padding:4px 22px}
 .vd-tranh{display:flex;justify-content:center;gap:26px;flex:1;min-height:0;align-items:stretch}
 .vd-than{display:flex;flex-direction:column;height:calc(100% - 92px)}   /* thân trang vận dụng: tranh co giãn, dòng ★ lượt luôn ở đáy */
-.vd-than .vdt{min-height:0}.vd-than .vdt img{flex:none}.vd-than .vdt-dap{flex:1;min-height:58px}
+.vd-than .vdt{min-height:0}.vd-than .vdt img{flex:0 1 196px;height:auto;min-height:104px}.vd-than .vd-bon .vdt img{flex-basis:150px}.vd-than .vdt-dap{flex:1 0 auto;min-height:58px}.vd-than .vdt-canh,.vd-than .vdt-goi{flex:none}
 .vd-than .vd-cong{flex:none}
 .vdt{width:330px;background:#fff;border:0;border-radius:14px;padding:12px 12px 10px;box-shadow:0 6px 16px rgba(60,75,40,.16);display:flex;flex-direction:column;gap:6px;text-align:center;transition:.2s}
 .vdt:hover{transform:translateY(-3px)}
@@ -357,7 +357,7 @@ button{font:inherit;cursor:pointer}
 .hien-dich .bong .vi{display:block}
 .thoai.rat-nhieu{gap:2px;justify-content:flex-start;align-self:stretch;min-height:0}.thoai.rat-nhieu .dong .av{width:40px;height:40px;border-width:2px}.thoai.rat-nhieu .dong .ten{font-size:12.5px;margin-top:0}.thoai.rat-nhieu .bong{padding:0 12px 1px;border-width:2px;border-radius:14px}.thoai.rat-nhieu .bong .zh.co-ruby{font-size:23px;line-height:1.6;padding-top:0}.thoai.rat-nhieu .dong .ai{width:62px}.thoai.rat-nhieu .bong rt{font-size:10px;padding:0 1px}.thoai.rat-nhieu .bong::before{width:12px;height:12px;left:-8px}
 .thoai.rat-nhieu.chat .bong .zh.co-ruby{font-size:21px;line-height:1.5}.thoai.rat-nhieu.chat .bong rt{font-size:9.5px}.thoai.rat-nhieu.chat .dong .av{width:34px;height:34px}
-.thoai.chat2{gap:1px}.thoai.chat2 .bong .zh.co-ruby{font-size:19px;line-height:1.45}.thoai.chat2 .bong rt{font-size:9px}.thoai.chat2 .bong{padding:0 10px 0}.thoai.chat2 .dong .av{width:30px;height:30px}.thoai.chat2 .dong .ten{font-size:11px}
+.thoai.chat.chat2{gap:2px}.thoai.chat.chat2 .bong .zh.co-ruby{font-size:22px;line-height:1.5}.thoai.rat-nhieu.chat.chat2 .bong .zh.co-ruby{font-size:19px;line-height:1.45}.thoai.chat2 .bong rt{font-size:9px}.thoai.chat2 .bong{padding:0 10px 0}.thoai.chat2 .dong .av{width:30px;height:30px}.thoai.chat2 .dong .ten{font-size:11px}
 .thoai.nhieu{gap:6px}.thoai.nhieu .dong .av{width:52px;height:52px}.thoai.nhieu .dong .ai{width:76px}.thoai.nhieu .dong .ten-py{display:none}.thoai.nhieu .bong{padding:2px 16px 4px}.thoai.nhieu .bong .zh.co-ruby{font-size:28px;line-height:1.85}.thoai.nhieu .bong rt{font-size:14px}
 .bong .zh.co-ruby{font-size:34px;line-height:1.95;padding-top:2px}
 .thoai.chat{gap:3px}.thoai.chat .dong .av{width:46px;height:46px}.thoai.chat .bong{padding:1px 14px 3px}.thoai.chat .bong .zh.co-ruby{font-size:26px;line-height:1.6}.thoai.chat .bong .zh{font-size:28px}.thoai.chat .bong .vi{font-size:13.5px;line-height:1.15}.thoai.chat .bong rt{font-size:13px}
@@ -569,7 +569,8 @@ button{font:inherit;cursor:pointer}
 .np-phai:has(.nb:not(.da-xem)) .nb ~ .np-ghi{display:none}   /* ô ghi nhớ chỉ hiện khi đã mở hết các bước */
 .nb-ghi{margin-top:7px;font-size:15.5px;line-height:1.4;font-weight:700;color:var(--muc-phu)}
 .nb-ghi b{color:var(--la-dam)}
-.np-phai.chat .nb-vande{padding:3px 14px;margin-bottom:6px}.np-phai.chat .nb{margin-bottom:5px}.np-phai.chat .nb-dau{padding:4px 14px;font-size:16.5px}.np-phai.chat .nb-than{padding:7px 18px 6px}.np-phai.chat .nb-c{font-size:28px}.np-phai.chat .nb-o{min-height:40px;padding:2px 13px 3px}.np-phai.chat .nb-o b{font-size:22px}.np-phai.chat .nb-vande .c{font-size:27px}.np-phai.chat .nb-luoi{row-gap:2px}
+.np-phai.chat .nb-vande{padding:3px 14px;margin-bottom:6px}.np-phai.chat .nb{margin-bottom:5px}.np-phai.chat .nb-dau{padding:4px 14px;font-size:16.5px}.np-phai.chat .nb-than{padding:7px 18px 6px}.np-phai.chat2{padding:12px 20px}.np-phai.chat2 .nb-vande .c{font-size:24px}.np-phai.chat2 .nb-vande small{font-size:14.5px;line-height:1.2}.np-phai.chat2 .nb-dau{padding:2px 12px;font-size:15.5px}.np-phai.chat2 .nb-dau .tom{font-size:19px}.np-phai.chat2 .nb{margin-bottom:4px}.np-phai.chat2 .nb-than{padding:4px 14px}.np-phai.chat2 .nb-ghi{margin-top:3px;font-size:14px}.np-phai.chat2 .np-ghi{margin-top:4px;padding:4px 12px;font-size:14.5px}
+.np-phai.chat .nb-c{font-size:28px}.np-phai.chat .nb-o{min-height:40px;padding:2px 13px 3px}.np-phai.chat .nb-o b{font-size:22px}.np-phai.chat .nb-vande .c{font-size:27px}.np-phai.chat .nb-luoi{row-gap:2px}
 .np-phai.chat .np-ct{margin-bottom:6px}.np-phai.chat .np-o{padding:3px 16px}.np-phai.chat .np-o b{font-size:26px}.np-phai.chat .np-vd{gap:2px}.np-phai.chat .np-cau{padding:2px 6px}.np-phai.chat .vd-o,.np-phai.chat .np-cau .dau{font-size:27px}.np-phai.chat .np-ghi{margin-top:8px;padding:7px 14px;font-size:15.5px}
 .xep-ds{display:flex;flex-direction:column;gap:14px}
 .xep{border:2px dashed var(--vien);border-radius:18px;padding:10px 16px}
@@ -1570,7 +1571,7 @@ DATA.phan.forEach((p, k) => {
   (p.sau || []).forEach(x => them(x, { c, k }));
 });
 const C_CHU = DATA.phan.length + 1, C_LUYEN = DATA.phan.length + 2;   // số chặng tính theo số 课文 (HSK1: 3, HSK2: 4)
-them('chuong', { c: C_CHU, k: 'chu' }); them('viettay', { c: C_CHU }); them('bothu', { c: C_CHU }); them('nham', { c: C_CHU });
+them('chuong', { c: C_CHU, k: 'chu' }); if (DATA.vietTay) them('viettay', { c: C_CHU }); them('bothu', { c: C_CHU }); them('nham', { c: C_CHU });
 them('chuong', { c: C_LUYEN, k: 'luyen' }); them('khoidong', { c: C_LUYEN });
 (DATA.vanDungCuoi || []).forEach((x, n) => them('vandung', { c: C_LUYEN, cuoi: true, n })); if (DATA.vanHoa) them('vanhoa', { c: C_LUYEN }); if (DATA.rao) them('rao', { c: C_LUYEN }); them('quiz', { c: C_LUYEN }); them('check', { c: C_LUYEN }); them('cuoi', { c: C_LUYEN });
 const dauChuong = c => TRANG.findIndex(t => t.c === c && t.loai !== 'bia' && t.loai !== 'mucluc' && t.loai !== 'muctieu') ;
@@ -1673,7 +1674,7 @@ VE.chuong = (t, el) => {
     anh = `<figure class="polar nho" data-anh="${p.anh}" style="margin:0;cursor:zoom-in"><img src="${md(p.anh)}" alt=""><figcaption>${p.tu.length} từ mới · ${p.khoa.length} ${p.kieu === 'tin' ? 'câu' : 'câu thoại'}</figcaption></figure>`;
   } else if (t.k === 'chu') {
     noi = `<div class="so-tron">${String(C_CHU + 1).padStart(2, '0')}</div><div class="chuong-zh zh">汉字</div><div class="chuong-vi">Chữ Hán của bài</div>
-      <span class="vang">${[...DATA.vietTay].length} chữ phải viết tay · ${DATA.boThu.length} bộ thủ · ${DATA.nham.length} cặp chữ dễ nhầm</span>`;
+      <span class="vang">${DATA.vietTay ? [...DATA.vietTay].length + ' chữ phải viết tay · ' : ''}${DATA.boThu.length} bộ thủ · ${DATA.nham.length} cặp chữ dễ nhầm</span>`;
   } else {
     noi = `<div class="so-tron">${String(C_LUYEN + 1).padStart(2, '0')}</div><div class="chuong-zh zh">练一练</div><div class="chuong-vi">Luyện tập & trò chơi</div>
       <span class="vang">${['Nhìn tranh nói lời', ...(DATA.vanDungCuoi || []).map(x => x.nhan || 'Vận dụng'), DATA.vanHoa ? 'Văn hoá' : '', DATA.rao ? 'Đọc nhanh không vấp' : '', 'Em nói gì?', 'Tổng kết'].filter(Boolean).join(' · ')}</span>`;
@@ -1824,6 +1825,7 @@ VE.nguphap = (t, el) => {
     if (doc() && !l.classList.contains('hep')) l.classList.add('hep');
     if (doc() && !l.classList.contains('hep2')) l.classList.add('hep2');
     if (doc()) phai.classList.add('chat');
+    if (doc()) phai.classList.add('chat2');
   });
   const chon = k => {
     dungDoc();
@@ -1836,7 +1838,7 @@ VE.nguphap = (t, el) => {
       if (bt) bt.onclick = () => { viTri[dm]++; chon(k); };
       if (bn) bn.onclick = () => moLop('📌 Ghi nhớ', `<span class="zh">${esc(g.ten)}</span>`, `<p style="font-size:20px">${dam(g.ghi)}</p>`);
     }
-    phai.classList.remove('chat'); if (phai.scrollHeight > phai.clientHeight + 2) phai.classList.add('chat');   // dư chữ thì co lại một nấc
+    phai.classList.remove('chat', 'chat2'); if (phai.scrollHeight > phai.clientHeight + 2) phai.classList.add('chat');   // dư chữ thì co lại một nấc
     $$('.np-muc', el).forEach(b => b.classList.toggle('bat', b.dataset.muc === k));
     if (k === 'ct') { $$('.nb-dau', phai).forEach(b => b.onclick = () => {   // mở một bước thì các bước khác thu lại thành một dòng (kèm câu mẫu nếu đã xem)
       const o = b.parentElement, dang = o.classList.contains('mo');
@@ -1892,9 +1894,10 @@ VE.khoa = (t, el) => {
   $('#hc', el).onclick = e => { const an = th.classList.toggle('an-chu'); e.currentTarget.classList.toggle('bat', an); e.currentTarget.innerHTML = an ? '🙈 Đang che chữ' : '👁 Đang hiện chữ'; if (!an) sao('khoa' + t.k, 1, e.currentTarget); vua(); };
   // tự co bài khoá cho vừa khung (bật Dịch hoặc câu dài): thử thêm 'nhieu' rồi 'chat'
   const goc = th.classList.contains('nhieu'), kh = $('.khoa', el);
-  const vua = () => { th.classList.toggle('nhieu', goc); th.classList.remove('chat', 'chat2');
+  const vua = () => { th.style.zoom = ''; th.classList.toggle('nhieu', goc); th.classList.remove('chat', 'chat2');
     const tran = () => { const k = kh.getBoundingClientRect(), a = th.firstElementChild.getBoundingClientRect(), b = th.lastElementChild.getBoundingClientRect(); return k.height > 0 && (a.top < k.top - 1 || b.bottom > k.bottom + 1); };
-    if (tran()) th.classList.add('nhieu'); if (tran()) th.classList.add('chat'); if (tran()) th.classList.add('chat2'); };   // chat2: nấc cuối cho bài khoá 8 câu có câu dài
+    if (tran()) th.classList.add('nhieu'); if (tran()) th.classList.add('chat'); if (tran()) th.classList.add('chat2');
+    for (let z = .96; z >= .7 && tran(); z -= .04) th.style.zoom = z; };   // chat2: nấc cuối cho bài khoá 8 câu có câu dài
   requestAnimationFrame(vua); setTimeout(vua, 30); setTimeout(vua, 400); document.fonts && document.fonts.ready.then(() => el.contains(th) && vua());
   $('#dc', el).onclick = e => { th.classList.toggle('hien-dich'); e.currentTarget.classList.toggle('bat'); vua(); };
   // ẩn / hiện phiên âm: giữ nguyên lựa chọn khi sang bài khoá khác (cô chốt 28/11)
