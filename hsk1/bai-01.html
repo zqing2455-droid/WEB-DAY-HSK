@@ -283,6 +283,10 @@ button{font:inherit;cursor:pointer}
 .cum-hang{display:flex;gap:12px;flex-wrap:wrap}
 .cum{border:2px dashed var(--vien);background:#fff;border-radius:16px;padding:6px 16px;text-align:left}
 .cum:hover{border-style:solid;background:var(--la-nhat)}
+.cum-hang.ba{gap:10px}.cum-hang.ba .cum{padding:4px 13px}.cum-hang.ba .cum .zh{font-size:27px}
+.cum-nghia{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;align-items:center}
+.cum-nghia>b{font:800 15.5px "Nunito";color:var(--la-dam);white-space:nowrap}
+.cum-nghia .cum{padding:2px 14px 4px}.cum-nghia .cum .zh{font-size:26px}.cum-nghia .cum-hang{gap:10px}
 .cum .zh{font-size:31px;font-weight:700;display:block;line-height:1.25}
 .cum .py{font-size:15px}
 .cum .vi{font-size:14px;color:var(--muc-phu);margin-left:6px}
@@ -690,6 +694,8 @@ const DATA = {
         { vai: '王一飞', zh: 'AI小语，你好！', py: 'AI Xiǎoyǔ, nǐ hǎo!', vi: 'Chào AI Tiểu Ngữ!' },
         { vai: '小语', zh: '王老师，你好！', py: 'Wáng lǎoshī, nǐ hǎo!', vi: 'Em chào cô Vương ạ!' },
       ],
+      // thứ tự DẠY thẻ (cô chốt 30/11): mỗi thẻ chỉ dùng từ đã dạy trước nó; bảng từ bên dưới giữ thứ tự sách để khớp ghi âm
+      day: ['你好', '王老师'],
       tu: [
         { w: '你好', py: 'nǐ hǎo', loai: 'lời chào · 问候语', hv: 'NHĨ HẢO', nghia: 'xin chào', anh: 'tu-你好.jpg',
           khi: 'Khi gặp MỘT người ngang hàng, hoặc người chưa rõ vai, trong lần gặp đầu của ngày.',
@@ -697,7 +703,7 @@ const DATA = {
           meo: '你 = 亻 (bộ nhân đứng, người) + 尔 · 好 = 女 (bộ nữ) + 子 (bộ tử) → gặp NGƯỜI thì chúc điều TỐT.<br>Đọc: viết <b>nǐ hǎo</b> nhưng đọc <b>ní hǎo</b> — hai thanh 3 liền nhau thì chữ trước nhảy lên thanh 2.',
           cum: [['你好！', 'Nǐ hǎo!', 'Xin chào!'], ['小语，你好！', 'Xiǎoyǔ, nǐ hǎo!', 'Chào Tiểu Ngữ!']],
           cau: ['AI小语，你好！', 'AI Xiǎoyǔ, nǐ hǎo!'],
-          hoi: [{ q: '你好！', qv: 'Chào bạn!', d: '你好！' }, { q: '同学，你好！', qv: 'Chào cậu!', d: '你好！' }],
+          hoi: [{ q: '你好！', qv: 'Chào bạn!', d: '你好！' }, { q: '小语，你好！', qv: 'Chào Tiểu Ngữ!', d: '你好！' }],
           mo: [['您好', 'nín hǎo', 'chào (kính trọng)', 'gần nghĩa'], ['大家好', 'dàjiā hǎo', 'chào mọi người', 'cụm hay gặp'], ['你们好', 'nǐmen hǎo', 'chào các bạn', 'cụm hay gặp'], ['再见', 'zàijiàn', 'tạm biệt', 'trái nghĩa']],
           chu: '你好' },
         { w: '王老师', py: 'Wáng lǎoshī', loai: 'danh từ riêng · 专有名词', hv: 'VƯƠNG LÃO SƯ', nghia: 'cô Vương / thầy Vương', anh: 'tu-王老师.jpg', rieng: true,
@@ -706,7 +712,7 @@ const DATA = {
           meo: 'Hán–Việt đọc thẳng là VƯƠNG LÃO SƯ — đúng y thứ tự tiếng Trung; tiếng Việt mình nói ngược lại ("cô Vương" = chức danh + tên).<br>王 ba nét ngang như ba tầng vương miện.',
           cum: [['王老师', 'Wáng lǎoshī', 'cô Vương'], ['王老师，你好！', 'Wáng lǎoshī, nǐ hǎo!', 'Em chào cô Vương!']],
           cau: ['王老师，你好！', 'Wáng lǎoshī, nǐ hǎo!'],
-          hoi: [{ q: '王老师，您好！', qv: 'Em chào cô Vương ạ!', d: '你好！' }, { q: '王老师，再见！', qv: 'Em chào cô Vương, em về ạ!', d: '再见！' }],
+          hoi: [{ q: '王老师，你好！', qv: 'Em chào cô Vương ạ!', d: '你好！' }, { q: '小语，你好！', qv: '(Cô đóng vai cô Vương) Chào Tiểu Ngữ!', d: '王老师，你好！' }],
           chu: '王老师' },
       ],
     },
@@ -724,70 +730,71 @@ const DATA = {
         { vai: '学生们', zh: '你好，小语！', py: 'Nǐ hǎo, Xiǎoyǔ!', vi: 'Chào Tiểu Ngữ!' },
       ],
       sau: ['sosanh'],
+      day: ['老师', '好', '大家', '学生', '们', '您', '你们'],
       tu: [
-        { w: '好', py: 'hǎo', loai: 'tính từ · 形容词', hv: 'HẢO', nghia: 'tốt, đẹp, khoẻ', anh: 'tu-好.jpg',
-          khi: 'Khi khen một thứ là ổn, là được — và là chữ khoá đứng cuối MỌI lời chào.',
-          the: '称呼 + 好 (làm lời chào) · 很好 (làm lời khen).',
-          meo: '女 (bộ nữ — con gái, phụ nữ) + 子 (bộ tử — đứa con) → người phụ nữ bên đứa con là điều TỐT ĐẸP.<br>Chữ hội ý: nhìn hai phần là đoán ra nghĩa.',
-          cum: [['你好', 'nǐ hǎo', 'xin chào'], ['大家好', 'dàjiā hǎo', 'chào mọi người']],
-          cau: ['大家好！', 'Dàjiā hǎo!'],
-          hoi: [{ q: '老师好！', qv: 'Em chào cô!', d: '同学们好！' }, { q: '老师们好！', qv: 'Chúng em chào các thầy cô!', d: '同学们好！／大家好！' }],
-          mo: [['很好', 'hěn hǎo', 'rất tốt', 'cụm hay gặp'], ['好吃', 'hǎochī', 'ngon', 'từ ghép'], ['好看', 'hǎokàn', 'đẹp, xem hay', 'từ ghép'], ['好听', 'hǎotīng', 'nghe hay', 'từ ghép']],
-          chu: '好' },
         { w: '大家', py: 'dàjiā', loai: 'đại từ · 人称代词', hv: 'ĐẠI GIA', nghia: 'mọi người, cả nhà', anh: 'tu-大家.jpg',
           khi: 'Khi nói với CẢ NHÓM như một khối — kể cả khi chính mình cũng nằm trong nhóm đó.',
           the: '大家 + 好 · 大家 làm chủ ngữ; TUYỆT ĐỐI không gắn 们.',
           meo: 'Hán–Việt ĐẠI GIA = "nhà lớn" → cả nhà → mọi người.<br>家 = 宀 (bộ miên, mái nhà) + 豕 (con lợn): ngày xưa dưới mái nhà có nuôi lợn mới gọi là một cái nhà.',
-          cum: [['大家好！', 'Dàjiā hǎo!', 'Chào mọi người!'], ['大家，再见！', 'Dàjiā, zàijiàn!', 'Tạm biệt mọi người!']],
+          cum: [['大家好！', 'Dàjiā hǎo!', 'Chào mọi người!'], ['老师好！大家好！', 'Lǎoshī hǎo! Dàjiā hǎo!', 'Em chào cô! Chào mọi người!']],
           cau: ['大家好！', 'Dàjiā hǎo!'],
-          hoi: [{ q: '大家好！', qv: 'Chào mọi người!', d: '老师好！／老师，您好！' }, { q: '大家，再见！', qv: 'Tạm biệt mọi người!', d: '老师，再见！' }],
+          hoi: [{ q: '大家好！', qv: 'Chào cả lớp!', d: '老师好！' }, { q: '王老师好！', qv: '(Cả lớp) Chúng em chào cô Vương!', d: '大家好！' }],
           mo: [['家', 'jiā', 'nhà', 'cùng chữ'], ['家人', 'jiārén', 'người nhà', 'cùng chữ'], ['大学', 'dàxué', 'đại học', 'cùng chữ'], ['我们', 'wǒmen', 'chúng ta', 'gần nghĩa']],
           chu: '大家' },
-        { w: '老师', py: 'lǎoshī', loai: 'danh từ · 名词', hv: 'LÃO SƯ', nghia: 'thầy giáo, cô giáo', anh: 'tu-老师.jpg',
-          khi: 'Khi gọi thầy cô (thay cho tên), hoặc khi kể về nghề của một người.',
-          the: '老师 đứng một mình để gọi · HỌ + 老师 khi biết họ · 老师 + 们 khi gọi nhiều thầy cô.',
-          meo: 'Hán–Việt LÃO SƯ. 老 mang 耂 (bộ lão) — hình người già tóc dài chống gậy; 师 có 巾 (bộ cân, cái khăn).<br>老 ở đây KHÔNG có nghĩa "già" — đó là tiếng đệm tỏ ý kính trọng.',
-          cum: [['老师好！', 'Lǎoshī hǎo!', 'Em chào cô!'], ['王老师', 'Wáng lǎoshī', 'cô Vương']],
-          cau: ['老师，您好！', 'Lǎoshī, nín hǎo!'],
-          hoi: [{ q: '老师，您好！', qv: 'Em chào cô ạ!', d: '同学们好！' }, { q: '谢谢老师！', qv: 'Em cảm ơn cô!', d: '不客气！' }],
-          mo: [['中文老师', 'Zhōngwén lǎoshī', 'giáo viên tiếng Trung', 'cụm hay gặp'], ['老师们', 'lǎoshīmen', 'các thầy cô', 'cụm hay gặp'], ['学生', 'xuésheng', 'học sinh', 'trái nghĩa'], ['医生', 'yīshēng', 'bác sĩ', 'cùng nhóm']],
-          chu: '老师' },
+        { w: '好', py: 'hǎo', loai: 'tính từ · 形容词', hv: 'HẢO', nghia: 'tốt, giỏi; dùng để chào', anh: 'tu-好.jpg',
+          khi: 'Khi khen một thứ là ổn, là được — và là chữ khoá đứng cuối MỌI lời chào.',
+          the: '称呼 + 好 (làm lời chào) · 很好 (làm lời khen).',
+          meo: '女 (bộ nữ — con gái, phụ nữ) + 子 (bộ tử — đứa con) → người phụ nữ bên đứa con là điều TỐT ĐẸP.<br>Chữ hội ý: nhìn hai phần là đoán ra nghĩa.',
+          cum: [['你好', 'nǐ hǎo', 'xin chào', 'chào'], ['老师好！', 'Lǎoshī hǎo!', 'Em chào cô!', 'chào'], ['好老师', 'hǎo lǎoshī', 'cô giáo giỏi', 'tốt, giỏi']],
+          cau: ['老师好！', 'Lǎoshī hǎo!'], cauNhan: 'Câu ví dụ',
+          hoi: [{ q: '老师好！', qv: 'Em chào cô!', d: '你好！' }, { q: '王老师好！', qv: 'Em chào cô Vương!', d: '你好！' }],
+          mo: [['很好', 'hěn hǎo', 'rất tốt', 'cụm hay gặp'], ['好吃', 'hǎochī', 'ngon', 'từ ghép'], ['好看', 'hǎokàn', 'đẹp, xem hay', 'từ ghép'], ['好听', 'hǎotīng', 'nghe hay', 'từ ghép']],
+          chu: '好' },
         { w: '学生', py: 'xuésheng', loai: 'danh từ · 名词', hv: 'HỌC SINH', nghia: 'học sinh', anh: 'tu-学生.jpg',
           khi: 'Khi KỂ vai của mình hoặc của người khác — KHÔNG dùng để gọi ai.',
           the: 'Học nguyên cụm; gắn 们 được: 学生们. Muốn GỌI thì phải đổi sang 同学 (học ở Phần 3).',
           meo: 'Hán–Việt HỌC SINH trùng luôn tiếng Việt.<br>学 = đứa trẻ 子 (bộ tử) ngồi dưới mái nhà; 生 = mầm cây mọc nhú lên khỏi mặt đất.<br>Đọc: 生 ở đây là KHINH THANH — <b>xuésheng</b>.',
-          cum: [['学生', 'xuésheng', 'học sinh'], ['学生们', 'xuéshengmen', 'các học sinh']],
-          cau: ['学生们', 'xuéshengmen'],
-          hoi: [{ q: '老师？学生？', qv: '(Cô chỉ vào em) Thầy cô hay học sinh?', d: '学生。' }, { q: '老师们？学生们？', qv: '(Cô chỉ cả lớp) Các em là thầy cô hay học sinh?', d: '学生们。' }],
+          cum: [['好学生', 'hǎo xuésheng', 'học sinh giỏi'], ['老师、学生', 'lǎoshī, xuésheng', 'thầy cô và học sinh']],
+          cau: ['好学生！', 'Hǎo xuésheng!'], cauNhan: 'Câu ví dụ',
+          hoi: [{ q: '老师？学生？', qv: '(Cô chỉ vào em) Thầy cô hay học sinh?', d: '学生。' }, { q: '王老师？学生？', qv: '(Cô chỉ vào ảnh cô Vương) Cô Vương hay học sinh?', d: '王老师。' }],
           mo: [['大学生', 'dàxuéshēng', 'sinh viên', 'từ ghép'], ['中学生', 'zhōngxuéshēng', 'học sinh trung học', 'từ ghép'], ['小学生', 'xiǎoxuéshēng', 'học sinh tiểu học', 'từ ghép'], ['老师', 'lǎoshī', 'giáo viên', 'trái nghĩa']],
           chu: '学生' },
         { w: '们', py: 'men', loai: 'hậu tố · 词缀', hv: 'MÔN', nghia: '(đuôi chỉ số nhiều)', anh: 'tu-们.jpg',
           khi: 'Khi muốn nói rõ là NHIỀU NGƯỜI mà trong câu không có số đếm.',
           the: 'Từ chỉ người + 们 · KHÔNG gắn vào đồ vật · KHÔNG đi chung với số đếm (✗三个学生们).',
           meo: '亻 (bộ nhân đứng, người) + 门 (cái cửa, mén — gợi âm) → cả một CỬA người bước ra thì phải là nhiều người.<br>Đọc KHINH THANH: <b>men</b>, nhẹ và ngắn; đọc nặng thành mén là ra chữ 门 (cửa).',
-          cum: [['学生们', 'xuéshengmen', 'các học sinh'], ['老师们', 'lǎoshīmen', 'các thầy cô']],
+          cum: [['学生们', 'xuéshengmen', 'các học sinh'], ['老师们', 'lǎoshīmen', 'các thầy cô'], ['老师们好！', 'Lǎoshīmen hǎo!', 'Em chào các thầy cô!']],
           cau: ['学生们', 'xuéshengmen'],
-          hoi: [{ q: '同学们，你们好！', qv: 'Chào các em!', d: '老师，您好！' }, { q: '老师们，再见！', qv: 'Chúng em chào các thầy cô ạ!', d: '同学们，再见！' }],
+          hoi: [{ q: '老师们好！', qv: 'Chúng em chào các thầy cô!', d: '大家好！' }, { q: '老师们？学生们？', qv: '(Cô chỉ cả lớp) Các em là thầy cô hay học sinh?', d: '学生们。' }],
           mo: [['我们', 'wǒmen', 'chúng tôi', 'từ ghép'], ['他们', 'tāmen', 'họ, các anh ấy', 'từ ghép'], ['她们', 'tāmen', 'các cô ấy', 'từ ghép'], ['同学们', 'tóngxuémen', 'các bạn, các em', 'cụm hay gặp']],
           chu: '们' },
-        { w: '你们', py: 'nǐmen', loai: 'đại từ · 人称代词', hv: 'NHĨ MÔN', nghia: 'các bạn, các em', anh: 'tu-你们.jpg',
-          khi: 'Khi nói với nhóm người đối diện mà mình KHÔNG thuộc nhóm đó.',
-          the: '你 + 们 · 你们 + 好 · làm chủ ngữ bình thường.',
-          meo: '你 + 们 = bạn + đuôi số nhiều.<br>So với 大家: 大家 có thể gồm cả người nói, 你们 thì KHÔNG — cô nói 大家好 (cả cô lẫn trò), Tiểu Ngữ nói 你们好 (chỉ các bạn).',
-          cum: [['你们好！', 'Nǐmen hǎo!', 'Chào các bạn!'], ['谢谢你们', 'xièxie nǐmen', 'cảm ơn các bạn']],
-          cau: ['你们好！', 'Nǐmen hǎo!'],
-          hoi: [{ q: '你们好！', qv: 'Chào các bạn!', d: '你好，小语！' }, { q: '谢谢你们！', qv: 'Cảm ơn các bạn!', d: '不客气！' }],
-          mo: [['我们', 'wǒmen', 'chúng tôi', 'cùng nhóm'], ['他们', 'tāmen', 'họ', 'cùng nhóm'], ['大家', 'dàjiā', 'mọi người', 'gần nghĩa']],
-          chu: '你们' },
+        { w: '老师', py: 'lǎoshī', loai: 'danh từ · 名词', hv: 'LÃO SƯ', nghia: 'thầy giáo, cô giáo', anh: 'tu-老师.jpg',
+          khi: 'Khi gọi thầy cô (thay cho tên), hoặc khi kể về nghề của một người.',
+          the: '老师 đứng một mình để gọi · HỌ + 老师 khi biết họ · 老师 + 们 khi gọi nhiều thầy cô.',
+          meo: 'Hán–Việt LÃO SƯ. 老 mang 耂 (bộ lão) — hình người già tóc dài chống gậy; 师 có 巾 (bộ cân, cái khăn).<br>老 ở đây KHÔNG có nghĩa "già" — đó là tiếng đệm tỏ ý kính trọng.',
+          cum: [['王老师', 'Wáng lǎoshī', 'cô Vương'], ['老师，你好！', 'Lǎoshī, nǐ hǎo!', 'Em chào cô!']],
+          cau: ['王老师，你好！', 'Wáng lǎoshī, nǐ hǎo!'],
+          hoi: [{ q: '老师，你好！', qv: 'Em chào cô!', d: '你好！' }, { q: '王老师，你好！', qv: 'Em chào cô Vương!', d: '你好！' }],
+          mo: [['中文老师', 'Zhōngwén lǎoshī', 'giáo viên tiếng Trung', 'cụm hay gặp'], ['老师们', 'lǎoshīmen', 'các thầy cô', 'cụm hay gặp'], ['学生', 'xuésheng', 'học sinh', 'trái nghĩa'], ['医生', 'yīshēng', 'bác sĩ', 'cùng nhóm']],
+          chu: '老师' },
         { w: '您', py: 'nín', loai: 'đại từ kính · 敬称代词', hv: 'NHẪM', nghia: 'ngài, cô, thầy (kính)', anh: 'tu-您.jpg',
           khi: 'Khi nói với MỘT người trên vai mình — thầy cô, người lớn tuổi, khách, cấp trên.',
           the: '您 + 好 · thay đúng vị trí của 你 · KHÔNG có dạng 您们, nhiều người thì nói 大家.',
           meo: '您 chính là 你 đội thêm 心 (bộ tâm — trái tim) ở dưới → nói với người trên thì phải đặt thêm TRÁI TIM xuống dưới.',
-          cum: [['您好！', 'Nín hǎo!', 'Chào ngài / Em chào cô!'], ['老师，您好！', 'Lǎoshī, nín hǎo!', 'Em chào cô ạ!']],
+          cum: [['您好！', 'Nín hǎo!', 'Chào ngài / Em chào cô!'], ['老师，您好！', 'Lǎoshī, nín hǎo!', 'Em chào cô ạ!'], ['王老师，您好！', 'Wáng lǎoshī, nín hǎo!', 'Em chào cô Vương ạ!']],
           cau: ['老师，您好！', 'Lǎoshī, nín hǎo!'],
-          hoi: [{ q: '您好！', qv: 'Em chào cô ạ!', d: '你好！' }, { q: '老师，谢谢您！', qv: 'Em cảm ơn cô ạ!', d: '不客气！' }],
+          hoi: [{ q: '您好！', qv: 'Em chào cô ạ!', d: '你好！' }, { q: '老师，您好！', qv: '(Cả lớp) Chúng em chào cô ạ!', d: '大家好！' }],
           mo: [['你', 'nǐ', 'bạn (ngang hàng)', 'gần nghĩa'], ['谢谢您', 'xièxie nín', 'cảm ơn (kính trọng)', 'cụm hay gặp'], ['先生', 'xiānsheng', 'ông, ngài', 'cùng nhóm'], ['女士', 'nǚshì', 'bà, quý cô', 'cùng nhóm']],
           chu: '您' },
+        { w: '你们', py: 'nǐmen', loai: 'đại từ · 人称代词', hv: 'NHĨ MÔN', nghia: 'các bạn, các em', anh: 'tu-你们.jpg',
+          khi: 'Khi nói với nhóm người đối diện mà mình KHÔNG thuộc nhóm đó.',
+          the: '你 + 们 · 你们 + 好 · làm chủ ngữ bình thường.',
+          meo: '你 + 们 = bạn + đuôi số nhiều.<br>So với 大家: 大家 có thể gồm cả người nói, 你们 thì KHÔNG — cô nói 大家好 (cả cô lẫn trò), Tiểu Ngữ nói 你们好 (chỉ các bạn).',
+          cum: [['你们好！', 'Nǐmen hǎo!', 'Chào các bạn!'], ['老师们，你们好！', 'Lǎoshīmen, nǐmen hǎo!', 'Em chào các thầy cô!']],
+          cau: ['你们好！', 'Nǐmen hǎo!'],
+          hoi: [{ q: '你们好！', qv: 'Chào các bạn!', d: '你好，小语！' }, { q: '老师们，你们好！', qv: 'Em chào các thầy cô!', d: '你们好！' }],
+          mo: [['我们', 'wǒmen', 'chúng tôi', 'cùng nhóm'], ['他们', 'tāmen', 'họ', 'cùng nhóm'], ['大家', 'dàjiā', 'mọi người', 'gần nghĩa']],
+          chu: '你们' },
       ],
     },
     /* ───────── 课文 3 ───────── */
@@ -802,15 +809,16 @@ const DATA = {
         { vai: '王一飞', zh: '同学们，再见！', py: 'Tóngxuémen, zàijiàn!', vi: 'Tạm biệt các em!' },
         { vai: '学生们', zh: '老师，再见！', py: 'Lǎoshī, zàijiàn!', vi: 'Chúng em chào cô ạ!' },
       ],
+      day: ['谢谢', '不客气', '再见', '同学'],
       tu: [
         { w: '谢谢', py: 'xièxie', loai: 'động từ · 动词', hv: 'TẠ TẠ', nghia: 'cảm ơn', anh: 'tu-谢谢.jpg',
           khi: 'Khi vừa được ai đó giúp một việc, cho một thứ, hoặc nhường mình.',
           the: '谢谢 đứng một mình · 谢谢 + người (谢谢老师 · 谢谢你们).',
           meo: '讠 (bộ ngôn — lời nói) + 射 → lời cảm ơn BẮN ra khỏi miệng. Hán–Việt là TẠ (như "cảm tạ").<br>Đọc: chữ thứ hai KHINH THANH — <b>xièxie</b>.',
-          cum: [['谢谢！', 'Xièxie!', 'Cảm ơn!'], ['谢谢老师', 'xièxie lǎoshī', 'cảm ơn cô']],
+          cum: [['谢谢！', 'Xièxie!', 'Cảm ơn!'], ['谢谢老师', 'xièxie lǎoshī', 'cảm ơn cô'], ['谢谢大家', 'xièxie dàjiā', 'cảm ơn mọi người']],
           cau: ['谢谢！', 'Xièxie!'],
-          hoi: [{ q: '谢谢！', qv: 'Cảm ơn!', d: '不客气！' }, { q: '谢谢大家！', qv: 'Cảm ơn mọi người!', d: '不客气！' }],
-          mo: [['谢谢你', 'xièxie nǐ', 'cảm ơn bạn', 'cụm hay gặp'], ['谢谢大家', 'xièxie dàjiā', 'cảm ơn mọi người', 'cụm hay gặp'], ['谢谢您', 'xièxie nín', 'cảm ơn (kính trọng)', 'cụm hay gặp'], ['对不起', 'duìbuqǐ', 'xin lỗi', 'cùng nhóm']],
+          hoi: [{ q: '好学生！', qv: 'Em giỏi lắm!', d: '谢谢老师！' }, { q: '好老师！', qv: '(Cả lớp khen cô) Cô giáo giỏi quá!', d: '谢谢你们！' }],
+          mo: [['谢谢你', 'xièxie nǐ', 'cảm ơn bạn', 'cụm hay gặp'], ['谢谢您', 'xièxie nín', 'cảm ơn (kính trọng)', 'cụm hay gặp'], ['对不起', 'duìbuqǐ', 'xin lỗi', 'cùng nhóm']],
           chu: '谢谢' },
         { w: '不客气', py: 'bú kèqi', loai: 'câu xã giao · 客套话', hv: 'BẤT KHÁCH KHÍ', nghia: 'không có gì, đừng khách sáo', anh: 'tu-不客气.jpg',
           khi: 'Khi người ta vừa cảm ơn MÌNH — là vế đáp bắt buộc của 谢谢.',
@@ -818,14 +826,14 @@ const DATA = {
           meo: 'Hán–Việt BẤT KHÁCH KHÍ = "đừng khách sáo" — dịch thẳng ra là hiểu.<br>Đọc: 不 vốn là bù, nhưng đứng trước 客 (thanh 4) thì đổi thành <b>bú</b> → bú kèqi. Đây là biến điệu bắt buộc.',
           cum: [['不客气！', 'Bú kèqi!', 'Không có gì!'], ['谢谢！— 不客气！', 'Xièxie! — Bú kèqi!', 'Cảm ơn! — Không có gì!']],
           cau: ['不客气！', 'Bú kèqi!'],
-          hoi: [{ q: '小语，谢谢！', qv: 'Cảm ơn Tiểu Ngữ!', d: '不客气！' }, { q: '同学，谢谢！', qv: 'Cảm ơn cậu nhé!', d: '不客气！' }],
+          hoi: [{ q: '小语，谢谢！', qv: 'Cảm ơn Tiểu Ngữ!', d: '不客气！' }, { q: '谢谢老师！', qv: 'Em cảm ơn cô!', d: '不客气！' }],
           mo: [['没关系', 'méi guānxi', 'không sao', 'gần nghĩa'], ['没事', 'méishì', 'không sao mà', 'gần nghĩa'], ['不', 'bù', 'không', 'cùng chữ'], ['不要', 'búyào', 'đừng, không cần', 'cùng chữ']],
           chu: '不客气' },
         { w: '同学', py: 'tóngxué', loai: 'danh từ · 名词', hv: 'ĐỒNG HỌC', nghia: 'bạn học', anh: 'tu-同学.jpg',
           khi: 'Khi GỌI bạn cùng lớp, hoặc khi thầy cô gọi học trò.',
           the: '同学 gọi một người · 同学们 gọi cả lớp · 同学 để GỌI, 学生 để KỂ. Không biết tên bạn thì cứ gọi 同学.',
           meo: 'Hán–Việt ĐỒNG HỌC = cùng học.<br>同 = 冂 (bộ quynh, vành bao ngoài) + 一 + 口 (bộ khẩu, miệng) → nhiều người CÙNG nói một tiếng dưới một mái = CÙNG, GIỐNG.',
-          cum: [['同学，你好！', 'Tóngxué, nǐ hǎo!', 'Chào bạn!'], ['同学们', 'tóngxuémen', 'các em, các bạn']],
+          cum: [['同学，你好！', 'Tóngxué, nǐ hǎo!', 'Chào bạn!'], ['同学们', 'tóngxuémen', 'các em, các bạn'], ['同学，再见！', 'Tóngxué, zàijiàn!', 'Tạm biệt bạn!']],
           cau: ['同学们，再见！', 'Tóngxuémen, zàijiàn!'],
           hoi: [{ q: '同学们好！', qv: 'Chào các em!', d: '老师好！' }, { q: '同学，再见！', qv: 'Tạm biệt cậu!', d: '再见！' }],
           mo: [['学生', 'xuésheng', 'học sinh', 'gần nghĩa'], ['朋友', 'péngyou', 'bạn bè', 'gần nghĩa'], ['学校', 'xuéxiào', 'trường học', 'cùng chữ'], ['学习', 'xuéxí', 'học tập', 'cùng chữ']],
@@ -834,9 +842,9 @@ const DATA = {
           khi: 'Khi rời đi và còn gặp lại — hết giờ học, chia tay bạn, cúp máy.',
           the: '称呼 + 再见 (vẫn đúng khuôn gọi người trước) · hoặc đứng một mình.',
           meo: '再 = lại + 见 = gặp → Hán–Việt TÁI KIẾN, nghĩa đen là "GẶP LẠI".<br>Người Trung chào tạm biệt bằng lời hẹn gặp lại — nhớ nghĩa đen thì không bao giờ dùng nhầm sang 好.',
-          cum: [['再见！', 'Zàijiàn!', 'Tạm biệt!'], ['老师，再见！', 'Lǎoshī, zàijiàn!', 'Em chào cô ạ! (lúc về)']],
+          cum: [['再见！', 'Zàijiàn!', 'Tạm biệt!'], ['老师，再见！', 'Lǎoshī, zàijiàn!', 'Em chào cô ạ! (lúc về)'], ['大家，再见！', 'Dàjiā, zàijiàn!', 'Tạm biệt mọi người!']],
           cau: ['老师，再见！', 'Lǎoshī, zàijiàn!'],
-          hoi: [{ q: '同学们，再见！', qv: 'Tạm biệt các em!', d: '老师，再见！' }, { q: '小语，再见！', qv: 'Tạm biệt Tiểu Ngữ!', d: '再见！' }],
+          hoi: [{ q: '大家，再见！', qv: 'Tạm biệt cả lớp!', d: '老师，再见！' }, { q: '小语，再见！', qv: 'Tạm biệt Tiểu Ngữ!', d: '再见！' }],
           mo: [['明天见', 'míngtiān jiàn', 'mai gặp lại', 'cụm hay gặp'], ['你好', 'nǐ hǎo', 'xin chào', 'trái nghĩa'], ['再', 'zài', 'lại, nữa', 'cùng chữ'], ['看见', 'kànjiàn', 'nhìn thấy', 'cùng chữ']],
           chu: '再见' },
       ],
@@ -1176,7 +1184,7 @@ DATA.phan.forEach((p, k) => {
   // np.sau = 'khoa' → sau bài khoá
   const nps = [].concat(p.np || []);
   const npSau = dk => nps.forEach((g, n) => { if (dk(g)) them('nguphap', { c, k, n }); });
-  p.tu.forEach((w, j) => { them('the', { c, k, j }); (w.sauThe || []).forEach((x, n) => them('anhto', { c, k, j, n })); });   // sauThe: trang ảnh to (poster mở rộng) ngay sau thẻ từ
+  (p.day ? p.day.map(x => p.tu.findIndex(w => w.w.replace(/\u200B/g, '') === x)) : p.tu.map((_, j) => j)).forEach(j => { const w = p.tu[j]; them('the', { c, k, j }); (w.sauThe || []).forEach((x, n) => them('anhto', { c, k, j, n })); });   // sauThe: trang ảnh to (poster mở rộng) ngay sau thẻ từ
   npSau(g => g.sau !== 'khoa');
   (p.vanDung || []).forEach((x, n) => them('vandung', { c, k, n }));   // nhìn tranh đặt câu, sau ngữ pháp, trước bài khoá
   if (p.nghe) them('nghe', { c, k });                                  // nghe ghi âm, chọn đáp án — trước khi đọc bài khoá
@@ -1345,7 +1353,8 @@ VE.the = (t, el) => {
     </div>
     <div class="the-phai">
       <div class="khoi"><span class="pill">Cụm từ</span>
-        <div class="cum-hang">${w.cum.map(c => `<button class="cum" data-doc="${esc(c[0])}"><span class="zh">${hl(c[0])}</span><span class="py">${esc(c[1])}</span><span class="vi">${esc(c[2])}</span></button>`).join('')}</div></div>
+        ${(() => { const o = c => `<button class="cum" data-doc="${esc(c[0])}"><span class="zh">${hl(c[0])}</span><span class="py">${esc(c[1])}</span><span class="vi">${esc(c[2])}</span></button>`, nhom = [...new Set(w.cum.map(c => c[3] || ''))];
+          return nhom.length > 1 ? `<div class="cum-nghia">${nhom.map((n, i) => `<b>${'①②③④'[i]} ${esc(n)}</b><div class="cum-hang">${w.cum.filter(c => (c[3] || '') === n).map(o).join('')}</div>`).join('')}</div>` : `<div class="cum-hang ${w.cum.length > 2 ? 'ba' : ''}">${w.cum.map(o).join('')}</div>`; })()}</div>
       <div class="khoi"><span class="pill">${w.cauNhan || 'Câu trong bài'}</span>
         <div class="cau-bai ${[...w.cau[0]].length > 8 ? 'dai' : ''}" data-doc="${esc(w.cau[0])}"><span class="zh">${hl(w.cau[0])}</span><span class="py">${esc(w.cau[1])}</span><span style="font-size:22px">🔊</span></div></div>
       <div class="khoi"><span class="pill">Hỏi nhanh</span>
