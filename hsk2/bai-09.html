@@ -357,6 +357,7 @@ button{font:inherit;cursor:pointer}
 .hien-dich .bong .vi{display:block}
 .thoai.rat-nhieu{gap:2px;justify-content:flex-start;align-self:stretch;min-height:0}.thoai.rat-nhieu .dong .av{width:40px;height:40px;border-width:2px}.thoai.rat-nhieu .dong .ten{font-size:12.5px;margin-top:0}.thoai.rat-nhieu .bong{padding:0 12px 1px;border-width:2px;border-radius:14px}.thoai.rat-nhieu .bong .zh.co-ruby{font-size:23px;line-height:1.6;padding-top:0}.thoai.rat-nhieu .dong .ai{width:62px}.thoai.rat-nhieu .bong rt{font-size:10px;padding:0 1px}.thoai.rat-nhieu .bong::before{width:12px;height:12px;left:-8px}
 .thoai.rat-nhieu.chat .bong .zh.co-ruby{font-size:21px;line-height:1.5}.thoai.rat-nhieu.chat .bong rt{font-size:9.5px}.thoai.rat-nhieu.chat .dong .av{width:34px;height:34px}
+.thoai.do,.thoai.do *{transition:none!important;animation:none!important}   /* tắt chuyển động lúc đo, nếu không đo trúng cỡ chữ giữa chừng */
 .thoai.chat.chat2{gap:2px}.thoai.chat.chat2 .bong .zh.co-ruby{font-size:22px;line-height:1.5}.thoai.rat-nhieu.chat.chat2 .bong .zh.co-ruby{font-size:19px;line-height:1.45}.thoai.chat2 .bong rt{font-size:9px}.thoai.chat2 .bong{padding:0 10px 0}.thoai.chat2 .dong .av{width:30px;height:30px}.thoai.chat2 .dong .ten{font-size:11px}
 .thoai.nhieu{gap:6px}.thoai.nhieu .dong .av{width:52px;height:52px}.thoai.nhieu .dong .ai{width:76px}.thoai.nhieu .dong .ten-py{display:none}.thoai.nhieu .bong{padding:2px 16px 4px}.thoai.nhieu .bong .zh.co-ruby{font-size:28px;line-height:1.85}.thoai.nhieu .bong rt{font-size:14px}
 .bong .zh.co-ruby{font-size:34px;line-height:1.95;padding-top:2px}
@@ -1912,10 +1913,11 @@ VE.khoa = (t, el) => {
   $('#hc', el).onclick = e => { const an = th.classList.toggle('an-chu'); e.currentTarget.classList.toggle('bat', an); e.currentTarget.innerHTML = an ? '🙈 Đang che chữ' : '👁 Đang hiện chữ'; if (!an) sao('khoa' + t.k, 1, e.currentTarget); vua(); };
   // tự co bài khoá cho vừa khung (bật Dịch hoặc câu dài): thử thêm 'nhieu' rồi 'chat'
   const goc = th.classList.contains('nhieu'), kh = $('.khoa', el);
-  const vua = () => { th.style.zoom = ''; th.classList.toggle('nhieu', goc); th.classList.remove('chat', 'chat2');
+  const vua = () => { th.classList.add('do'); th.style.zoom = ''; th.classList.toggle('nhieu', goc); th.classList.remove('chat', 'chat2');
     const tran = () => { const k = kh.getBoundingClientRect(), a = th.firstElementChild.getBoundingClientRect(), b = th.lastElementChild.getBoundingClientRect(); return k.height > 0 && (a.top < k.top - 1 || b.bottom > k.bottom + 1); };
     if (tran()) th.classList.add('nhieu'); if (tran()) th.classList.add('chat'); if (tran()) th.classList.add('chat2');
-    for (let z = .96; z >= .7 && tran(); z -= .04) th.style.zoom = z; };   // chat2: nấc cuối cho bài khoá 8 câu có câu dài
+    for (let z = .96; z >= .7 && tran(); z -= .04) th.style.zoom = z;
+    void th.offsetHeight; th.classList.remove('do'); };   // chat2: nấc cuối cho bài khoá 8 câu có câu dài
   requestAnimationFrame(vua); setTimeout(vua, 30); setTimeout(vua, 400); document.fonts && document.fonts.ready.then(() => el.contains(th) && vua());
   $('#dc', el).onclick = e => { th.classList.toggle('hien-dich'); e.currentTarget.classList.toggle('bat'); vua(); };
   // ẩn / hiện phiên âm: giữ nguyên lựa chọn khi sang bài khoá khác (cô chốt 28/11)
