@@ -63,7 +63,7 @@ h1{font:800 40px/1.1 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--rung-dam
       <a class="ve" href="../">← Tất cả cấp độ</a><br>
       <span class="nhan">新HSK教程3</span>
       <h1>Web dạy học HSK3</h1>
-      <p class="phu">Trình chiếu trên lớp · 1 bài · Giáo viên: Thanh Trúc</p>
+      <p class="phu">Trình chiếu trên lớp · 2 bài · Giáo viên: Thanh Trúc</p>
     </div>
     <p class="goi-y">Bấm vào bài để mở. Mỗi bài là một tệp lớn (vài MB), lần đầu mở cần chờ vài giây. Chiếu toàn màn hình bằng nút <b>⛶</b> ở góc dưới.</p>
   </div>
@@ -73,6 +73,7 @@ h1{font:800 40px/1.1 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--rung-dam
 <script>
 const BAI = [
   ['我们去机场接你们', 'Wǒmen qù jīchǎng jiē nǐmen', 'Chúng tôi ra sân bay đón các bạn', '', 1],
+  ['你们想吃什么就点什么', 'Nǐmen xiǎng chī shénme jiù diǎn shénme', 'Các bạn muốn ăn gì thì gọi nấy', '', 2],
 ];
 document.getElementById('ds').innerHTML = BAI.map(([han, py, vi, cd, so], i) => {
   const n = String(so || i + 1).padStart(2, '0');
