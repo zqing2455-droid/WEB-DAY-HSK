@@ -1044,7 +1044,8 @@ svg.hoa{display:none !important}
 .hoi-thoai.gon{gap:6px}.hoi-thoai.gon .bong-chat .han{font-size:22.5px;line-height:1.3}.hoi-thoai.gon .bong-chat{padding-top:5px;padding-bottom:5px}
 .hoi-thoai.gon2{gap:3px}.hoi-thoai.gon2 .bong-chat .han{font-size:21px;line-height:1.25}.hoi-thoai.gon2 .ava-tron{width:38px;height:38px}.hoi-thoai.gon2 .canh-band{padding-top:0;padding-bottom:0}
 .hoi-thoai.gon3 .bong-chat .han{font-size:20px;line-height:1.2}.hoi-thoai.gon3 .bong-chat{padding-top:3px;padding-bottom:3px}.hoi-thoai.gon3 .py,.hoi-thoai.gon3 .vi{font-size:14.2px;line-height:1.3;margin-top:0}.hoi-thoai.gon3 .cau-doan .han{font-size:22.5px;line-height:1.5}.hoi-thoai.gon3 .doan{padding:9px 16px;margin-bottom:4px}.hoi-thoai.gon3.hien-py .cau-doan{margin-bottom:5px}.hoi-thoai.gon3 .ava-tron{width:34px;height:34px}.hoi-thoai.gon3 .canh-band{font-size:13px;line-height:1.3}.hoi-thoai.gon3 .canh-band .han{font-size:16px}
-.hoi-thoai.gon4{gap:2px;padding-bottom:2px}.hoi-thoai.gon4 .bong-chat .han{font-size:19px}.hoi-thoai.gon4 .bong-chat{padding-top:1px;padding-bottom:1px}.hoi-thoai.gon4 .py,.hoi-thoai.gon4 .vi{font-size:13px;line-height:1.2}.hoi-thoai.gon4 .cau-doan .han{font-size:20px;line-height:1.25}.hoi-thoai.gon4 .canh-band{display:none}
+.hoi-thoai.gon4{gap:3px;padding-bottom:2px}.hoi-thoai.gon4 .bong-chat .han{font-size:19.5px}.hoi-thoai.gon4 .bong-chat{padding-top:2px;padding-bottom:2px}.hoi-thoai.gon4 .py,.hoi-thoai.gon4 .vi{font-size:13.8px;line-height:1.25}.hoi-thoai.gon4 .cau-doan .han{font-size:21.5px;line-height:1.35}.hoi-thoai.gon4 .doan{padding:7px 16px;margin-bottom:2px}.hoi-thoai.gon4.hien-py .cau-doan{margin-bottom:3px}.hoi-thoai.gon4 .canh-band{padding:0 14px;font-size:12.5px;line-height:1.2}.hoi-thoai.gon4 .canh-band .han{font-size:15px}
+.hoi-thoai.gon5{gap:2px}.hoi-thoai.gon5 .bong-chat .han{font-size:19px}.hoi-thoai.gon5 .bong-chat{padding-top:1px;padding-bottom:1px}.hoi-thoai.gon5 .py,.hoi-thoai.gon5 .vi{font-size:13px;line-height:1.2}.hoi-thoai.gon5 .cau-doan .han{font-size:20px;line-height:1.25}.hoi-thoai.gon5 .canh-band{display:none}
 /* ngữ pháp: chữ, ảnh to hơn */
 .anh-np{grid-template-columns:290px 1fr;gap:22px}
 .diem-np .tranh,.anh-np .tranh{height:200px;font-size:64px}
@@ -1333,7 +1334,7 @@ const TRANG = [{ loai: 'bia', tram: -1 }, { loai: 'khoi', tram: -1 }];
 DATA.tram.forEach((t, i) => {
   TRANG.push({ loai: 'biakhoa', tram: i }, { loai: 'bang', tram: i });   // mỗi trạm mở bằng trang bìa bài khoá
   // ngữ pháp TRÙNG với một từ ★ của trạm → dạy gộp: trang ngữ pháp đứng ngay sau thẻ từ đó, không tách ra sau bài khoá
-  const gop = t.tu.findIndex(w => w.sao && w.np && w.np.so === t.so);
+  const gop = -1;   // HSK3: ngữ pháp luôn sau hết từ của phần, không gộp vào thẻ từ
   t.tu.forEach((w, j) => { if (w.sao) { TRANG.push({ loai: 'the', tram: i, j }); if (j === gop) TRANG.push({ loai: 'np', tram: i, gop: j }); } });
   TRANG.push({ loai: 'vandung', tram: i });
   [].concat(t.tu.some(w => !w.sao) ? ['tu'] : [], t.chu.length ? ['chu'] : [], gop < 0 && t.np ? ['np'] : [], ['khoa'], t.tau.length ? ['tau'] : []).forEach(l => TRANG.push({ loai: l, tram: i }));   // HSK3: ngữ pháp đứng TRƯỚC bài khoá (nhịp giáo án: từ → ngữ pháp → bài khoá)
@@ -1816,7 +1817,7 @@ function xepTau(t, k) {
 /* ══════════ 8 · về đích: chọn câu trả lời theo bài khoá ══════════ */
 function chonTraLoi() {
   const ds = tron(DATA.hoi_dap).map(q => {
-    const khac = tron(DATA.hoi_dap.filter(x => x.d !== q.d)).slice(0, 2).map(x => ({ s: x.d, ok: 0 }));
+    const khac = q.sai ? q.sai.map(s => ({ s, ok: 0 })) : tron(DATA.hoi_dap.filter(x => x.d !== q.d)).slice(0, 2).map(x => ({ s: x.d, ok: 0 }));
     return { ...q, pa: tron([{ s: q.d, ok: 1 }, ...khac]) };
   });
   let c = 0, diem = 0; const kq = [];
@@ -2004,7 +2005,7 @@ LINH_VAT = MEO.ngoi.replace('<svg', '<svg class="linh-vat"');
 bia = () => {
   $('#trang').innerHTML = `<section class="tam cr-bia"><div class="cr-day"></div>
     <div class="cr-bang"><span class="cr-nhan">New HSK Course 3 · Bài ${DATA.bai}</span>
-      <h1>${esc(DATA.ten)}</h1><div class="py">${esc(DATA.ten_py)}</div><div class="vi">${esc(DATA.ten_vi)}</div>
+      <h1 style="font-size:${Math.min(94, Math.floor(830 / ([...DATA.ten].length * 1.05)))}px;white-space:nowrap">${esc(DATA.ten)}</h1><div class="py">${esc(DATA.ten_py)}</div><div class="vi">${esc(DATA.ten_vi)}</div>
       <button class="nut chinh" id="bat-dau">Bắt đầu hành trình →</button></div>
     <div class="cr-doi">${DATA.tram.map((t, k) => `<button data-k="${k}">${t.khoa.anh && md(t.khoa.anh) ? `<img class="ah" src="${md(t.khoa.anh)}" alt="">` : `<span class="ah"></span>`}<span class="ten">Trạm ${k + 1} · ${esc(t.ten)}<span class="han">${esc(tenMau(t.np))}</span></span></button>`).join('')}</div></section>`;
   $('#bat-dau').onclick = () => sang(1);
@@ -2021,8 +2022,9 @@ biaKhoa = (t, k) => {
   if (coAnh) $('#bk-anh').onclick = () => xemAnh(B.anh, esc(B.ten));
 };
 /* mèo theo trang: mỗi trang một tổ hợp khác nhau, chỉ đứng ở mép ngoài bảng nên không che chữ */
+const NEN_O = ['the'];   // loại trang dùng nền HSK4 quyển thượng (khung rêu, giấy kẻ ô, mèo đen)
 const trangTri = () => {
-  const tg = TRANG[S.i], K = $('#khung'); K.dataset.mau = S.i % 3; K.classList.toggle('nen-o', ['the'].includes(tg.loai)); $('#ren').classList.toggle('day', S.i % 2 === 1);
+  const tg = TRANG[S.i], K = $('#khung'); K.dataset.mau = S.i % 3; K.classList.toggle('nen-o', NEN_O.includes(tg.loai)); $('#ren').classList.toggle('day', S.i % 2 === 1);
   const o = []; const them = (svg, st, cls = '') => o.push(`<div class="m ${cls}" style="${st}">${svg}</div>`);
   const hop = S.i % 2 ? MEO.chau : MEO.hop;
   if (tg.loai === 'bia') {
@@ -2050,7 +2052,7 @@ const trangTri = () => {
 { const _b = bangTu; bangTu = (t, k) => { _b(t, k); const w = $('#btw'); ['gon', 'gon2'].forEach(c => { if (w.scrollHeight > w.clientHeight + 2) w.classList.add(c); }); }; }
 { const _t = theTu; theTu = (t, k, tg) => { _t(t, k, tg);   // từ chưa có ảnh: biểu tượng to ở chỗ ảnh
   const hs = $('.tu6 .ho-so'), w = t.tu[tg.j]; if (hs && !hs.classList.contains('co-anh')) { hs.classList.add('co-anh'); const e = $('.anh-o .emo', hs); if (e) e.remove(); $('.stt-to', hs).insertAdjacentHTML('afterend', `<div class="anh-tren emo-to">${w.emoji}</div>`); } }; }
-{ const _bk = baiKhoa; baiKhoa = (t, k) => { _bk(t, k); const b = $('#bk'), N = ['gon', 'gon2', 'gon3', 'gon4'], vua = () => { b.classList.remove(...N); N.forEach(c => { if (b.scrollHeight > b.clientHeight + 2) b.classList.add(c); }); }; vua(); ['#bat-py', '#bat-vi', '#an-bai'].forEach(s => $(s) && $(s).addEventListener('click', vua)); }; }
+{ const _bk = baiKhoa; baiKhoa = (t, k) => { _bk(t, k); const b = $('#bk'), N = ['gon', 'gon2', 'gon3', 'gon4', 'gon5'], vua = () => { b.classList.remove(...N); N.forEach(c => { if (b.scrollHeight > b.clientHeight + 2) b.classList.add(c); }); }; vua(); ['#bat-py', '#bat-vi', '#an-bai'].forEach(s => $(s) && $(s).addEventListener('click', vua)); }; }
 { const _s = sang; sang = i => { _s(i); trangTri(); }; }
 sang(S.i);
 </script>
