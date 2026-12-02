@@ -61,9 +61,9 @@ h1{font:800 40px/1.1 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--rung-dam
   <div class="dau">
     <div>
       <a class="ve" href="../">← Tất cả cấp độ</a><br>
-      <span class="nhan">New HSK Course 4上</span>
+      <span class="nhan">New HSK Course 4上 · 4下</span>
       <h1>Web dạy học HSK4</h1>
-      <p class="phu">Trình chiếu trên lớp · 10 bài · Giáo viên: Thanh Trúc</p>
+      <p class="phu">Trình chiếu trên lớp · 14 bài · Giáo viên: Thanh Trúc</p>
     </div>
     <p class="goi-y">Bấm vào bài để mở. Mỗi bài là một tệp lớn (vài MB), lần đầu mở cần chờ vài giây. Chiếu toàn màn hình bằng nút <b>⛶</b> ở góc dưới.</p>
   </div>
@@ -82,6 +82,10 @@ const BAI = [
   ['该放松时就放松', 'Gāi fàngsōng shí jiù fàngsōng', 'Lúc cần xả hơi thì cứ xả hơi', '放松 · 减压'],
   ['遇见你，刚刚好', 'Yùjiàn nǐ, gānggāng hǎo', 'Gặp được em, vừa vặn đúng lúc', '爱情与友情'],
   ['南方不懂北方的冷', 'Nánfāng bù dǒng běifāng de lěng', 'Người miền Nam không hiểu cái lạnh miền Bắc', '气候与环境'],
+  ['活到老学到老', 'Huó dào lǎo xué dào lǎo', 'Sống đến già, học đến già', '终身学习与教育'],
+  ['幸福的家庭', 'Xìngfú de jiātíng', 'Gia đình hạnh phúc', '家庭与亲情'],
+  ['美好的日子', 'Měihǎo de rìzi', 'Những ngày tươi đẹp', '节日与回忆'],
+  ['合适才买', 'Héshì cái mǎi', 'Hợp mới mua', '购物与消费'],
 ];
 document.getElementById('ds').innerHTML = BAI.map(([han, py, vi, cd], i) => {
   const n = String(i + 1).padStart(2, '0');
