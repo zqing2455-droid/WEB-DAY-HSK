@@ -63,7 +63,7 @@ h1{font:800 40px/1.1 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--rung-dam
       <a class="ve" href="../">← Tất cả cấp độ</a><br>
       <span class="nhan">新HSK教程3</span>
       <h1>Web dạy học HSK3</h1>
-      <p class="phu">Trình chiếu trên lớp · 2 bài · Giáo viên: Thanh Trúc</p>
+      <p class="phu">Trình chiếu trên lớp · 14 bài · Giáo viên: Thanh Trúc</p>
     </div>
     <p class="goi-y">Bấm vào bài để mở. Mỗi bài là một tệp lớn (vài MB), lần đầu mở cần chờ vài giây. Chiếu toàn màn hình bằng nút <b>⛶</b> ở góc dưới.</p>
   </div>
@@ -74,6 +74,18 @@ h1{font:800 40px/1.1 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--rung-dam
 const BAI = [
   ['我们去机场接你们', 'Wǒmen qù jīchǎng jiē nǐmen', 'Chúng tôi ra sân bay đón các bạn', '', 1],
   ['你们想吃什么就点什么', 'Nǐmen xiǎng chī shénme jiù diǎn shénme', 'Các bạn muốn ăn gì thì gọi nấy', '', 2],
+  ['这个小区挺好的', 'Zhège xiǎoqū tǐng hǎo de', 'Khu chung cư này khá được đấy', '', 3],
+  ['这家宾馆跟别的都不一样', 'Zhè jiā bīnguǎn gēn biéde dōu bù yíyàng', 'Khách sạn này chẳng giống chỗ nào khác', '', 4],
+  ['这样的照片才好看', 'Zhèyàng de zhàopiàn cái hǎokàn', 'Ảnh như thế này mới đẹp', '', 5],
+  ['高铁上还可以点外卖', 'Gāotiě shang hái kěyǐ diǎn wàimài', 'Trên tàu cao tốc còn gọi được đồ ăn', '', 6],
+  ['那条裙子比短裤更好看', 'Nà tiáo qúnzi bǐ duǎnkù gèng hǎokàn', 'Cái váy kia đẹp hơn quần short', '', 7],
+  ['今天我出院了', 'Jīntiān wǒ chūyuàn le', 'Hôm nay tôi ra viện', '', 8],
+  ['打不好没关系', 'Dǎ bu hǎo méi guānxi', 'Chơi không giỏi cũng không sao', '', 9],
+  ['你明天再把书还给我', 'Nǐ míngtiān zài bǎ shū huán gěi wǒ', 'Mai em trả sách lại cho cô nhé', '', 10],
+  ['看来我没办法解决这个问题', 'Kànlái wǒ méi bànfǎ jiějué zhège wèntí', 'Xem ra tôi không giải quyết được vấn đề này', '', 11],
+  ['这个季节天气变化很快', 'Zhège jìjié tiānqì biànhuà hěn kuài', 'Mùa này thời tiết thay đổi rất nhanh', '', 12],
+  ['我的新邻居来自英国', 'Wǒ de xīn línjū láizì Yīngguó', 'Hàng xóm mới của tôi đến từ Anh', '', 13],
+  ['这本书被别人借走了', 'Zhè běn shū bèi biérén jièzǒu le', 'Cuốn sách này bị người khác mượn mất rồi', '', 14],
 ];
 document.getElementById('ds').innerHTML = BAI.map(([han, py, vi, cd, so], i) => {
   const n = String(so || i + 1).padStart(2, '0');
