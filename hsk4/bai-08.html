@@ -556,6 +556,11 @@ body{background:#EFE8E4}
 .hoi6 .dap.mo .an{visibility:visible}
 .hoi6 .dap .goi-mo{font-family:var(--vi);font-size:12.5px;color:var(--xanh);margin-left:6px}
 .hoi6 .dap.mo .goi-mo{display:none}
+.hoi6 .dap.co-goi:not(.mo) .an{display:none}
+.hoi6 .dap .gy{display:none;font-size:.82em}
+.hoi6 .dap.goi:not(.mo) .gy{display:inline}
+.hoi6 .dap.goi > .goi-mo{display:none}
+.mau-dap.goi-dap .han{font-size:20px}
 .hong-box{background:var(--hong);border:1px solid #F0D5D3;border-radius:14px;padding:12px 18px;display:grid;grid-template-columns:118px 1fr;gap:6px 10px;align-items:baseline}
 .hong-box b{color:var(--hong-dam);font-size:12px;letter-spacing:.03em;text-transform:uppercase}
 .hong-box .han{font-size:19px}
@@ -618,6 +623,7 @@ body{background:#EFE8E4}
 .dung-khi{display:none}
 .anh-o .emo{position:static;font-size:52px}
 .cau1 .py{color:var(--muc-phu);font-weight:400;font-size:14.5px}
+.cau1 .py,.cau1 .vi{display:none}   /* cô dặn 02/12: câu ví dụ trên thẻ từ không hiện phiên âm, nghĩa */
 .tu6 .song6 .py{font-size:14.5px;font-weight:400;color:var(--muc-phu)}
 svg.hoa{display:none !important}
 /* ── bài khoá · chế độ ẨN CHỮ (nghe – trả lời trước) ── */
@@ -944,7 +950,7 @@ const TU_MOI = (() => {
   const ds = [...new Set(DATA.tram.flatMap(t => t.tu.map(w => w.w)))].filter(w => /^[㐀-鿿]+$/.test(w)).sort((x, y) => y.length - x.length);
   // mẫu riêng cho từ dễ bắt nhầm khi nằm trong từ khác (当然 · 座位 · 出租车 · 种类 · 漂亮 · 感兴趣 · 台湾)
   const LOAI = { '较': '(?<!比)较', '而': '而(?!且)', '间': '(?<![时房中之期空瞬])间', '道': '(?<!知)道', '好': '(?<=[，,][^，,。？！]{0,4})(?<![最只您你很太不还正刚])好(?=让|给|联系|早|每|去|来|做|准备|复习|休息|找)', '身': '身(?!体)', '步': '(?<!跑)步', '通': '(?<!普)通', '表': '(?<!手)表(?!格|现|示|演|达)', '光': '(?<!阳)光', '点': '(?<![早一有几两三四五六七八九十地差])点(?!儿)', '一下': '一下(?=就|子)', '改': '改(?!变)', '提': '提(?!供|高|醒|前)', '算': '(?<![打计])算', '交': '交(?!朋友|流|通)', '当': '当(?!然|时)', '座': '座(?!位)', '出租': '出租(?!车)', '租': '租(?!车)','种': '种(?!类)', '亮': '(?<!漂)亮',
-                 '感': '感(?!兴|觉|谢|到|动|冒|情)', '台': '台(?!湾)', '个人': '(?<![一两三四五六七八九十几这那每哪])个人' };
+                 '感': '感(?!兴|觉|谢|到|动|冒|情)', '台': '台(?!湾)', '个人': '(?<![一两三四五六七八九十几这那每哪])个人', ...(DATA.loai || {}) };   // DATA.loai = LOAI riêng của bài (data_webday)
   return ds.length ? new RegExp(ds.map(w => LOAI[w] || w).join('|'), 'g') : null;
 })();
 const hl = s => TU_MOI ? esc(s).replace(TU_MOI, '<span class="tu-moi">$&</span>') : esc(s);
@@ -1294,8 +1300,8 @@ function theTu(t, k, tg) {
       <div class="song6"><div class="tieu-muc">Cụm thường gặp</div>
         <div class="chip2">${w.cap.map((c, i) => `<button class="chip-cum ${i ? 'b' : 'm'}" data-i="${i}">${esc(c.cum)}</button>`).join('')}</div>
         <div class="cau1" id="cau1"></div>
-        <div class="hoi6"><button class="q" data-d="#d2">② ${hl(w.anh_q)}</button><div class="dap" id="d2" data-doc="${esc(w.anh_d)}">→ <span class="an">${hl(w.anh_d)}</span><span class="goi-mo">bấm để xem câu trả lời</span></div></div>
-        <div class="hoi6"><button class="q" data-d="#d3">③ ${hl(w.noi)}</button><div class="dap" id="d3" data-doc="${esc(w.noi_d)}">→ <span class="an">${hl(w.noi_d)}</span><span class="goi-mo">bấm để xem câu trả lời</span></div></div>
+        <div class="hoi6"><button class="q" data-d="#d2">② ${hl(w.anh_q)}</button><div class="dap${w.goi_anh ? ' co-goi' : ''}" id="d2" data-doc="${esc(w.anh_d)}">→ <span class="an">${hl(w.anh_d)}</span>${w.goi_anh ? `<span class="gy">💡 <span class="han">${esc(w.goi_anh)}</span><span class="goi-mo">bấm để xem câu trả lời</span></span><span class="goi-mo">bấm để xem từ gợi ý</span>` : '<span class="goi-mo">bấm để xem câu trả lời</span>'}</div></div>
+        <div class="hoi6"><button class="q" data-d="#d3">③ ${hl(w.noi)}</button><div class="dap${w.goi_noi ? ' co-goi' : ''}" id="d3" data-doc="${esc(w.noi_d)}">→ <span class="an">${hl(w.noi_d)}</span>${w.goi_noi ? `<span class="gy">💡 <span class="han">${esc(w.goi_noi)}</span><span class="goi-mo">bấm để xem câu trả lời</span></span><span class="goi-mo">bấm để xem từ gợi ý</span>` : '<span class="goi-mo">bấm để xem câu trả lời</span>'}</div></div>
         <div class="luyen6"><button class="nut" id="l-anh">🖼 Nhìn ảnh</button><button class="nut" id="l-th">🎭 Tình huống</button>${w.mo ? '<button class="nut" id="l-mo">➕ Mở rộng</button>' : ''}<button class="nut" id="l-meo">💡 Mẹo & bẫy</button><button class="nut" id="l-gv">🗒 Ghi chú GV</button></div>
       </div></div>`);
   const veCau = (i, doc1) => { chon = i; const c = w.cap[i]; $$('.chip-cum').forEach((b, j) => b.classList.toggle('chon', j === i));
@@ -1303,8 +1309,9 @@ function theTu(t, k, tg) {
   $$('.chip-cum').forEach(b => b.onclick = () => veCau(+b.dataset.i));
   veCau(0);
   // slide từ vựng chỉ phát âm TỪ (nút 🔊); câu ví dụ / câu hỏi / câu trả lời không tự đọc
-  $$('.hoi6 .q').forEach(b => b.onclick = () => { const d = $(b.dataset.d); if (d) d.classList.add('mo'); });
-  $$('.hoi6 .dap').forEach(d => d.onclick = () => d.classList.add('mo'));
+  const buoc = d => { if (!d) return; if (d.classList.contains('co-goi') && !d.classList.contains('goi')) d.classList.add('goi'); else d.classList.add('mo'); };   // có từ gợi ý: lần 1 gợi ý, lần 2 câu trả lời
+  $$('.hoi6 .q').forEach(b => b.onclick = () => buoc($(b.dataset.d)));
+  $$('.hoi6 .dap').forEach(d => d.onclick = () => buoc(d));
   $('#nghe-tu').onclick = () => doc(w.w);
   const ap = $('#anh-ppt'); if (ap) ap.onclick = () => xemAnh(w.anh_ppt, `<span class="han">${esc(w.w)}</span> · ${esc(w.nghia)}`);
   $('#linh').onclick = () => linhDoc([w.w, w.w, ...w.cap.map(c => c.cum)], () => {});
@@ -1326,9 +1333,11 @@ function theTu(t, k, tg) {
   setTimeout(chayNet, 400);
   $('#l-anh').onclick = () => moLop('Luyện bước 1 · Nhìn ảnh', `<span class="han">${esc(w.w)}</span> — nhìn ảnh, nói cụm / câu ngắn`,
     `${w.anh_ppt && md(w.anh_ppt) ? `<img class="anh-lon" src="${md(w.anh_ppt)}" alt="">` : `<div class="o-ghi kem"><b class="tit">Ảnh giáo viên chiếu</b>${esc(w.anh)}</div>`}${cauTo(w.anh_q, w.anh_q_py)}
+     ${w.goi_anh ? `<button class="nut" data-mo="#g1" style="align-self:flex-start">💡 Gợi ý</button><div class="mau-dap goi-dap" id="g1"><span class="han">${esc(w.goi_anh)}</span></div>` : ''}
      <button class="nut chinh" data-mo="#m1" style="align-self:flex-start">👁 Xem câu mẫu</button><div class="mau-dap" id="m1" data-doc="${esc(w.anh_d)}"><span class="han">${hl(w.anh_d)}</span><span class="py">${esc(w.anh_d_py)}</span></div>`);
   $('#l-th').onclick = () => moLop('Luyện bước 2 · Tình huống', `<span class="han">${esc(w.w)}</span> — nghe tình huống, nói tiếng Trung`,
     `<div class="tinh-huong"><span class="tag">GIÁO VIÊN ĐỌC BẰNG TIẾNG VIỆT</span><div class="vi-to">${esc(w.th)}</div></div>
+     ${w.goi_th ? `<button class="nut" data-mo="#g3" style="align-self:flex-start">💡 Gợi ý</button><div class="mau-dap goi-dap" id="g3"><span class="han">${esc(w.goi_th)}</span></div>` : ''}
      <button class="nut chinh" data-mo="#m3" style="align-self:flex-start">👁 Xem câu mẫu</button><div class="mau-dap" id="m3" data-doc="${esc(w.th_d)}"><span class="han">${hl(w.th_d)}</span><span class="py">${esc(w.th_d_py)}</span></div>`);
   const lm = $('#l-mo'); if (lm) lm.onclick = () => moLop('Mở rộng', `<span class="han">${esc(w.w)}</span> — từ đi cùng, chỉ cần nói`,
     `<div class="chip-mr">${w.mo.split(' · ').map(x => `<span>${esc(x).replace(/^([\u3400-\u9fff…+／\/]+)/, '<span class="han">$1</span>')}</span>`).join('')}</div>`);
@@ -1725,7 +1734,7 @@ function veDich() {
     `<div class="dich"><div><h1>Giỏi quá! 🎉</h1><div class="sao-to">Cả lớp đã gom được ⭐ ${S.sao} ngôi sao</div>
       <h4 style="color:var(--ruou)">★ ${sao16.length} từ trọng tâm — nói lại được hết chưa?</h4><div class="chip-sao">${sao16.map(w => `<span>${esc(w.w)}</span>`).join('')}</div>
       <div class="hang-nut" style="margin-top:22px"><button class="nut chinh" id="ve-dau">↺ Về bản đồ</button><button class="nut" id="xoa-sao">Đặt lại ngôi sao</button></div></div>
-      <ul class="tom-np">${DATA.tram.map(t => `<li><span class="han">${esc(tenMau(t.np))}</span><small>${esc(t.np.tom)}</small></li>`).join('')}</ul></div>`);
+      <ul class="tom-np">${DATA.tram.map(t => `<li><span class="han">${esc(tenMau(t.np))}</span><small>${dam(t.np.tom)}</small></li>`).join('')}</ul></div>`);
   $('#ve-dau').onclick = () => sang(0);
   $('#xoa-sao').onclick = () => { S.sao = 0; S.co = {}; luu(); veDich(); veHanhTrinh(); };
 }
