@@ -63,7 +63,7 @@ h1{font:800 40px/1.1 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--rung-dam
       <a class="ve" href="../">← Tất cả cấp độ</a><br>
       <span class="nhan">新HSK教程3</span>
       <h1>Web dạy học HSK3</h1>
-      <p class="phu">Trình chiếu trên lớp · 14 bài · Giáo viên: Thanh Trúc</p>
+      <p class="phu">Trình chiếu trên lớp · 18 bài · Giáo viên: Thanh Trúc</p>
     </div>
     <p class="goi-y">Bấm vào bài để mở. Mỗi bài là một tệp lớn (vài MB), lần đầu mở cần chờ vài giây. Chiếu toàn màn hình bằng nút <b>⛶</b> ở góc dưới.</p>
   </div>
@@ -86,6 +86,10 @@ const BAI = [
   ['这个季节天气变化很快', 'Zhège jìjié tiānqì biànhuà hěn kuài', 'Mùa này thời tiết thay đổi rất nhanh', '', 12],
   ['我的新邻居来自英国', 'Wǒ de xīn línjū láizì Yīngguó', 'Hàng xóm mới của tôi đến từ Anh', '', 13],
   ['这本书被别人借走了', 'Zhè běn shū bèi biérén jièzǒu le', 'Cuốn sách này bị người khác mượn mất rồi', '', 14],
+  ['我是半个南京人', 'Wǒ shì bàn gè Nánjīng rén', 'Tôi là nửa người Nam Kinh', '', 15],
+  ['我听说有的熊猫出国了', 'Wǒ tīngshuō yǒude xióngmāo chūguó le', 'Nghe nói có những chú gấu trúc đã ra nước ngoài', '', 16],
+  ['我要多向认真的人学习', 'Wǒ yào duō xiàng rènzhēn de rén xuéxí', 'Tôi phải học hỏi nhiều hơn từ những người cẩn thận', '', 17],
+  ['我学会了包饺子', 'Wǒ xuéhuì le bāo jiǎozi', 'Tôi đã học được cách gói sủi cảo', '', 18],
 ];
 document.getElementById('ds').innerHTML = BAI.map(([han, py, vi, cd, so], i) => {
   const n = String(so || i + 1).padStart(2, '0');
