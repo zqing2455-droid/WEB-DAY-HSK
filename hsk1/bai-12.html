@@ -303,6 +303,31 @@ button{font:inherit;cursor:pointer}
 .hoi.mo .d{filter:none;opacity:1}
 .hoi:not(.mo) .d::after{content:""}
 .nut-lop{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+/* hàng nút luyện kiểu HSK4 (cô yêu cầu 07/12/2026): 🖼 Nhìn ảnh · 🎭 Tình huống · ➕ Mở rộng · 💡 Mẹo & bẫy · 🗒 Ghi chú GV */
+.o-chu-hang .ve-lai{align-self:flex-end;width:34px;height:34px;padding:0;border-radius:50%;font-size:17px;flex:none}
+.lx-cau{display:flex;flex-direction:column;gap:2px;margin:8px 0 4px}
+.lx-cau .zh{font-size:34px;font-weight:700;line-height:1.3}
+.lx-cau .py{font-size:17px}
+.lx-vi{font:800 22px "Baloo 2";line-height:1.35;color:#33402A}
+.lx-th{background:var(--la-nhat);border-radius:18px;padding:12px 18px;margin:4px 0 8px}
+.lx-th .pill{margin-bottom:6px}
+.lx-mo{align-self:flex-start;margin:6px 8px 0 0}
+.lx-dap{display:none;margin-top:10px;background:#fff;border:2px dashed var(--vien);border-radius:16px;padding:8px 16px;cursor:pointer}
+.lx-dap.mo{display:block}
+.lx-dap .zh{font-size:32px;font-weight:700;display:block;line-height:1.3;color:var(--la-dam)}
+.lx-dap .py{font-size:16px}
+.lx-anh{max-width:100%;max-height:250px;display:block;margin:0 auto 6px;border-radius:14px}
+.lx-o{border-radius:16px;padding:10px 16px;margin:8px 0;font-size:17px;line-height:1.55}
+.lx-o>b{display:block;font:800 16px "Nunito";color:var(--la-dam);margin-bottom:2px}
+.lx-o.xanh{background:var(--la-nhat)}.lx-o.vang{background:#FFF6CC}.lx-o.hong{background:#FCE6E1}.lx-o.hong>b{color:#B4533F}
+.lx-o .zh{font-size:21px;font-weight:700}
+#lop .hop:has(.lx-2cot){max-height:660px}
+.lx-2cot{display:grid;grid-template-columns:5fr 7fr;gap:0 16px;align-items:start}
+.lx-2cot.bon{grid-template-columns:1fr}.lx-2cot.bon>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+.lx-2cot.bon .lx-gon{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.lx-2cot.bon .lx-gon>b{grid-column:1/-1}.lx-2cot.bon .lx-gon .chu-o:nth-last-child(2){border-bottom:0}
+.lx-gon .chu-o{grid-template-columns:70px 1fr;gap:4px 10px;padding:6px 0}.lx-gon .chu-o:last-child{border-bottom:0}
+.lx-gon .chu-o p{font-size:13.5px!important;line-height:1.35;font-weight:600}.lx-gon .chu-o b.zh{font-size:20px!important}
+.lx-o p{margin:2px 0}
 .mr-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
 .mr{position:relative;border:2px dashed var(--vien);background:#fff;border-radius:18px;padding:16px 18px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer}
 .mr .pill{position:absolute;top:-12px;left:14px;font-size:12.5px;padding:2px 12px}
@@ -720,6 +745,11 @@ const DATA = {
           cau: ['今天天气怎么样？', 'Jīntiān tiānqì zěnmeyàng?'],
           hoi: [{ q: '今天天气怎么样？', qv: 'Hôm nay thời tiết thế nào?', d: '今天天气很好。／ 今天天气不太好。' }, { q: '昨天天气怎么样？', qv: 'Hôm qua thời tiết thế nào?', d: '昨天天气很好。／ 昨天天气不太好。' }],
           mo: [['冷', 'lěng', 'lạnh', 'cùng nhóm'], ['热', 'rè', 'nóng', 'cùng nhóm'], ['下雨', 'xià yǔ', 'mưa', 'cùng nhóm']],
+          anh_qv: 'Nhìn các hình nắng, mây, mưa. Em hỏi bạn: "Thời tiết ngày mai thế nào?"',
+          anh_d: '明天天气怎么样？', anh_d_py: 'Míngtiān tiānqì zěnmeyàng?',
+          th: 'Hôm nay trời nắng đẹp, em đi chơi với bạn. Em khen thời tiết.',
+          th_d: '今天天气真好！', th_d_py: 'Jīntiān tiānqì zhēn hǎo!',
+          bay: 'Hỏi thời tiết: 天气怎么样？ (không nói 天气是什么). Tính từ đi thẳng sau, không cần 是: 天气很好 (✗天气是很好).',
           chu: '天气' },
         { w: '这里', py: 'zhèlǐ', loai: 'đại từ · 代词', hv: 'GIÁ LÝ', nghia: 'ở đây, chỗ này', anh: 'tu-这里.jpg',
           khi: 'Khi trỏ nơi chốn GẦN người nói — nhất là khi gọi điện, nói "chỗ tôi".',
@@ -729,6 +759,11 @@ const DATA = {
           cau: ['这里的天气不太好。', 'Zhèlǐ de tiānqì bú tài hǎo.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你那里的天气怎么样？', qv: 'Chỗ bạn thời tiết thế nào?', d: '这里的天气很好。' }, { q: '这里有超市吗？', qv: 'Ở đây có siêu thị không?', d: '有，超市在那边。／ 没有。' }],
           mo: [['这儿', 'zhèr', 'ở đây', 'gần nghĩa'], ['那里', 'nàlǐ', 'ở đó', 'trái nghĩa'], ['哪里', 'nǎlǐ', 'ở đâu', 'cùng nhóm'], ['这边', 'zhèbiān', 'bên này', 'gần nghĩa']],
+          anh_qv: 'Ghim xanh ghi "You are here" — bạn đang ở đây. Em nói: "Tôi ở đây."',
+          anh_d: '我在这里。', anh_d_py: 'Wǒ zài zhèlǐ.',
+          th: 'Bạn hỏi gần nhà em có siêu thị không. Em nói: ở đây có một siêu thị.',
+          th_d: '这里有一个超市。', th_d_py: 'Zhèlǐ yǒu yí gè chāoshì.',
+          bay: '这里 = 这儿 (ở đây), trái với 那里 (ở đó). 在这里 đứng TRƯỚC động từ: 我在这里学习 (không nói 我学习这里).',
           chu: '这里' },
         { w: '天', py: 'tiān', loai: 'danh từ · 名词', hv: 'THIÊN', nghia: 'thời tiết (khẩu ngữ)', anh: 'tu-天-1.jpg',
           khi: 'Khi nói chuyện thân mật về trời — cách nói gọn của 天气. Bài khoá 1: 这里的天不太好.',
@@ -738,6 +773,11 @@ const DATA = {
           cau: ['这里的天不太好。', 'Zhèlǐ de tiān bú tài hǎo.'],
           hoi: [{ q: '你们那里的天怎么样？', qv: 'Trời chỗ các bạn thế nào?', d: '我们这里的天很好。／ 这里的天不太好。' }, { q: '今天天好吗？', qv: 'Hôm nay trời có đẹp không?', d: '今天天很好。／ 今天天不太好。' }],
           mo: [['天气', 'tiānqì', 'thời tiết', 'gần nghĩa'], ['天很冷', 'tiān hěn lěng', 'trời lạnh', 'cụm hay gặp'], ['今天', 'jīntiān', 'hôm nay', 'cùng chữ'], ['白天', 'báitiān', 'ban ngày', 'cùng chữ']],
+          anh_q: '今天的天怎么样？', anh_q_py: 'Jīntiān de tiān zěnmeyàng?',
+          anh_d: '今天天真好！', anh_d_py: 'Jīntiān tiān zhēn hǎo!',
+          th: 'Mẹ ở quê gọi điện hỏi thời tiết chỗ em. Ở đây trời không đẹp lắm, em hỏi lại mẹ.',
+          th_d: '这里的天不太好，你那里呢？', th_d_py: 'Zhèlǐ de tiān bú tài hǎo, nǐ nàlǐ ne?',
+          bay: '天 ở đây là "trời, thời tiết" (khẩu ngữ, = 天气). Cùng chữ 天 còn là "ngày" (今天、三天) — nhìn ngữ cảnh: 天很好 = trời đẹp.',
           chu: '天' },
         { w: '下雨', py: 'xià yǔ', loai: 'động từ · 动词', hv: 'HẠ VŨ', nghia: 'mưa, trời mưa', anh: 'tu-下雨.jpg',
           khi: 'Khi báo trời mưa — nhất là trời VỪA đổ mưa.',
@@ -747,6 +787,11 @@ const DATA = {
           cau: ['这里的天不太好，下雨了。', 'Zhèlǐ de tiān bú tài hǎo, xià yǔ le.'],
           hoi: [{ q: '外边下雨了吗？', qv: 'Ngoài trời mưa chưa?', d: '下雨了。／ 没下雨。' }, { q: '昨天下雨了吗？', qv: 'Hôm qua có mưa không?', d: '昨天下雨了。／ 昨天没下雨。' }],
           mo: [['下雪', 'xià xuě', 'tuyết rơi', 'cùng nhóm'], ['雨', 'yǔ', 'mưa (danh từ)', 'cùng chữ'], ['天气', 'tiānqì', 'thời tiết', 'cùng nhóm']],
+          anh_q: '天气怎么样？', anh_q_py: 'Tiānqì zěnmeyàng?',
+          anh_d: '下雨了。', anh_d_py: 'Xià yǔ le.',
+          th: 'Bạn rủ em chiều nay đi chơi, nhưng trời đang mưa. Em từ chối.',
+          th_d: '下雨了，我不去了。', th_d_py: 'Xià yǔ le, wǒ bú qù le.',
+          bay: '"Trời mưa" là 下雨 (rơi + mưa), không nói 天雨. Mưa rồi: 下雨了; không mưa: 没下雨.',
           chu: '下雨' },
         { w: '了', py: 'le', loai: 'trợ từ ngữ khí · 语气助词', hv: 'LIỄU', nghia: '(báo thay đổi, tình huống mới)', anh: 'tu-了.jpg',
           khi: 'Khi báo một điều đã THAY ĐỔI so với trước, một tình huống MỚI xuất hiện.',
@@ -756,6 +801,11 @@ const DATA = {
           cau: ['他去学校了。', 'Tā qù xuéxiào le.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你吃饭了吗？', qv: 'Bạn ăn cơm chưa?', d: '我吃饭了。／ 我没吃饭。' }, { q: '现在几点了？', qv: 'Bây giờ mấy giờ rồi?', d: '十二点了，吃午饭吧。' }],
           mo: [['太好了', 'tài hǎo le', 'tuyệt quá', 'cụm hay gặp'], ['起床了', 'qǐchuáng le', 'dậy rồi', 'cụm hay gặp'], ['好了', 'hǎo le', 'được rồi, xong rồi', 'cụm hay gặp']],
+          anh_qv: 'Dấu tích xanh: xong rồi! Hết giờ học, cô Vương nói: "Tan học rồi!"',
+          anh_d: '下课了！', anh_d_py: 'Xiàkè le!',
+          th: 'Mẹ gọi điện hỏi bố đâu. Bố đi làm rồi.',
+          th_d: '爸爸去上班了。', th_d_py: 'Bàba qù shàngbān le.',
+          bay: '了 cuối câu báo việc đã xảy ra / tình hình mới: 下课了. Phủ định thì BỎ 了: 我没去 (không nói 我没去了). Đọc nhẹ le.',
           chu: '了' },
         { w: '雨', py: 'yǔ', loai: 'danh từ · 名词', hv: 'VŨ', nghia: 'mưa (cơn mưa)', anh: 'tu-雨.jpg',
           khi: 'Khi nói về CƠN MƯA như một sự vật — to hay nhỏ.',
@@ -765,6 +815,11 @@ const DATA = {
           cau: ['雨大吗？', 'Yǔ dà ma?'],
           hoi: [{ q: '雨大吗？', qv: 'Mưa to không?', d: '雨很大。／ 雨不大。' }, { q: '今天有雨吗？', qv: 'Hôm nay có mưa không?', d: '今天有雨。／ 今天没有雨。' }],
           mo: [['下雨', 'xià yǔ', 'trời mưa', 'từ ghép'], ['雪', 'xuě', 'tuyết', 'cùng nhóm'], ['大雨', 'dà yǔ', 'mưa to', 'cụm hay gặp'], ['小雨', 'xiǎo yǔ', 'mưa nhỏ', 'cụm hay gặp']],
+          anh_q: '雨大不大？', anh_q_py: 'Yǔ dà bu dà?',
+          anh_d: '雨很大。', anh_d_py: 'Yǔ hěn dà.',
+          th: 'Bạn ở trong nhà hỏi em ngoài kia mưa có to không. Mưa không to lắm.',
+          th_d: '雨不太大。', th_d_py: 'Yǔ bú tài dà.',
+          bay: '雨 là danh từ "cơn mưa": 雨很大 = mưa to (không nói 雨是大). Muốn nói "trời mưa" phải có động từ 下: 下雨.',
           chu: '雨' },
         { w: '有点儿', py: 'yǒudiǎnr', loai: 'phó từ · 副词', hv: 'HỮU ĐIỂM NHI', nghia: 'hơi, có chút', anh: 'tu-有点儿.jpg',
           khi: 'Khi nói mức độ HƠI…, thường là điều KHÔNG như ý (lạnh, đắt, to quá…).',
@@ -774,6 +829,11 @@ const DATA = {
           cau: ['今天有点儿冷。', 'Jīntiān yǒudiǎnr lěng.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '今天冷吗？', qv: 'Hôm nay lạnh không?', d: '有点儿冷。' }, { q: '这件衣服贵不贵？', qv: 'Chiếc áo này có đắt không?', d: '有点儿贵。／ 不贵，很便宜。' }],
           mo: [['一点儿', 'yìdiǎnr', 'một chút (đứng sau)', 'gần nghĩa'], ['有点儿热', 'yǒudiǎnr rè', 'hơi nóng', 'cụm hay gặp'], ['很', 'hěn', 'rất', 'cùng nhóm']],
+          anh_qv: 'Cô gái chụm hai ngón tay, mặt hơi nhăn: "Hơi lạnh…"',
+          anh_d: '有点儿冷。', anh_d_py: 'Yǒudiǎnr lěng.',
+          th: 'Em đi mua áo, cái áo này đắt quá. Em nói với bạn: hơi đắt.',
+          th_d: '这件衣服有点儿贵。', th_d_py: 'Zhè jiàn yīfu yǒudiǎnr guì.',
+          bay: '有点儿 + tính từ thường mang ý KHÔNG vừa lòng: 有点儿贵、有点儿冷 — khen thì không dùng (✗有点儿漂亮). 有点儿 đứng TRƯỚC tính từ, khác 一点儿 đứng sau.',
           chu: '有点儿' },
         { w: '觉得', py: 'juéde', loai: 'động từ · 动词', hv: 'GIÁC ĐẮC', nghia: 'cảm thấy, thấy rằng', anh: 'tu-觉得.jpg',
           khi: 'Khi nói CẢM GIÁC của cơ thể (thấy lạnh) hoặc Ý KIẾN của mình (thấy món này ngon).',
@@ -783,6 +843,11 @@ const DATA = {
           cau: ['有点儿大，我觉得很冷。', 'Yǒudiǎnr dà, wǒ juéde hěn lěng.'],
           hoi: [{ q: '你觉得今天冷不冷？', qv: 'Bạn thấy hôm nay lạnh không?', d: '我觉得有点儿冷。' }, { q: '你觉得这件衣服怎么样？', qv: 'Bạn thấy chiếc áo này thế nào?', d: '我觉得很好看。／ 我觉得有点儿贵。' }],
           mo: [['觉得很好', 'juéde hěn hǎo', 'thấy rất tốt', 'cụm hay gặp'], ['你觉得呢', 'nǐ juéde ne', 'bạn thấy sao', 'cụm hay gặp'], ['想', 'xiǎng', 'nghĩ, muốn', 'gần nghĩa'], ['睡觉', 'shuìjiào', 'ngủ (觉 đọc jiào)', 'cùng chữ']],
+          anh_qv: 'Cô gái chống cằm suy nghĩ. Em hỏi ý kiến bạn: "Bạn thấy thế nào?"',
+          anh_d: '你觉得怎么样？', anh_d_py: 'Nǐ juéde zěnmeyàng?',
+          th: 'Bác sĩ hỏi em thấy trong người thế nào. Em thấy rất lạnh.',
+          th_d: '我觉得很冷。', th_d_py: 'Wǒ juéde hěn lěng.',
+          bay: '觉得 đọc juéde — 觉 ở đây là jué (khác 睡觉 jiào), 得 đọc nhẹ. Người cảm nhận đứng trước: 我觉得很冷.',
           chu: '觉得' },
         { w: '冷', py: 'lěng', loai: 'tính từ · 形容词', hv: 'LÃNH', nghia: 'lạnh', anh: 'tu-冷.jpg',
           khi: 'Khi tả trời lạnh hoặc người thấy lạnh.',
@@ -792,6 +857,11 @@ const DATA = {
           cau: ['今天天气很冷。', 'Jīntiān tiānqì hěn lěng.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '今天冷不冷？', qv: 'Hôm nay có lạnh không?', d: '今天很冷。／ 今天不冷。' }, { q: '你家那里冷吗？', qv: 'Chỗ nhà bạn có lạnh không?', d: '很冷。／ 不太冷。' }],
           mo: [['热', 'rè', 'nóng', 'trái nghĩa'], ['有点儿冷', 'yǒudiǎnr lěng', 'hơi lạnh', 'cụm hay gặp'], ['冷不冷', 'lěng bu lěng', 'có lạnh không', 'cụm hay gặp'], ['天气', 'tiānqì', 'thời tiết', 'cùng nhóm']],
+          anh_q: '她怎么了？', anh_q_py: 'Tā zěnme le?',
+          anh_d: '她很冷。', anh_d_py: 'Tā hěn lěng.',
+          th: 'Tháng một ở Hà Nội. Bạn Trung Quốc hỏi thời tiết chỗ em thế nào.',
+          th_d: '这里的天气很冷。', th_d_py: 'Zhèlǐ de tiānqì hěn lěng.',
+          bay: '冷 có bộ 冫 (hai chấm — băng giá), đừng viết thành 氵 ba chấm. "Lạnh quá" là 太冷了, cuối câu cần 了.',
           chu: '冷' },
       ],
       np: [
@@ -906,6 +976,11 @@ const DATA = {
           cau: ['昨天下雪了。', 'Zuótiān xià xuě le.'],
           hoi: [{ q: '今天下雨吗？', qv: 'Hôm nay có mưa không?', d: '今天不下雨。／ 下雨了。' }, { q: '昨天下雪了吗？', qv: 'Hôm qua có tuyết không?', d: '下雪了。／ 没下雪。' }],
           mo: [['下午', 'xiàwǔ', 'buổi chiều', 'cùng chữ'], ['下班', 'xiàbān', 'tan làm', 'cùng chữ'], ['下课', 'xiàkè', 'tan học', 'cùng chữ'], ['上', 'shàng', 'trên, lên', 'trái nghĩa']],
+          anh_qv: 'Nhìn qua cửa kính đầy giọt nước, ngoài đường xe chạy trong mưa. Em nói: "Bên ngoài đang mưa."',
+          anh_d: '外边正在下雨。', anh_d_py: 'Wàibian zhèngzài xià yǔ.',
+          th: 'Sáng nay em mở cửa sổ, thấy tuyết trắng xoá. Em gọi em trai dậy xem.',
+          th_d: '弟弟，下雪了！', th_d_py: 'Dìdi, xià xuě le!',
+          bay: '下 ở đây là ĐỘNG TỪ "rơi", đứng trước: 下雨、下雪 — ngược với tiếng Việt "mưa rơi". Cùng chữ 下 còn là "dưới / xong" (下午、下课), đừng lẫn.',
           chu: '下' },
         { w: '雪', py: 'xuě', loai: 'danh từ · 名词', hv: 'TUYẾT', nghia: 'tuyết', anh: 'tu-雪.jpg',
           khi: 'Khi nói về tuyết — mùa đông miền Bắc Trung Quốc.',
@@ -915,6 +990,11 @@ const DATA = {
           cau: ['今天雪很大。', 'Jīntiān xuě hěn dà.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你们那里有雪吗？', qv: 'Chỗ các bạn có tuyết không?', d: '没有雪。／ 有雪，很冷。' }, { q: '今天雪大吗？', qv: 'Hôm nay tuyết có dày không?', d: '雪很大。／ 雪不大。' }],
           mo: [['雨', 'yǔ', 'mưa', 'cùng nhóm'], ['没下雪', 'méi xià xuě', 'không có tuyết', 'cụm hay gặp'], ['冷', 'lěng', 'lạnh', 'cùng nhóm']],
+          anh_q: '这是雨吗？', anh_q_py: 'Zhè shì yǔ ma?',
+          anh_d: '不是，这是雪。', anh_d_py: 'Bú shì, zhè shì xuě.',
+          th: 'Bạn ở Trung Quốc gọi điện kể: chỗ bạn tuyết rơi dày, lạnh quá.',
+          th_d: '这里的雪很大，太冷了！', th_d_py: 'Zhèlǐ de xuě hěn dà, tài lěng le!',
+          bay: '雪 xuě là danh từ (tuyết); "tuyết rơi" phải nói 下雪. Chữ 雪 có bộ 雨 ở trên — thứ từ trời rơi xuống thường có 雨.',
           chu: '雪' },
         { w: '来', py: 'lái', loai: 'động từ · 动词', hv: 'LAI', nghia: 'đến, tới (phía người nói)', anh: 'tu-来.jpg',
           khi: 'Khi ai đó di chuyển VỀ PHÍA chỗ người nói đang ở.',
@@ -924,6 +1004,11 @@ const DATA = {
           cau: ['你昨天没来上课吗？', 'Nǐ zuótiān méi lái shàngkè ma?'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你朋友来了吗？', qv: 'Bạn của bạn đến chưa?', d: '来了。／ 没来。' }, { q: '你明天来学校吗？', qv: 'Mai bạn có đến trường không?', d: '我明天来。' }],
           mo: [['去', 'qù', 'đi', 'trái nghĩa'], ['到', 'dào', 'đến, tới', 'gần nghĩa'], ['来学校', 'lái xuéxiào', 'đến trường', 'cụm hay gặp'], ['来我家', 'lái wǒ jiā', 'đến nhà tôi', 'cụm hay gặp']],
+          anh_qv: 'Người đàn ông vẫy tay gọi em lại gần. Ông ấy nói gì?',
+          anh_d: '你来这里。', anh_d_py: 'Nǐ lái zhèlǐ.',
+          th: 'Hôm qua Lý Văn không đến công ty. Hôm nay em hỏi: "Sao hôm qua bạn không đến?"',
+          th_d: '李文，你昨天怎么没来？', th_d_py: 'Lǐ Wén, nǐ zuótiān zěnme méi lái?',
+          bay: '来 = đến chỗ NGƯỜI NÓI đang ở; đi tới chỗ khác thì dùng 去. Đang ở nhà, mời bạn: 你来我家 (không nói 你去我家).',
           chu: '来' },
         { w: '公司', py: 'gōngsī', loai: 'danh từ · 名词', hv: 'CÔNG TY', nghia: 'công ty', anh: 'tu-公司.jpg',
           khi: 'Khi nói nơi mình đi làm.',
@@ -933,6 +1018,11 @@ const DATA = {
           cau: ['爸爸去公司了。', 'Bàba qù gōngsī le.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你在哪儿工作？', qv: 'Bạn làm ở đâu?', d: '我在公司工作。' }, { q: '你爸爸在公司工作吗？', qv: 'Bố bạn làm việc ở công ty à?', d: '对，他在公司工作。／ 不，他在医院工作。' }],
           mo: [['上班', 'shàngbān', 'đi làm', 'cùng nhóm'], ['工作', 'gōngzuò', 'làm việc', 'cùng nhóm'], ['学校', 'xuéxiào', 'trường học', 'cùng nhóm'], ['公司里', 'gōngsī li', 'trong công ty', 'cụm hay gặp']],
+          anh_q: '他们在哪儿工作？', anh_q_py: 'Tāmen zài nǎr gōngzuò?',
+          anh_d: '他们在公司工作。', anh_d_py: 'Tāmen zài gōngsī gōngzuò.',
+          th: 'Bạn hỏi anh trai em làm ở đâu. Anh làm ở một công ty Trung Quốc.',
+          th_d: '我哥哥在一家中国公司工作。', th_d_py: 'Wǒ gēge zài yì jiā Zhōngguó gōngsī gōngzuò.',
+          bay: 'Làm việc ở công ty: 在公司工作 — 在 + nơi chốn đứng TRƯỚC 工作 (không nói 工作在公司). Lượng từ của 公司 là 家: 一家公司.',
           chu: '公司' },
         { w: '生病', py: 'shēngbìng', loai: 'động từ · 动词', hv: 'SINH BỆNH', nghia: 'bị ốm, bị bệnh', anh: 'tu-生病.jpg',
           khi: 'Khi nói ai đó bị ốm — hỏi thăm lý do vắng mặt.',
@@ -942,6 +1032,11 @@ const DATA = {
           cau: ['你昨天没来公司，生病了？', 'Nǐ zuótiān méi lái gōngsī, shēngbìng le?'],
           hoi: [{ q: '你昨天没来学校，生病了？', qv: 'Hôm qua bạn không đến trường, ốm à?', d: '对，我生病了。／ 没有，昨天我很忙。' }, { q: '你妈妈生病了吗？', qv: 'Mẹ bạn bị ốm à?', d: '对，她生病了。／ 没有。' }],
           mo: [['病', 'bìng', 'bệnh; bị ốm', 'cùng chữ'], ['病人', 'bìngrén', 'người bệnh', 'cùng chữ'], ['看病', 'kànbìng', 'khám bệnh', 'cùng nhóm'], ['医院', 'yīyuàn', 'bệnh viện', 'cùng nhóm']],
+          anh_q: '她怎么了？', anh_q_py: 'Tā zěnme le?',
+          anh_d: '她生病了。', anh_d_py: 'Tā shēngbìng le.',
+          th: 'Bạn hỏi sao hôm nay em trai em không đi học.',
+          th_d: '他生病了，今天没去学校。', th_d_py: 'Tā shēngbìng le, jīntiān méi qù xuéxiào.',
+          bay: '生病 đã gồm nghĩa "bị": nói 我生病了 (không nói 我是生病 / 我有生病). Chưa ốm: 没生病.',
           chu: '生病' },
         { w: '看病', py: 'kànbìng', loai: 'động từ · 动词', hv: 'KHÁN BỆNH', nghia: 'khám bệnh, đi khám', anh: 'tu-看病.jpg',
           khi: 'Khi NGƯỜI BỆNH đi gặp bác sĩ (và cả khi bác sĩ khám cho người bệnh).',
@@ -951,6 +1046,11 @@ const DATA = {
           cau: ['对，我昨天去医院看病了。', 'Duì, wǒ zuótiān qù yīyuàn kànbìng le.'],
           hoi: [{ q: '你昨天做什么了？', qv: 'Hôm qua bạn làm gì?', d: '我昨天去医院看病了。' }, { q: '你生病了，去哪儿看病？', qv: 'Bị ốm thì bạn đi khám ở đâu?', d: '去医院看病。' }],
           mo: [['医生', 'yīshēng', 'bác sĩ', 'cùng nhóm'], ['医院', 'yīyuàn', 'bệnh viện', 'cùng nhóm'], ['生病', 'shēngbìng', 'bị ốm', 'cùng chữ'], ['看医生', 'kàn yīshēng', 'đi khám bác sĩ', 'gần nghĩa']],
+          anh_qv: 'Bác sĩ đang khám cho người bệnh. Người bệnh đến bệnh viện làm gì?',
+          anh_d: '来医院看病。', anh_d_py: 'Lái yīyuàn kànbìng.',
+          th: 'Sáng nay em bị ốm, mẹ đưa em đi khám. Em gọi điện báo cô Vương.',
+          th_d: '王老师，我生病了，今天去看病。', th_d_py: 'Wáng lǎoshī, wǒ shēngbìng le, jīntiān qù kànbìng.',
+          bay: 'Đi khám bệnh: 去医院看病 — nơi chốn trước, việc làm sau (không nói 看病在医院). 看 ở đây không phải "xem": 看病 = khám bệnh.',
           chu: '看病' },
       ],
       np: [
@@ -1032,6 +1132,11 @@ const DATA = {
           cau: ['医生，我病了。', 'Yīshēng, wǒ bìng le.'],
           hoi: [{ q: '你怎么了？', qv: 'Bạn sao thế?', d: '医生，我病了。' }, { q: '你病了吗？', qv: 'Bạn bị ốm à?', d: '对，我病了。／ 没有，我很好。' }],
           mo: [['生病', 'shēngbìng', 'bị ốm', 'từ ghép'], ['看病', 'kànbìng', 'khám bệnh', 'từ ghép'], ['医生', 'yīshēng', 'bác sĩ', 'cùng nhóm'], ['药', 'yào', 'thuốc', 'cùng nhóm']],
+          anh_q: '她病了吗？', anh_q_py: 'Tā bìng le ma?',
+          anh_d: '她病了。', anh_d_py: 'Tā bìng le.',
+          th: 'Bạn hỏi sao hôm nay mẹ em không đi làm. Mẹ bị ốm, ở nhà nghỉ.',
+          th_d: '妈妈病了，今天休息。', th_d_py: 'Māma bìng le, jīntiān xiūxi.',
+          bay: '病 ở đây là động từ "bị ốm": 我病了 = 我生病了. Không nói 我很病; cũng đừng nói 我有病 — câu này còn là lời mắng "bị điên à".',
           chu: '病' },
         { w: '一点儿', py: 'yìdiǎnr', loai: 'số-lượng từ · 数量词', hv: 'NHẤT ĐIỂM NHI', nghia: 'một chút, một ít', anh: 'tu-一点儿.jpg',
           khi: 'Khi nói SỐ LƯỢNG ít — ăn một ít, uống một chút.',
@@ -1041,6 +1146,11 @@ const DATA = {
           cau: ['我想买一点儿水果。', 'Wǒ xiǎng mǎi yìdiǎnr shuǐguǒ.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '医生说吃什么？', qv: 'Bác sĩ bảo uống gì?', d: '吃一点儿药。' }, { q: '你想吃一点儿什么？', qv: 'Bạn muốn ăn chút gì?', d: '我想吃一点儿水果。' }],
           mo: [['有点儿', 'yǒudiǎnr', 'hơi (đứng trước tính từ)', 'gần nghĩa'], ['一些', 'yìxiē', 'một ít', 'gần nghĩa'], ['一下', 'yíxià', 'một chút (sau động từ)', 'gần nghĩa'], ['喝一点儿水', 'hē yìdiǎnr shuǐ', 'uống chút nước', 'cụm hay gặp']],
+          anh_qv: 'Bàn tay ra dấu "một chút xíu". Mẹ hỏi em có ăn cơm không — em chỉ ăn một ít.',
+          anh_d: '我吃一点儿。', anh_d_py: 'Wǒ chī yìdiǎnr.',
+          th: 'Em mua áo, thấy đắt. Em hỏi người bán: rẻ hơn một chút được không?',
+          th_d: '能便宜一点儿吗？', th_d_py: 'Néng piányi yìdiǎnr ma?',
+          bay: '一点儿 đứng SAU động từ / tính từ: 吃一点儿、便宜一点儿. Còn 有点儿 đứng TRƯỚC tính từ: 有点儿贵 — không nói 一点儿贵.',
           chu: '一点儿' },
         { w: '药', py: 'yào', loai: 'danh từ · 名词', hv: 'DƯỢC', nghia: 'thuốc', anh: 'tu-药.jpg',
           khi: 'Khi nói thuốc chữa bệnh.',
@@ -1050,6 +1160,11 @@ const DATA = {
           cau: ['医生说要吃药。', 'Yīshēng shuō yào chī yào.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你去买什么？', qv: 'Bạn đi mua gì?', d: '妈妈病了，我去买药。' }, { q: '你吃药了吗？', qv: 'Bạn uống thuốc chưa?', d: '吃了。／ 没吃。' }],
           mo: [['病', 'bìng', 'bệnh', 'cùng nhóm'], ['医生', 'yīshēng', 'bác sĩ', 'cùng nhóm'], ['药店', 'yàodiàn', 'hiệu thuốc', 'từ ghép']],
+          anh_q: '这里有什么？', anh_q_py: 'Zhèlǐ yǒu shénme?',
+          anh_d: '这里有很多药。', anh_d_py: 'Zhèlǐ yǒu hěn duō yào.',
+          th: 'Em bị ốm, bác sĩ dặn uống thuốc. Mẹ hỏi em uống thuốc chưa — em chưa uống.',
+          th_d: '我没吃药。', th_d_py: 'Wǒ méi chī yào.',
+          bay: 'Tiếng Việt "UỐNG thuốc" nhưng tiếng Trung là 吃药 (không nói 喝药). 药 yào trùng âm với 要 yào — nhìn chữ: 药 có bộ 艹 (cỏ).',
           chu: '药' },
         { w: '天', py: 'tiān', loai: 'lượng từ · 量词', hv: 'THIÊN', nghia: 'ngày', anh: 'tu-天-2.jpg',
           khi: 'Khi ĐẾM NGÀY — nghỉ mấy ngày, ốm mấy ngày.',
@@ -1059,6 +1174,11 @@ const DATA = {
           cau: ['好的，吃一点儿药，今天休息半天吧。', 'Hǎo de, chī yìdiǎnr yào, jīntiān xiūxi bàn tiān ba.'],
           hoi: [{ q: '你一个星期工作几天？', qv: 'Một tuần bạn làm việc mấy ngày?', d: '我工作五天，休息两天。' }, { q: '你想休息几天？', qv: 'Bạn muốn nghỉ mấy ngày?', d: '我想休息三天。／ 我想休息半天。' }],
           mo: [['一天', 'yì tiān', 'một ngày', 'cụm hay gặp'], ['几天', 'jǐ tiān', 'mấy ngày', 'cụm hay gặp'], ['星期', 'xīngqī', 'tuần', 'cùng nhóm'], ['今天', 'jīntiān', 'hôm nay', 'cùng chữ']],
+          anh_q: '一个星期有几天？', anh_q_py: 'Yí gè xīngqī yǒu jǐ tiān?',
+          anh_d: '一个星期有七天。', anh_d_py: 'Yí gè xīngqī yǒu qī tiān.',
+          th: 'Em bị ốm, bác sĩ cho nghỉ ba ngày. Em báo với cô Vương.',
+          th_d: '王老师，我要休息三天。', th_d_py: 'Wáng lǎoshī, wǒ yào xiūxi sān tiān.',
+          bay: '天 = ngày, tự nó là lượng từ nên KHÔNG thêm 个: 三天 (không nói 三个天). Thời gian kéo dài đứng SAU động từ: 休息三天 (không nói 三天休息).',
           chu: '天' },
         { w: '回', py: 'huí', loai: 'động từ · 动词', hv: 'HỒI', nghia: 'về, quay về', anh: 'tu-回.jpg',
           khi: 'Khi quay về nơi quen thuộc — nhà, công ty, quê.',
@@ -1068,6 +1188,11 @@ const DATA = {
           cau: ['我六点回家。', 'Wǒ liù diǎn huí jiā.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你几点回家？', qv: 'Mấy giờ bạn về nhà?', d: '我六点回家。' }, { q: '你回家后做什么？', qv: 'Về nhà rồi bạn làm gì?', d: '回家后我做饭。／ 回家后我看电视。' }],
           mo: [['回学校', 'huí xuéxiào', 'về trường', 'cụm hay gặp'], ['回国', 'huí guó', 'về nước', 'cụm hay gặp'], ['来', 'lái', 'đến', 'gần nghĩa'], ['家', 'jiā', 'nhà', 'cùng nhóm']],
+          anh_qv: 'Bé gái đeo cặp vừa đi học về, mẹ ra cửa đón. Bé làm gì?',
+          anh_d: '她回家了。', anh_d_py: 'Tā huí jiā le.',
+          th: 'Tan làm, đồng nghiệp hỏi em đi đâu. Em nói em về nhà.',
+          th_d: '我要回家了。', th_d_py: 'Wǒ yào huí jiā le.',
+          bay: '回 = quay về chỗ của mình: 回家、回公司. Đến chỗ mới, chỗ lạ thì dùng 去, không dùng 回. "Về nhà" chỉ cần 回家, không thêm 去.',
           chu: '回' },
         { w: '再', py: 'zài', loai: 'phó từ · 副词', hv: 'TÁI', nghia: 'rồi (mới), sau đó (mới)', emoji: '🔁',
           khi: 'Khi dặn làm việc A XONG rồi MỚI làm việc B.',
@@ -1077,6 +1202,11 @@ const DATA = {
           cau: ['回家后再喝些热水。', 'Huí jiā hòu zài hē xiē rè shuǐ.'],
           hoi: [{ q: '回家后要做什么？', qv: 'Về nhà rồi làm gì?', d: '回家后再喝些热水。' }, { q: '现在吃药吗？', qv: 'Uống thuốc bây giờ à?', d: '不，吃饭后再吃药。' }],
           mo: [['明天再来', 'míngtiān zài lái', 'mai lại đến', 'cụm hay gặp'], ['后', 'hòu', 'sau (khi)', 'cùng nhóm']],
+          anh_qv: 'Mũi tên vòng: xong việc này rồi MỚI làm việc kia. Mẹ dặn em: "Ăn cơm xong rồi mới uống thuốc."',
+          anh_d: '吃饭后再吃药。', anh_d_py: 'Chī fàn hòu zài chī yào.',
+          th: 'Đang ở trường, em trai đòi xem tivi ngay. Em nói: về nhà rồi hẵng xem.',
+          th_d: '回家后再看电视。', th_d_py: 'Huí jiā hòu zài kàn diànshì.',
+          bay: '再 ở đây là "rồi mới": việc A + 后 + 再 + việc B (吃饭后再吃药). 再 đứng ngay TRƯỚC động từ thứ hai, không đứng đầu câu. Cùng chữ với 再见.',
           chu: '再' },
         { w: '喝', py: 'hē', loai: 'động từ · 动词', hv: 'HÁT', nghia: 'uống', anh: 'tu-喝.jpg',
           khi: 'Khi uống đồ lỏng — nước, trà, sữa.',
@@ -1086,6 +1216,11 @@ const DATA = {
           cau: ['你想喝什么？', 'Nǐ xiǎng hē shénme?'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你早上喝什么？', qv: 'Buổi sáng bạn uống gì?', d: '我喝牛奶。' }, { q: '你喜欢喝牛奶吗？', qv: 'Bạn có thích uống sữa không?', d: '我很喜欢。／ 我不太喜欢。' }],
           mo: [['喝茶', 'hē chá', 'uống trà', 'cụm hay gặp'], ['吃', 'chī', 'ăn', 'cùng nhóm']],
+          anh_q: '她在做什么？', anh_q_py: 'Tā zài zuò shénme?',
+          anh_d: '她在喝东西。', anh_d_py: 'Tā zài hē dōngxi.',
+          th: 'Bạn mời em đồ uống. Em muốn uống sữa.',
+          th_d: '我想喝牛奶。', th_d_py: 'Wǒ xiǎng hē niúnǎi.',
+          bay: '喝 dùng cho đồ uống (sữa, nước); thuốc thì 吃药, không 喝药. Chữ 喝 có bộ 口 (miệng).',
           chu: '喝' },
         { w: '热', py: 'rè', loai: 'tính từ · 形容词', hv: 'NHIỆT', nghia: 'nóng; ấm', anh: 'tu-热.jpg',
           khi: 'Khi tả trời nóng, đồ ăn uống nóng / ấm.',
@@ -1095,6 +1230,11 @@ const DATA = {
           cau: ['今天有点儿热。', 'Jīntiān yǒudiǎnr rè.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '今天热不热？', qv: 'Hôm nay nóng không?', d: '有点儿热。' }, { q: '越南热吗？', qv: 'Việt Nam có nóng không?', d: '很热。／ 有点儿热。' }],
           mo: [['冷', 'lěng', 'lạnh', 'trái nghĩa'], ['太热了', 'tài rè le', 'nóng quá', 'cụm hay gặp'], ['天气很热', 'tiānqì hěn rè', 'trời rất nóng', 'cụm hay gặp'], ['热不热', 'rè bu rè', 'có nóng không', 'cụm hay gặp']],
+          anh_q: '今天天气怎么样？', anh_q_py: 'Jīntiān tiānqì zěnmeyàng?',
+          anh_d: '今天天气很热。', anh_d_py: 'Jīntiān tiānqì hěn rè.',
+          th: 'Em bị ốm, mẹ đưa em một cốc nước ấm. Mẹ dặn em thế nào?',
+          th_d: '你要多喝热水。', th_d_py: 'Nǐ yào duō hē rè shuǐ.',
+          bay: '热 vừa là "nóng" (trời) vừa là "nóng, ấm" (đồ uống): 热水 = nước ấm/nóng. Hơi nóng: 有点儿热 (không nói 一点儿热).',
           chu: '热' },
         { w: '水', py: 'shuǐ', loai: 'danh từ · 名词', hv: 'THUỶ', nghia: 'nước', anh: 'tu-水.jpg',
           khi: 'Khi nói nước uống.',
@@ -1104,6 +1244,11 @@ const DATA = {
           cau: ['你的水在桌子上。', 'Nǐ de shuǐ zài zhuōzi shàng.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你想喝水吗？', qv: 'Bạn muốn uống nước không?', d: '想，我想喝一点儿水。／ 不想，谢谢。' }, { q: '生病了要多喝什么？', qv: 'Bị ốm thì nên uống nhiều gì?', d: '要多喝水。' }],
           mo: [['水果', 'shuǐguǒ', 'hoa quả', 'cùng chữ'], ['一杯水', 'yì bēi shuǐ', 'một cốc nước', 'cụm hay gặp'], ['牛奶', 'niúnǎi', 'sữa', 'cùng nhóm'], ['茶', 'chá', 'trà', 'cùng nhóm']],
+          anh_q: '这是什么？', anh_q_py: 'Zhè shì shénme?',
+          anh_d: '这是水。', anh_d_py: 'Zhè shì shuǐ.',
+          th: 'Bạn em bị cảm. Em dặn bạn uống nhiều nước.',
+          th_d: '你要多喝水。', th_d_py: 'Nǐ yào duō hē shuǐ.',
+          bay: '水 shuǐ — hay đọc thiếu h thành suǐ. "Uống nhiều nước" là 多喝水: 多 đứng TRƯỚC động từ (không nói 喝水多).',
           chu: '水' },
       ],
     },
@@ -1612,11 +1757,13 @@ VE.bang = (t, el) => {
 VE.the = (t, el) => {
   const p = DATA.phan[t.k], w = p.tu[t.j], chu = [...w.chu];
   const px = chu.length > 2 ? 100 : 124;
+  // thẻ có dữ liệu luyện (anh_d / th) → hàng nút kiểu HSK4; ✍️ Chữ Hán gộp vào 💡 Mẹo & bẫy, ↻ Xem lại nét chuyển cạnh ô chữ
+  const luyen = !!(w.anh_d || w.th);
   el.innerHTML = `<div class="tam"><div class="the-tu">
     <div class="the-trai">
       ${w.anh ? `<div class="anh" data-anh="${w.anh}" data-tieu="${esc(w.w)}"><img src="${md(w.anh)}" alt=""></div>` : `<div class="anh khong">${w.emoji || '💬'}</div>`}
       <span class="hv">${esc(w.hv)}</span>${w.rieng ? '<span class="pill vang-p rieng">专有名词</span>' : ''}
-      <div class="o-chu-hang" data-doc="${esc(w.w)}" style="cursor:pointer">${chu.map((c, i) => MI(c, px, 'hw' + i)).join('')}</div>
+      <div class="o-chu-hang" data-doc="${esc(w.w)}" style="cursor:pointer">${chu.map((c, i) => MI(c, px, 'hw' + i)).join('')}${luyen ? '<button class="nut ve-lai" id="b-ve" title="Xem lại nét">↻</button>' : ''}</div>
       <div class="py-to">${esc(w.py)}</div>
       <div class="nghia">${esc(w.nghia)}</div>
       <div class="loai">${esc(w.loai)}</div>
@@ -1629,28 +1776,52 @@ VE.the = (t, el) => {
         <div class="cau-bai ${[...w.cau[0]].length > 8 ? 'dai' : ''}" data-doc="${esc(w.cau[0])}"><span class="zh">${hl(w.cau[0])}</span><span class="py">${esc(w.cau[1])}</span><span style="font-size:22px">🔊</span></div></div>
       <div class="khoi"><span class="pill">Hỏi nhanh</span>
         <div class="hoi-hang">${w.hoi.map((h, i) => `<div class="hoi" data-hoi="${i}"><span class="so">${i + 1}</span><div class="q">${hl(h.q)}</div><div class="qv">${esc(h.qv)}</div><div class="d">→ ${hl(h.d)}</div></div>`).join('')}</div></div>
-      <div class="nut-lop">
+      <div class="nut-lop">${luyen ? `
+        ${w.anh_d ? '<button class="nut" id="b-anh">🖼 Nhìn ảnh</button>' : ''}${w.th ? '<button class="nut" id="b-th">🎭 Tình huống</button>' : ''}
+        ${w.mo && w.mo.length ? '<button class="nut" id="b-mo">➕ Mở rộng</button>' : ''}<button class="nut" id="b-meo">💡 Mẹo & bẫy</button><button class="nut" id="b-gv">🗒 Ghi chú GV</button>
+      </div>` : `
         ${w.mo && w.mo.length ? '<button class="nut chinh" id="b-mo">➕ Mở rộng</button>' : ''}
         <button class="nut" id="b-meo">💡 Mẹo nhớ</button>
         <button class="nut" id="b-chu">✍️ Chữ Hán (${chu.length})</button>
         <button class="nut" id="b-gv">🗒 Ghi chú GV</button>
         <button class="nut" id="b-ve">↻ Xem lại nét</button>
-      </div>
+      </div>`}
     </div></div>
     ${tt(MEO(false), 'right:-30px;bottom:-24px;width:96px;height:106px', 'bob')}</div>`;
   const ma = phien;
   vietChu(chu.map((c, i) => 'hw' + i), chu, ma);
-  $('#b-ve', el).onclick = () => { chu.forEach((c, i) => { const o = $('#hw' + i, el); if (o) o.innerHTML = ''; }); vietChu(chu.map((c, i) => 'hw' + i), chu, phien); };
+  $('#b-ve', el).onclick = e => { e.stopPropagation(); chu.forEach((c, i) => { const o = $('#hw' + i, el); if (o) o.innerHTML = ''; }); vietChu(chu.map((c, i) => 'hw' + i), chu, phien); };
   $$('[data-hoi]', el).forEach(h => h.onclick = () => { if (!h.classList.contains('mo')) { h.classList.add('mo'); sao(`the${t.k}-${t.j}-${h.dataset.hoi}`, 1, h); } });   // không phát âm (cô chốt 28/11)
   const bm = $('#b-mo', el); if (bm) bm.onclick = () => moLop('➕ Mở rộng', `Từ <span class="zh">${esc(w.w)}</span> còn đi với…`,
     `<div class="mr-luoi">${w.mo.map(m => `<button class="mr" data-doc="${esc(m[0])}">${m[3] ? `<span class="pill">${esc(m[3])}</span>` : ''}<span class="zh">${hl(m[0])}</span><span class="py">${esc(m[1])}</span><span class="vi">${esc(m[2])}</span></button>`).join('')}</div>`);
-  $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`, `<p>${w.meo}</p>`);
-  $('#b-chu', el).onclick = () => moLop('✍️ Chữ Hán', `Tháo từng chữ của <span class="zh">${esc(w.w)}</span>`, chu.map(c => { const x = DATA.chu[c]; return `<div class="chu-o">${MI(c, 110)}<div>
+  const thaoChu = (px = 110) => chu.map(c => { const x = DATA.chu[c]; return x ? `<div class="chu-o">${MI(c, px)}<div>
       <p><b class="zh" style="font-size:26px">${c}</b> <span class="py">${x.py}</span> — bộ <b class="zh">${esc(x.bo)}</b> ${x.viet ? '<span class="pill">★ phải viết tay</span>' : '<span class="pill trang">chỉ nhận mặt</span>'}</p>
-      <p>${esc(x.meo)}</p><p style="color:var(--muc-phu)">Dễ nhầm — ${esc(x.nham)}</p></div></div>`; }).join(''));
-  $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)}`, `<dl class="ghi-gv">
+      <p>${esc(x.meo)}</p><p style="color:var(--muc-phu)">Dễ nhầm — ${esc(x.nham)}</p></div></div>` : ''; }).join('');
+  if (!luyen) {
+    $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`, `<p>${w.meo}</p>`);
+    $('#b-chu', el).onclick = () => moLop('✍️ Chữ Hán', `Tháo từng chữ của <span class="zh">${esc(w.w)}</span>`, thaoChu());
+    $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)}`, `<dl class="ghi-gv">
       <dt>🕐 Dùng khi nào</dt><dd>${esc(w.khi)}</dd><dt>🔧 Dùng thế nào</dt><dd>${esc(w.the)}</dd>
       <dt>🔁 Nhịp luyện</dt><dd>GV hỏi cả lớp → gọi 2–3 em → cho học viên hỏi nhau theo cặp.</dd></dl>`);
+    return;
+  }
+  // ── hàng nút kiểu HSK4. Lớp phủ: bấm 👁 mới hiện câu mẫu; slide từ vựng không tự đọc câu (bấm câu mẫu mới đọc)
+  const moLx = (kicker, tieuDe, noiDung) => { moLop(kicker, tieuDe, noiDung); $$('#lop-noi [data-mo]').forEach(b => b.onclick = () => $(b.dataset.mo).classList.add('mo')); };
+  const cauMau = (id, zh, py) => `<button class="nut chinh lx-mo" data-mo="#${id}">👁 Xem câu mẫu</button><div class="lx-dap" id="${id}" data-doc="${esc(zh)}"><span class="zh">${hl(zh)}</span><span class="py">${esc(py || '')}</span></div>`;
+  const ba = $('#b-anh', el); if (ba) ba.onclick = () => moLx('🖼 Luyện bước 1 · Nhìn ảnh', `<span class="zh">${esc(w.w)}</span> — nhìn ảnh, nói cụm / câu ngắn`,
+    `${w.anh ? `<img class="lx-anh" src="${md(w.anh)}" alt="">` : `<div class="anh khong" style="font-size:110px;text-align:center">${w.emoji || '💬'}</div>`}
+     ${w.anh_q ? `<div class="lx-cau"><span class="zh">${hl(w.anh_q)}</span><span class="py">${esc(w.anh_q_py || '')}</span></div>` : ''}${w.anh_qv ? `<div class="lx-vi">${esc(w.anh_qv)}</div>` : ''}
+     ${cauMau('lx-m1', w.anh_d, w.anh_d_py)}`);
+  const bt = $('#b-th', el); if (bt) bt.onclick = () => moLx('🎭 Luyện bước 2 · Tình huống', `<span class="zh">${esc(w.w)}</span> — nghe tình huống, nói tiếng Trung`,
+    `<div class="lx-th"><span class="pill">GIÁO VIÊN ĐỌC BẰNG TIẾNG VIỆT</span><div class="lx-vi">${esc(w.th)}</div></div>${cauMau('lx-m2', w.th_d, w.th_d_py)}`);
+  $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ & bẫy', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`,
+    `<div class="lx-2cot${chu.length > 3 ? ' bon' : ''}"><div><div class="lx-o xanh"><b>💡 Mẹo nhớ</b>${w.meo}</div>${w.bay ? `<div class="lx-o hong"><b>⚠ Dễ sai</b>${hl(w.bay)}</div>` : ''}</div>
+     <div class="lx-o vang lx-gon"><b>✍️ Tháo chữ (${chu.length})</b>${thaoChu(64)}</div></div>`);
+  $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)} — dùng khi nào · dùng thế nào`,
+    `<div class="lx-o hong"><b>🕐 Dùng khi nào</b>${esc(w.khi)}</div><div class="lx-o vang"><b>🔧 Dùng thế nào</b>${hl(w.the)}</div>
+     <div class="lx-o vang"><b>⏱ Nhịp dạy</b>展示 → 领读 → luyện 🖼 Nhìn ảnh → 🎭 Tình huống → Hỏi nhanh · cuối thẻ hỏi lại: “Khi nào thì dùng ${esc(w.w)}?”</div>
+     ${w.th ? `<div class="lx-o xanh"><b>❶ Hỏi “dùng khi nào” — nêu tình huống</b>${esc(w.th)}<br>→ <span class="zh">${hl(w.th_d)}</span></div>` : ''}
+     <div style="font-size:14px;color:var(--muc-phu)">Nhịp luyện: GV hỏi cả lớp → gọi 2–3 em → cho học viên hỏi nhau theo cặp.</div>`);
 };
 
 
