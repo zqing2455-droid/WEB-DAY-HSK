@@ -303,6 +303,31 @@ button{font:inherit;cursor:pointer}
 .hoi.mo .d{filter:none;opacity:1}
 .hoi:not(.mo) .d::after{content:""}
 .nut-lop{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+/* hàng nút luyện kiểu HSK4 (cô yêu cầu 07/12/2026): 🖼 Nhìn ảnh · 🎭 Tình huống · ➕ Mở rộng · 💡 Mẹo & bẫy · 🗒 Ghi chú GV */
+.o-chu-hang .ve-lai{align-self:flex-end;width:34px;height:34px;padding:0;border-radius:50%;font-size:17px;flex:none}
+.lx-cau{display:flex;flex-direction:column;gap:2px;margin:8px 0 4px}
+.lx-cau .zh{font-size:34px;font-weight:700;line-height:1.3}
+.lx-cau .py{font-size:17px}
+.lx-vi{font:800 22px "Baloo 2";line-height:1.35;color:#33402A}
+.lx-th{background:var(--la-nhat);border-radius:18px;padding:12px 18px;margin:4px 0 8px}
+.lx-th .pill{margin-bottom:6px}
+.lx-mo{align-self:flex-start;margin:6px 8px 0 0}
+.lx-dap{display:none;margin-top:10px;background:#fff;border:2px dashed var(--vien);border-radius:16px;padding:8px 16px;cursor:pointer}
+.lx-dap.mo{display:block}
+.lx-dap .zh{font-size:32px;font-weight:700;display:block;line-height:1.3;color:var(--la-dam)}
+.lx-dap .py{font-size:16px}
+.lx-anh{max-width:100%;max-height:250px;display:block;margin:0 auto 6px;border-radius:14px}
+.lx-o{border-radius:16px;padding:10px 16px;margin:8px 0;font-size:17px;line-height:1.55}
+.lx-o>b{display:block;font:800 16px "Nunito";color:var(--la-dam);margin-bottom:2px}
+.lx-o.xanh{background:var(--la-nhat)}.lx-o.vang{background:#FFF6CC}.lx-o.hong{background:#FCE6E1}.lx-o.hong>b{color:#B4533F}
+.lx-o .zh{font-size:21px;font-weight:700}
+#lop .hop:has(.lx-2cot){max-height:660px}
+.lx-2cot{display:grid;grid-template-columns:5fr 7fr;gap:0 16px;align-items:start}
+.lx-2cot.bon{grid-template-columns:1fr}.lx-2cot.bon>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+.lx-2cot.bon .lx-gon{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.lx-2cot.bon .lx-gon>b{grid-column:1/-1}.lx-2cot.bon .lx-gon .chu-o:nth-last-child(2){border-bottom:0}
+.lx-gon .chu-o{grid-template-columns:70px 1fr;gap:4px 10px;padding:6px 0}.lx-gon .chu-o:last-child{border-bottom:0}
+.lx-gon .chu-o p{font-size:13.5px!important;line-height:1.35;font-weight:600}.lx-gon .chu-o b.zh{font-size:20px!important}
+.lx-o p{margin:2px 0}
 .mr-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
 .mr{position:relative;border:2px dashed var(--vien);background:#fff;border-radius:18px;padding:16px 18px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer}
 .mr .pill{position:absolute;top:-12px;left:14px;font-size:12.5px;padding:2px 12px}
@@ -705,6 +730,11 @@ const DATA = {
           cau: ['AI小语，你好！', 'AI Xiǎoyǔ, nǐ hǎo!'],
           hoi: [{ q: '你好！', qv: 'Chào bạn!', d: '你好！' }, { q: '小语，你好！', qv: 'Chào Tiểu Ngữ!', d: '你好！' }],
           mo: [['您好', 'nín hǎo', 'chào (kính trọng)', 'gần nghĩa'], ['大家好', 'dàjiā hǎo', 'chào mọi người', 'cụm hay gặp'], ['你们好', 'nǐmen hǎo', 'chào các bạn', 'cụm hay gặp'], ['再见', 'zàijiàn', 'tạm biệt', 'trái nghĩa']],
+          anh_qv: 'Hai bạn gặp nhau, đập tay. Bạn áo cam nói gì?',
+          anh_d: '你好！', anh_d_py: 'Nǐ hǎo!',
+          th: 'Lần đầu gặp trợ giảng AI Tiểu Ngữ. Em chào Tiểu Ngữ.',
+          th_d: '小语，你好！', th_d_py: 'Xiǎoyǔ, nǐ hǎo!',
+          bay: 'Hai thanh 3 đi liền: chữ đầu đọc thành thanh 2 → 你好 đọc ní hǎo (pinyin vẫn viết nǐ hǎo). Gặp thầy cô thì gọi trước, chào sau: 王老师，你好！',
           chu: '你好' },
         { w: '王老师', py: 'Wáng lǎoshī', loai: 'danh từ riêng · 专有名词', hv: 'VƯƠNG LÃO SƯ', nghia: 'cô Vương / thầy Vương', anh: 'tu-王老师.jpg', rieng: true,
           khi: 'Khi gọi hoặc nhắc tới thầy cô mà mình biết họ.',
@@ -713,6 +743,11 @@ const DATA = {
           cum: [['王老师', 'Wáng lǎoshī', 'cô Vương'], ['王老师，你好！', 'Wáng lǎoshī, nǐ hǎo!', 'Em chào cô Vương!']],
           cau: ['王老师，你好！', 'Wáng lǎoshī, nǐ hǎo!'],
           hoi: [{ q: '王老师，你好！', qv: 'Em chào cô Vương ạ!', d: '你好！' }, { q: '小语，你好！', qv: '(Cô đóng vai cô Vương) Chào Tiểu Ngữ!', d: '王老师，你好！' }],
+          anh_qv: 'Đây là cô giáo họ Vương. Em gọi cô thế nào?',
+          anh_d: '王老师。', anh_d_py: 'Wáng lǎoshī.',
+          th: 'Sáng nay em gặp cô Vương ở cửa lớp. Em chào cô.',
+          th_d: '王老师，你好！', th_d_py: 'Wáng lǎoshī, nǐ hǎo!',
+          bay: 'Họ đứng trước, chức danh đứng sau: 王老师 = cô Vương (không nói 老师王). Chỉ ghép HỌ, không ghép tên.',
           chu: '王老师' },
       ],
     },
@@ -740,6 +775,11 @@ const DATA = {
           cau: ['大家好！', 'Dàjiā hǎo!'],
           hoi: [{ q: '大家好！', qv: 'Chào cả lớp!', d: '老师好！' }, { q: '王老师好！', qv: '(Cả lớp) Chúng em chào cô Vương!', d: '大家好！' }],
           mo: [['家', 'jiā', 'nhà', 'cùng chữ'], ['家人', 'jiārén', 'người nhà', 'cùng chữ'], ['大学', 'dàxué', 'đại học', 'cùng chữ'], ['我们', 'wǒmen', 'chúng ta', 'gần nghĩa']],
+          anh_qv: 'Trong ảnh có rất nhiều người. Em chào tất cả một lần.',
+          anh_d: '大家好！', anh_d_py: 'Dàjiā hǎo!',
+          th: 'Em lên bảng nói trước lớp. Câu đầu tiên em chào cả lớp.',
+          th_d: '大家好！', th_d_py: 'Dàjiā hǎo!',
+          bay: '大家 = tất cả mọi người đang ở đây. Chỉ có MỘT người thì chào 你好.',
           chu: '大家' },
         { w: '好', py: 'hǎo', loai: 'tính từ · 形容词', hv: 'HẢO', nghia: 'tốt, giỏi; dùng để chào', anh: 'tu-好.jpg',
           khi: 'Khi khen một thứ là ổn, là được — và là chữ khoá đứng cuối MỌI lời chào.',
@@ -749,6 +789,11 @@ const DATA = {
           cau: ['老师好！', 'Lǎoshī hǎo!'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '老师好！', qv: 'Em chào cô!', d: '你好！' }, { q: '王老师好！', qv: 'Em chào cô Vương!', d: '你好！' }],
           mo: [['很好', 'hěn hǎo', 'rất tốt', 'cụm hay gặp'], ['好吃', 'hǎochī', 'ngon', 'từ ghép'], ['好看', 'hǎokàn', 'đẹp, xem hay', 'từ ghép'], ['好听', 'hǎotīng', 'nghe hay', 'từ ghép']],
+          anh_qv: 'Bạn làm đúng, cô giơ ngón cái khen. Cô nói một chữ gì?',
+          anh_d: '好！', anh_d_py: 'Hǎo!',
+          th: 'Cả lớp chào cô Vương, không dùng 你.',
+          th_d: '王老师好！', th_d_py: 'Wáng lǎoshī hǎo!',
+          bay: 'Chào ai thì đặt người đó TRƯỚC 好: 老师好、大家好. 好老师 là "cô giáo giỏi", không phải lời chào.',
           chu: '好' },
         { w: '学生', py: 'xuésheng', loai: 'danh từ · 名词', hv: 'HỌC SINH', nghia: 'học sinh', anh: 'tu-学生.jpg',
           khi: 'Khi KỂ vai của mình hoặc của người khác — KHÔNG dùng để gọi ai.',
@@ -758,6 +803,11 @@ const DATA = {
           cau: ['好学生！', 'Hǎo xuésheng!'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '老师？学生？', qv: '(Cô chỉ vào em) Thầy cô hay học sinh?', d: '学生。' }, { q: '王老师？学生？', qv: '(Cô chỉ vào ảnh cô Vương) Cô Vương hay học sinh?', d: '王老师。' }],
           mo: [['大学生', 'dàxuéshēng', 'sinh viên', 'từ ghép'], ['中学生', 'zhōngxuéshēng', 'học sinh trung học', 'từ ghép'], ['小学生', 'xiǎoxuéshēng', 'học sinh tiểu học', 'từ ghép'], ['老师', 'lǎoshī', 'giáo viên', 'trái nghĩa']],
+          anh_q: '老师？学生？', anh_q_py: 'Lǎoshī? Xuésheng?',
+          anh_d: '学生。', anh_d_py: 'Xuésheng.',
+          th: 'Cô Vương khen một bạn: "Học sinh giỏi!" Cô nói thế nào?',
+          th_d: '好学生！', th_d_py: 'Hǎo xuésheng!',
+          bay: 'Đọc xuésheng (生 đọc nhẹ). 学生 là người đi học; bạn cùng lớp với mình gọi là 同学 (học ở bài khoá 3).',
           chu: '学生' },
         { w: '们', py: 'men', loai: 'hậu tố · 词缀', hv: 'MÔN', nghia: '(đuôi chỉ số nhiều)', anh: 'tu-们.jpg',
           khi: 'Khi muốn nói rõ là NHIỀU NGƯỜI mà trong câu không có số đếm.',
@@ -767,6 +817,11 @@ const DATA = {
           cau: ['学生们', 'xuéshengmen'],
           hoi: [{ q: '老师们好！', qv: 'Chúng em chào các thầy cô!', d: '大家好！' }, { q: '老师们？学生们？', qv: '(Cô chỉ cả lớp) Các em là thầy cô hay học sinh?', d: '学生们。' }],
           mo: [['我们', 'wǒmen', 'chúng tôi', 'từ ghép'], ['他们', 'tāmen', 'họ, các anh ấy', 'từ ghép'], ['她们', 'tāmen', 'các cô ấy', 'từ ghép'], ['同学们', 'tóngxuémen', 'các bạn, các em', 'cụm hay gặp']],
+          anh_qv: 'Không phải một học sinh mà rất nhiều học sinh. Nói thế nào?',
+          anh_d: '学生们', anh_d_py: 'xuéshengmen',
+          th: 'Tiểu Ngữ chào nhiều bạn học sinh cùng lúc.',
+          th_d: '学生们好！', th_d_py: 'Xuéshengmen hǎo!',
+          bay: '们 chỉ gắn sau từ chỉ NGƯỜI: 学生们、老师们. Không gắn sau đồ vật.',
           chu: '们' },
         { w: '老师', py: 'lǎoshī', loai: 'danh từ · 名词', hv: 'LÃO SƯ', nghia: 'thầy giáo, cô giáo', anh: 'tu-老师.jpg',
           khi: 'Khi gọi thầy cô (thay cho tên), hoặc khi kể về nghề của một người.',
@@ -776,6 +831,11 @@ const DATA = {
           cau: ['王老师，你好！', 'Wáng lǎoshī, nǐ hǎo!'],
           hoi: [{ q: '老师，你好！', qv: 'Em chào cô!', d: '你好！' }, { q: '王老师，你好！', qv: 'Em chào cô Vương!', d: '你好！' }],
           mo: [['中文老师', 'Zhōngwén lǎoshī', 'giáo viên tiếng Trung', 'cụm hay gặp'], ['老师们', 'lǎoshīmen', 'các thầy cô', 'cụm hay gặp'], ['学生', 'xuésheng', 'học sinh', 'trái nghĩa'], ['医生', 'yīshēng', 'bác sĩ', 'cùng nhóm']],
+          anh_qv: 'Người trong ảnh đứng lớp dạy học. Gọi người này bằng tiếng Trung là gì?',
+          anh_d: '老师。', anh_d_py: 'Lǎoshī.',
+          th: 'Em gặp một thầy giáo nhưng không biết thầy họ gì. Em chào thầy.',
+          th_d: '老师，你好！', th_d_py: 'Lǎoshī, nǐ hǎo!',
+          bay: 'Học sinh gọi thầy cô là 老师, không gọi tên riêng. Biết họ thì thêm họ phía trước: 王老师.',
           chu: '老师' },
         { w: '您', py: 'nín', loai: 'đại từ kính · 敬称代词', hv: 'NHẪM', nghia: 'ngài, cô, thầy (kính)', anh: 'tu-您.jpg',
           khi: 'Khi nói với MỘT người trên vai mình — thầy cô, người lớn tuổi, khách, cấp trên.',
@@ -785,6 +845,11 @@ const DATA = {
           cau: ['老师，您好！', 'Lǎoshī, nín hǎo!'],
           hoi: [{ q: '您好！', qv: 'Em chào cô ạ!', d: '你好！' }, { q: '老师，您好！', qv: '(Cả lớp) Chúng em chào cô ạ!', d: '大家好！' }],
           mo: [['你', 'nǐ', 'bạn (ngang hàng)', 'gần nghĩa'], ['谢谢您', 'xièxie nín', 'cảm ơn (kính trọng)', 'cụm hay gặp'], ['先生', 'xiānsheng', 'ông, ngài', 'cùng nhóm'], ['女士', 'nǚshì', 'bà, quý cô', 'cùng nhóm']],
+          anh_qv: 'Bạn nam cúi đầu chào cô giáo. Bạn nói gì?',
+          anh_d: '老师，您好！', anh_d_py: 'Lǎoshī, nín hǎo!',
+          th: 'Em gặp một cụ già hàng xóm. Em chào cụ thật lễ phép.',
+          th_d: '您好！', th_d_py: 'Nín hǎo!',
+          bay: '您 chỉ dùng với MỘT người. Chào nhiều người thì nói 大家好 / 你们好, không có 您们.',
           chu: '您' },
         { w: '你们', py: 'nǐmen', loai: 'đại từ · 人称代词', hv: 'NHĨ MÔN', nghia: 'các bạn, các em', anh: 'tu-你们.jpg',
           khi: 'Khi nói với nhóm người đối diện mà mình KHÔNG thuộc nhóm đó.',
@@ -794,6 +859,11 @@ const DATA = {
           cau: ['你们好！', 'Nǐmen hǎo!'],
           hoi: [{ q: '你们好！', qv: 'Chào các bạn!', d: '你好，小语！' }, { q: '老师们，你们好！', qv: 'Em chào các thầy cô!', d: '你们好！' }],
           mo: [['我们', 'wǒmen', 'chúng tôi', 'cùng nhóm'], ['他们', 'tāmen', 'họ', 'cùng nhóm'], ['大家', 'dàjiā', 'mọi người', 'gần nghĩa']],
+          anh_qv: 'Cô Vương đi ngang qua ba bạn này. Cô chào cả ba bạn.',
+          anh_d: '你们好！', anh_d_py: 'Nǐmen hǎo!',
+          th: 'Cô Vương gọi các bạn học sinh trước, rồi chào.',
+          th_d: '学生们，你们好！', th_d_py: 'Xuéshengmen, nǐmen hǎo!',
+          bay: '你们 = "các bạn" đang nghe mình nói. Nói với nhiều thầy cô thì lễ phép hơn: 老师们好.',
           chu: '你们' },
       ],
     },
@@ -819,6 +889,11 @@ const DATA = {
           cau: ['谢谢！', 'Xièxie!'],
           hoi: [{ q: '好学生！', qv: 'Em giỏi lắm!', d: '谢谢老师！' }, { q: '好老师！', qv: '(Cả lớp khen cô) Cô giáo giỏi quá!', d: '谢谢你们！' }],
           mo: [['谢谢你', 'xièxie nǐ', 'cảm ơn bạn', 'cụm hay gặp'], ['谢谢您', 'xièxie nín', 'cảm ơn (kính trọng)', 'cụm hay gặp'], ['对不起', 'duìbuqǐ', 'xin lỗi', 'cùng nhóm']],
+          anh_qv: 'Chú gấu cúi người. Chú nói gì?',
+          anh_d: '谢谢！', anh_d_py: 'Xièxie!',
+          th: 'Cô Vương khen em là học sinh giỏi. Em cảm ơn cô.',
+          th_d: '谢谢老师！', th_d_py: 'Xièxie lǎoshī!',
+          bay: 'Chữ 谢 thứ hai đọc nhẹ: xièxie. Cảm ơn ai thì người đó đứng SAU: 谢谢老师 (không nói 老师谢谢).',
           chu: '谢谢' },
         { w: '不客气', py: 'bú kèqi', loai: 'câu xã giao · 客套话', hv: 'BẤT KHÁCH KHÍ', nghia: 'không có gì, đừng khách sáo', anh: 'tu-不客气.jpg',
           khi: 'Khi người ta vừa cảm ơn MÌNH — là vế đáp bắt buộc của 谢谢.',
@@ -828,6 +903,11 @@ const DATA = {
           cau: ['不客气！', 'Bú kèqi!'],
           hoi: [{ q: '小语，谢谢！', qv: 'Cảm ơn Tiểu Ngữ!', d: '不客气！' }, { q: '谢谢老师！', qv: 'Em cảm ơn cô!', d: '不客气！' }],
           mo: [['没关系', 'méi guānxi', 'không sao', 'gần nghĩa'], ['没事', 'méishì', 'không sao mà', 'gần nghĩa'], ['不', 'bù', 'không', 'cùng chữ'], ['不要', 'búyào', 'đừng, không cần', 'cùng chữ']],
+          anh_qv: 'Bạn kia vừa nói 谢谢. Bạn áo xanh đáp lại thế nào?',
+          anh_d: '不客气！', anh_d_py: 'Bú kèqi!',
+          th: 'Em giúp cô Vương, cô cảm ơn em. Em đáp lại cô.',
+          th_d: '王老师，不客气！', th_d_py: 'Wáng lǎoshī, bú kèqi!',
+          bay: '不 đứng trước thanh 4 (客 kè) thì đọc thanh 2: bú kèqi. 不客气 chỉ dùng để đáp lời 谢谢.',
           chu: '不客气' },
         { w: '同学', py: 'tóngxué', loai: 'danh từ · 名词', hv: 'ĐỒNG HỌC', nghia: 'bạn học', anh: 'tu-同学.jpg',
           khi: 'Khi GỌI bạn cùng lớp, hoặc khi thầy cô gọi học trò.',
@@ -837,6 +917,11 @@ const DATA = {
           cau: ['同学们，再见！', 'Tóngxuémen, zàijiàn!'],
           hoi: [{ q: '同学们好！', qv: 'Chào các em!', d: '老师好！' }, { q: '同学，再见！', qv: 'Tạm biệt cậu!', d: '再见！' }],
           mo: [['学生', 'xuésheng', 'học sinh', 'gần nghĩa'], ['朋友', 'péngyou', 'bạn bè', 'gần nghĩa'], ['学校', 'xuéxiào', 'trường học', 'cùng chữ'], ['学习', 'xuéxí', 'học tập', 'cùng chữ']],
+          anh_qv: 'Đây là các bạn cùng lớp. Cô Vương chào cả lớp thế nào?',
+          anh_d: '同学们好！', anh_d_py: 'Tóngxuémen hǎo!',
+          th: 'Em gặp một bạn cùng lớp nhưng quên tên bạn. Em chào bạn.',
+          th_d: '同学，你好！', th_d_py: 'Tóngxué, nǐ hǎo!',
+          bay: '同学 = bạn học cùng lớp / cùng trường, gọi được cả khi quên tên. 学生 = người đi học (nói về vai trò).',
           chu: '同学' },
         { w: '再见', py: 'zàijiàn', loai: 'động từ · 动词', hv: 'TÁI KIẾN', nghia: 'tạm biệt', anh: 'tu-再见.jpg',
           khi: 'Khi rời đi và còn gặp lại — hết giờ học, chia tay bạn, cúp máy.',
@@ -846,6 +931,11 @@ const DATA = {
           cau: ['老师，再见！', 'Lǎoshī, zàijiàn!'],
           hoi: [{ q: '大家，再见！', qv: 'Tạm biệt cả lớp!', d: '老师，再见！' }, { q: '小语，再见！', qv: 'Tạm biệt Tiểu Ngữ!', d: '再见！' }],
           mo: [['明天见', 'míngtiān jiàn', 'mai gặp lại', 'cụm hay gặp'], ['你好', 'nǐ hǎo', 'xin chào', 'trái nghĩa'], ['再', 'zài', 'lại, nữa', 'cùng chữ'], ['看见', 'kànjiàn', 'nhìn thấy', 'cùng chữ']],
+          anh_qv: 'Bạn gái vẫy tay ra về. Bạn nói gì?',
+          anh_d: '再见！', anh_d_py: 'Zàijiàn!',
+          th: 'Tan học, em chào cô Vương rồi ra về.',
+          th_d: '王老师，再见！', th_d_py: 'Wáng lǎoshī, zàijiàn!',
+          bay: 'Gặp nhau chào 你好, chia tay mới nói 再见. Gọi người trước, chào sau: 老师，再见！',
           chu: '再见' },
       ],
     },
@@ -1342,11 +1432,13 @@ VE.bang = (t, el) => {
 VE.the = (t, el) => {
   const p = DATA.phan[t.k], w = p.tu[t.j], chu = [...w.chu];
   const px = chu.length > 2 ? 100 : 124;
+  // thẻ có dữ liệu luyện (anh_d / th) → hàng nút kiểu HSK4; ✍️ Chữ Hán gộp vào 💡 Mẹo & bẫy, ↻ Xem lại nét chuyển cạnh ô chữ
+  const luyen = !!(w.anh_d || w.th);
   el.innerHTML = `<div class="tam"><div class="the-tu">
     <div class="the-trai">
       ${w.anh ? `<div class="anh" data-anh="${w.anh}" data-tieu="${esc(w.w)}"><img src="${md(w.anh)}" alt=""></div>` : `<div class="anh khong">${w.emoji || '💬'}</div>`}
       <span class="hv">${esc(w.hv)}</span>${w.rieng ? '<span class="pill vang-p rieng">专有名词</span>' : ''}
-      <div class="o-chu-hang" data-doc="${esc(w.w)}" style="cursor:pointer">${chu.map((c, i) => MI(c, px, 'hw' + i)).join('')}</div>
+      <div class="o-chu-hang" data-doc="${esc(w.w)}" style="cursor:pointer">${chu.map((c, i) => MI(c, px, 'hw' + i)).join('')}${luyen ? '<button class="nut ve-lai" id="b-ve" title="Xem lại nét">↻</button>' : ''}</div>
       <div class="py-to">${esc(w.py)}</div>
       <div class="nghia">${esc(w.nghia)}</div>
       <div class="loai">${esc(w.loai)}</div>
@@ -1359,28 +1451,52 @@ VE.the = (t, el) => {
         <div class="cau-bai ${[...w.cau[0]].length > 8 ? 'dai' : ''}" data-doc="${esc(w.cau[0])}"><span class="zh">${hl(w.cau[0])}</span><span class="py">${esc(w.cau[1])}</span><span style="font-size:22px">🔊</span></div></div>
       <div class="khoi"><span class="pill">Hỏi nhanh</span>
         <div class="hoi-hang">${w.hoi.map((h, i) => `<div class="hoi" data-hoi="${i}"><span class="so">${i + 1}</span><div class="q">${hl(h.q)}</div><div class="qv">${esc(h.qv)}</div><div class="d">→ ${hl(h.d)}</div></div>`).join('')}</div></div>
-      <div class="nut-lop">
+      <div class="nut-lop">${luyen ? `
+        ${w.anh_d ? '<button class="nut" id="b-anh">🖼 Nhìn ảnh</button>' : ''}${w.th ? '<button class="nut" id="b-th">🎭 Tình huống</button>' : ''}
+        ${w.mo && w.mo.length ? '<button class="nut" id="b-mo">➕ Mở rộng</button>' : ''}<button class="nut" id="b-meo">💡 Mẹo & bẫy</button><button class="nut" id="b-gv">🗒 Ghi chú GV</button>
+      </div>` : `
         ${w.mo && w.mo.length ? '<button class="nut chinh" id="b-mo">➕ Mở rộng</button>' : ''}
         <button class="nut" id="b-meo">💡 Mẹo nhớ</button>
         <button class="nut" id="b-chu">✍️ Chữ Hán (${chu.length})</button>
         <button class="nut" id="b-gv">🗒 Ghi chú GV</button>
         <button class="nut" id="b-ve">↻ Xem lại nét</button>
-      </div>
+      </div>`}
     </div></div>
     ${tt(MEO(false), 'right:-30px;bottom:-24px;width:96px;height:106px', 'bob')}</div>`;
   const ma = phien;
   vietChu(chu.map((c, i) => 'hw' + i), chu, ma);
-  $('#b-ve', el).onclick = () => { chu.forEach((c, i) => { const o = $('#hw' + i, el); if (o) o.innerHTML = ''; }); vietChu(chu.map((c, i) => 'hw' + i), chu, phien); };
+  $('#b-ve', el).onclick = e => { e.stopPropagation(); chu.forEach((c, i) => { const o = $('#hw' + i, el); if (o) o.innerHTML = ''; }); vietChu(chu.map((c, i) => 'hw' + i), chu, phien); };
   $$('[data-hoi]', el).forEach(h => h.onclick = () => { if (!h.classList.contains('mo')) { h.classList.add('mo'); sao(`the${t.k}-${t.j}-${h.dataset.hoi}`, 1, h); } });   // không phát âm (cô chốt 28/11)
   const bm = $('#b-mo', el); if (bm) bm.onclick = () => moLop('➕ Mở rộng', `Từ <span class="zh">${esc(w.w)}</span> còn đi với…`,
     `<div class="mr-luoi">${w.mo.map(m => `<button class="mr" data-doc="${esc(m[0])}">${m[3] ? `<span class="pill">${esc(m[3])}</span>` : ''}<span class="zh">${hl(m[0])}</span><span class="py">${esc(m[1])}</span><span class="vi">${esc(m[2])}</span></button>`).join('')}</div>`);
-  $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`, `<p>${w.meo}</p>`);
-  $('#b-chu', el).onclick = () => moLop('✍️ Chữ Hán', `Tháo từng chữ của <span class="zh">${esc(w.w)}</span>`, chu.map(c => { const x = DATA.chu[c]; return `<div class="chu-o">${MI(c, 110)}<div>
+  const thaoChu = (px = 110) => chu.map(c => { const x = DATA.chu[c]; return x ? `<div class="chu-o">${MI(c, px)}<div>
       <p><b class="zh" style="font-size:26px">${c}</b> <span class="py">${x.py}</span> — bộ <b class="zh">${esc(x.bo)}</b> ${x.viet ? '<span class="pill">★ phải viết tay</span>' : '<span class="pill trang">chỉ nhận mặt</span>'}</p>
-      <p>${esc(x.meo)}</p><p style="color:var(--muc-phu)">Dễ nhầm — ${esc(x.nham)}</p></div></div>`; }).join(''));
-  $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)}`, `<dl class="ghi-gv">
+      <p>${esc(x.meo)}</p><p style="color:var(--muc-phu)">Dễ nhầm — ${esc(x.nham)}</p></div></div>` : ''; }).join('');
+  if (!luyen) {
+    $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`, `<p>${w.meo}</p>`);
+    $('#b-chu', el).onclick = () => moLop('✍️ Chữ Hán', `Tháo từng chữ của <span class="zh">${esc(w.w)}</span>`, thaoChu());
+    $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)}`, `<dl class="ghi-gv">
       <dt>🕐 Dùng khi nào</dt><dd>${esc(w.khi)}</dd><dt>🔧 Dùng thế nào</dt><dd>${esc(w.the)}</dd>
       <dt>🔁 Nhịp luyện</dt><dd>GV hỏi cả lớp → gọi 2–3 em → cho học viên hỏi nhau theo cặp.</dd></dl>`);
+    return;
+  }
+  // ── hàng nút kiểu HSK4. Lớp phủ: bấm 👁 mới hiện câu mẫu; slide từ vựng không tự đọc câu (bấm câu mẫu mới đọc)
+  const moLx = (kicker, tieuDe, noiDung) => { moLop(kicker, tieuDe, noiDung); $$('#lop-noi [data-mo]').forEach(b => b.onclick = () => $(b.dataset.mo).classList.add('mo')); };
+  const cauMau = (id, zh, py) => `<button class="nut chinh lx-mo" data-mo="#${id}">👁 Xem câu mẫu</button><div class="lx-dap" id="${id}" data-doc="${esc(zh)}"><span class="zh">${hl(zh)}</span><span class="py">${esc(py || '')}</span></div>`;
+  const ba = $('#b-anh', el); if (ba) ba.onclick = () => moLx('🖼 Luyện bước 1 · Nhìn ảnh', `<span class="zh">${esc(w.w)}</span> — nhìn ảnh, nói cụm / câu ngắn`,
+    `${w.anh ? `<img class="lx-anh" src="${md(w.anh)}" alt="">` : `<div class="anh khong" style="font-size:110px;text-align:center">${w.emoji || '💬'}</div>`}
+     ${w.anh_q ? `<div class="lx-cau"><span class="zh">${hl(w.anh_q)}</span><span class="py">${esc(w.anh_q_py || '')}</span></div>` : ''}${w.anh_qv ? `<div class="lx-vi">${esc(w.anh_qv)}</div>` : ''}
+     ${cauMau('lx-m1', w.anh_d, w.anh_d_py)}`);
+  const bt = $('#b-th', el); if (bt) bt.onclick = () => moLx('🎭 Luyện bước 2 · Tình huống', `<span class="zh">${esc(w.w)}</span> — nghe tình huống, nói tiếng Trung`,
+    `<div class="lx-th"><span class="pill">GIÁO VIÊN ĐỌC BẰNG TIẾNG VIỆT</span><div class="lx-vi">${esc(w.th)}</div></div>${cauMau('lx-m2', w.th_d, w.th_d_py)}`);
+  $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ & bẫy', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`,
+    `<div class="lx-2cot${chu.length > 3 ? ' bon' : ''}"><div><div class="lx-o xanh"><b>💡 Mẹo nhớ</b>${w.meo}</div>${w.bay ? `<div class="lx-o hong"><b>⚠ Dễ sai</b>${hl(w.bay)}</div>` : ''}</div>
+     <div class="lx-o vang lx-gon"><b>✍️ Tháo chữ (${chu.length})</b>${thaoChu(64)}</div></div>`);
+  $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)} — dùng khi nào · dùng thế nào`,
+    `<div class="lx-o hong"><b>🕐 Dùng khi nào</b>${esc(w.khi)}</div><div class="lx-o vang"><b>🔧 Dùng thế nào</b>${hl(w.the)}</div>
+     <div class="lx-o vang"><b>⏱ Nhịp dạy</b>展示 → 领读 → luyện 🖼 Nhìn ảnh → 🎭 Tình huống → Hỏi nhanh · cuối thẻ hỏi lại: “Khi nào thì dùng ${esc(w.w)}?”</div>
+     ${w.th ? `<div class="lx-o xanh"><b>❶ Hỏi “dùng khi nào” — nêu tình huống</b>${esc(w.th)}<br>→ <span class="zh">${hl(w.th_d)}</span></div>` : ''}
+     <div style="font-size:14px;color:var(--muc-phu)">Nhịp luyện: GV hỏi cả lớp → gọi 2–3 em → cho học viên hỏi nhau theo cặp.</div>`);
 };
 
 
