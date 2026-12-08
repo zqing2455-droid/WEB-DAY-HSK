@@ -231,6 +231,7 @@ button{font:inherit;cursor:pointer}
 .gm{display:grid;grid-template-columns:680px 1fr;gap:18px;height:calc(100% - 104px)}
 .gm-td{background:#fff;border-radius:22px;padding:8px 12px 12px;box-shadow:0 4px 0 rgba(104,125,58,.12);display:flex;flex-direction:column;min-height:0}
 .gm-td-dau{display:flex;align-items:center;gap:10px;margin:0 2px 6px;font:800 17px "Baloo 2";color:var(--la-dam)}
+.gm-td-dau .py{font:600 13px "Nunito";color:var(--muc-phu)}
 .gm-td-dau small{margin-left:auto;font:700 12.5px "Nunito";color:var(--muc-phu)}
 .gm-luoi{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:9px;flex:1;min-height:0}
 .gm-mon{position:relative;border:2px solid var(--vien);background:#fff;border-radius:16px;padding:0 0 4px;display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:.15s;min-height:0}
@@ -279,6 +280,8 @@ button{font:inherit;cursor:pointer}
 .gm-tong .so{font:800 22px "Nunito";color:var(--la-dam)}
 .gm-tong .so.an{filter:blur(8px)}
 .gm-tong .py{font-size:14px}
+.gm.an-py .gm-td-dau .py,.gm.an-py .gm-mon .py,.gm.an-py .gm-bong .py,.gm.an-py .gm-tong .py-so{visibility:hidden}   /* 🔤 ẩn phiên âm (cô yêu cầu 08/12): ẩn sẵn, nút / phím P để hiện */
+.gm-bong:not(.an){cursor:default}
 /* ── mở chương ── */
 .so-tron{width:86px;height:86px;border-radius:50%;background:var(--la);color:#fff;display:grid;place-items:center;font:800 26px "Baloo 2";box-shadow:0 4px 0 var(--la-dam);margin-bottom:10px;line-height:1}
 .so-tron small{font:700 15px var(--zh);display:block;text-align:center}
@@ -1110,13 +1113,13 @@ const DATA = {
               { nhan: '① Vào quán', goi: 'Khách chọn số người bên dưới.', loi: [
                 { ai: 'fw', zh: '您好！请坐。你们几个人？', py: 'Nín hǎo! Qǐng zuò. Nǐmen jǐ gè rén?' },
                 { ai: 'k', zh: '我们{n}个人。', py: 'Wǒmen {n} gè rén.' }] },
-              { nhan: '② Gọi món', goi: 'Khách bấm 2–3 món ăn trên thực đơn, món hiện vào câu.', loi: [
+              { nhan: '② Gọi món', goi: 'Khách bấm 2–3 món ăn trên 菜单, món hiện vào câu.', loi: [
                 { ai: 'fw', zh: '现在点菜吗？您想吃什么？', py: 'Xiànzài diǎn cài ma? Nín xiǎng chī shénme?' },
                 { ai: 'k', zh: '您好！我们点菜。我要{mon}。', py: 'Nín hǎo! Wǒmen diǎn cài. Wǒ yào {mon}.' }] },
-              { nhan: '③ Hỏi giá', goi: 'Bấm một món để hỏi giá; 服务员 nhìn thực đơn trả lời, rồi bấm để kiểm tra.', loi: [
+              { nhan: '③ Hỏi giá', goi: 'Bấm một món để hỏi giá; 服务员 nhìn 菜单 trả lời, rồi bấm để kiểm tra.', loi: [
                 { ai: 'k', zh: '这个{mon1}多少钱？', py: 'Zhège {mon1} duōshao qián?' },
                 { ai: 'fw', zh: '{gia1}块。', py: '{gia1} kuài.', an: true }] },
-              { nhan: '④ Đồ uống', goi: 'Bấm đồ uống trên thực đơn, bấm nhiều lần để thêm cốc.', loi: [
+              { nhan: '④ Đồ uống', goi: 'Bấm đồ uống trên 菜单, bấm nhiều lần để thêm cốc.', loi: [
                 { ai: 'fw', zh: '你们喝什么？', py: 'Nǐmen hē shénme?' },
                 { ai: 'k', zh: '请给我们{uong}。', py: 'Qǐng gěi wǒmen {uong}.' }] },
               { nhan: '⑤ Chốt món', goi: 'Câu của khách lấy từ bài khoá 3.', loi: [
@@ -1793,8 +1796,8 @@ VE.goimon = (t, el) => {
     if (laPy) html = html.replace(/^(<span class="gm-o">)?([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])/, (a, s1, c) => (s1 || '') + c.toUpperCase());
     return [html, chu];
   };
-  el.innerHTML = khung('', x.tieu, '🍽', x.goiY || 'Bấm món để gọi · bấm câu để nghe', `<div class="gm">
-    <div class="gm-td"><div class="gm-td-dau">📋 Thực đơn<small>Giá tính bằng 块 · bấm món để gọi thêm một phần</small></div>
+  el.innerHTML = khung('', x.tieu, '🍽', x.goiY || 'Bấm món để gọi · phím P: phiên âm', `<div class="gm${anPyGm ? ' an-py' : ''}">
+    <div class="gm-td"><div class="gm-td-dau">📋 <span class="zh" style="font-size:21px">菜单</span><span class="py">càidān</span><small>Giá tính bằng 块 · bấm món để gọi thêm một phần</small><button class="nut" id="an-pyk" title="Hiện / ẩn phiên âm (phím P)" style="font-size:12.5px;padding:2px 10px"></button></div>
       <div class="gm-luoi">${TD.map((m, i) => `<button class="gm-mon${m.uong ? ' uong' : ''}" data-m="${i}"><img src="${md(m.anh)}" alt=""><span class="gm-gia">${m.gia}块</span><span class="gm-dem"></span>
         <span class="zh">${esc(m.w)}</span><span class="py">${esc(m.py)}</span></button>`).join('')}</div></div>
     <div class="gm-phai"><div class="gm-buoc">${x.buoc.map((s, i) => `<button data-b="${i}">${esc(s.nhan)}</button>`).join('')}</div>
@@ -1806,26 +1809,25 @@ VE.goimon = (t, el) => {
     $$('[data-b]', el).forEach(nb => nb.classList.toggle('dang', +nb.dataset.b === b));
     const s = x.buoc[b];
     $('.gm-thoai', el).innerHTML = s.loi.map((l, i) => {
-      const [zh, doc1] = dien(l.zh), [py] = dien(l.py, true), an = l.an && !moThu.has(b + '-' + i);
+      const [zh] = dien(l.zh), [py] = dien(l.py, true), an = l.an && !moThu.has(b + '-' + i);
       return `<div class="gm-loi ${l.ai}">${l.ai === 'fw' ? `<img class="gm-av" src="${md(x.anhFw || 'av-服务员.jpg')}" alt="">` : '<span class="gm-av">🙋</span>'}
-        <button class="gm-bong${an ? ' an' : ''}" data-l="${i}" data-noi="${esc(doc1)}"><small>${l.ai === 'fw' ? '服务员' : 'KHÁCH'}${an ? ' · bấm để xem' : ''}</small><span class="zh">${zh}</span><span class="py">${py}</span></button></div>`
+        <button class="gm-bong${an ? ' an' : ''}" data-l="${i}"><small>${l.ai === 'fw' ? '服务员' : 'KHÁCH'}${an ? ' · bấm để xem' : ''}</small><span class="zh">${zh}</span><span class="py">${py}</span></button></div>`
         + (/\{n\}/.test(l.zh) ? `<div class="gm-chon">Số người:${NGUOI.map(v => `<button class="zh${v === nguoi ? ' dang' : ''}" data-ng="${v}">${soDem(v)[0]}</button>`).join('')}</div>` : '');
     }).join('');
     $('.gm-goi', el).textContent = s.goi || '';
     $$('[data-l]', $('.gm-thoai', el)).forEach(nb => nb.onclick = () => {
       const kh = b + '-' + nb.dataset.l;
-      if (nb.classList.contains('an')) { moThu.add(kh); ve(); return; }
-      if (nb.dataset.noi) doc(nb.dataset.noi);
+      if (nb.classList.contains('an')) { moThu.add(kh); ve(); }   // không đọc câu: học sinh tự đọc (cô dặn 08/12)
     });
-    $$('[data-ng]', el).forEach(nb => nb.onclick = () => { nguoi = +nb.dataset.ng; doc(soDem(nguoi)[0] + '个人'); ve(); });
+    $$('[data-ng]', el).forEach(nb => nb.onclick = () => { nguoi = +nb.dataset.ng; ve(); });
     $$('[data-m]', el).forEach(nb => { const i = +nb.dataset.m; nb.classList.toggle('co', G[i] > 0); $('.gm-dem', nb).textContent = '×' + G[i]; });
     const ds = TD.map((m, i) => G[i] ? `<div class="gm-dong"><span class="zh">${esc(m.w)}</span><span class="sl">×${G[i]} · ${m.gia * G[i]}块</span><button data-bot="${i}" title="Bớt một phần">−</button></div>` : '').join('');
-    $('.gm-don-ds', el).innerHTML = ds || '<div class="gm-trong">Chưa gọi món nào — bấm món trên thực đơn.</div>';
+    $('.gm-don-ds', el).innerHTML = ds || '<div class="gm-trong">Chưa gọi món nào — bấm món trên 菜单.</div>';
     $$('[data-bot]', el).forEach(nb => nb.onclick = () => { G[+nb.dataset.bot]--; ve(); });
     const tg = tong(), [tz, tp] = tg ? soTien(tg) : ['', ''];
     $('.gm-tong .so', el).textContent = tg ? tg + '块' : '—';
     $('.gm-tong .so', el).classList.toggle('an', !!tg && !hienTong);
-    $('.gm-tong .py', el).innerHTML = tg && hienTong ? `<span class="zh" style="font-size:18px;font-weight:700">${tz}块</span> ${esc(tp)} kuài` : '';
+    $('.gm-tong .py', el).innerHTML = tg && hienTong ? `<span class="zh" style="font-size:18px;font-weight:700">${tz}块</span> <span class="py-so">${esc(tp)} kuài</span>` : '';
   };
   $$('[data-b]', el).forEach(nb => nb.onclick = () => { b = +nb.dataset.b; ve(); });
   $$('[data-m]', el).forEach(nb => nb.onclick = () => {
@@ -1834,9 +1836,12 @@ VE.goimon = (t, el) => {
     doc(TD[i].w); nb.classList.remove('vua'); void nb.offsetWidth; nb.classList.add('vua'); ve();
   });
   $('#gm-moi', el).onclick = () => { G.fill(0); moi = -1; nguoi = 0; hienTong = false; moThu.clear(); b = 0; ve(); };
-  $('#gm-tinh', el).onclick = () => { if (!tong()) return; if (hienTong) doc(soTien(tong())[0] + '块'); hienTong = true; ve(); };
-  ve();
+  $('#gm-tinh', el).onclick = () => { if (!tong()) return; hienTong = true; ve(); };
+  const bp = $('#an-pyk', el), vePy = () => { $('.gm', el).classList.toggle('an-py', anPyGm); bp.classList.toggle('bat', !anPyGm); bp.textContent = anPyGm ? '🔤 Hiện phiên âm' : '🔤 Ẩn phiên âm'; };
+  bp.onclick = () => { anPyGm = !anPyGm; vePy(); };
+  vePy(); ve();
 };
+let anPyGm = true;   // trò chơi gọi món: phiên âm ẩn sẵn, giữ lựa chọn khi lật trang
 
 VE.vanhoa = (t, el) => {
   const v = DATA.vanHoa;
