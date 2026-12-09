@@ -227,6 +227,61 @@ button{font:inherit;cursor:pointer}
 .at-c:hover{background:var(--la-nhat)}
 .at-c .zh{font-size:25px;font-weight:700}
 .at-c .py{font-size:15px}
+/* ── 🍽 trò chơi gọi món sau thẻ từ (tu[].troChoi, kieu 'goimon'; cô yêu cầu 08/12/2026 cho HSK2 Bài 8 · 点) ── */
+.gm{display:grid;grid-template-columns:680px 1fr;gap:18px;height:calc(100% - 104px)}
+.gm-td{background:#fff;border-radius:22px;padding:8px 12px 12px;box-shadow:0 4px 0 rgba(104,125,58,.12);display:flex;flex-direction:column;min-height:0}
+.gm-td-dau{display:flex;align-items:center;gap:10px;margin:0 2px 6px;font:800 17px "Baloo 2";color:var(--la-dam)}
+.gm-td-dau .py{font:600 13px "Nunito";color:var(--muc-phu)}
+.gm-td-dau small{margin-left:auto;font:700 12.5px "Nunito";color:var(--muc-phu)}
+.gm-luoi{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:9px;flex:1;min-height:0}
+.gm-mon{position:relative;border:2px solid var(--vien);background:#fff;border-radius:16px;padding:0 0 4px;display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:.15s;min-height:0}
+.gm-mon:hover{transform:translateY(-2px);border-color:var(--la)}
+.gm-mon img{width:100%;flex:1;min-height:0;object-fit:cover;display:block}
+.gm-mon .zh{font-size:22px;font-weight:700;line-height:1.2;margin-top:3px}
+.gm-mon .py{font-size:13px;color:var(--muc-phu);line-height:1.2}
+.gm-gia{position:absolute;top:6px;right:6px;background:var(--vang);font:800 15px "Nunito";padding:1px 10px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.gm-dem{position:absolute;top:6px;left:6px;background:var(--la);color:#fff;font:800 15px "Nunito";min-width:28px;height:28px;border-radius:14px;display:none;place-items:center;padding:0 7px;box-shadow:0 2px 0 var(--la-dam)}
+.gm-mon.co{border-color:var(--la);background:var(--la-nhat)}.gm-mon.co .gm-dem{display:grid}
+.gm-mon.vua{animation:gmNay .35s}
+@keyframes gmNay{40%{transform:scale(1.06)}}
+.gm-phai{display:flex;flex-direction:column;gap:8px;min-height:0}
+.gm-buoc{display:flex;gap:4px}
+.gm-buoc button{flex:1 1 auto;border:2px solid var(--vien);background:#fff;border-radius:999px;padding:3px 4px;font:800 12.5px "Nunito";color:var(--la-dam);white-space:nowrap}
+.gm-buoc button.dang{background:var(--la);color:#fff;border-color:var(--la);box-shadow:0 2px 0 var(--la-dam)}
+.gm-thoai{display:flex;flex-direction:column;gap:7px}
+.gm-loi{display:flex;gap:9px;align-items:flex-start}
+.gm-loi.k{flex-direction:row-reverse}
+.gm-av{flex:none;width:50px;height:50px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(60,70,40,.25);display:grid;place-items:center;font-size:26px;background:var(--vang)}
+.gm-bong{background:#fff;border:2px solid var(--vien);border-radius:18px;padding:4px 14px 6px;max-width:430px;text-align:left;cursor:pointer}
+.gm-loi.fw .gm-bong{border-top-left-radius:4px}
+.gm-loi.k .gm-bong{background:var(--la-nhat);border-style:dashed;border-top-right-radius:4px}
+.gm-bong small{display:block;font:800 11.5px "Nunito";color:var(--muc-phu);letter-spacing:.05em}
+.gm-bong .zh{font-size:25px;font-weight:700;line-height:1.35;display:block}
+.gm-bong .py{font-size:14.5px;display:block;line-height:1.3}
+.gm-bong.an .zh,.gm-bong.an .py{filter:blur(8px);opacity:.55}
+.gm-o{border-bottom:3px solid var(--la);color:var(--la-dam);padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gm-o.trong{display:inline-block;min-width:64px;color:transparent}
+.py .gm-o{border-bottom-width:2px}.py .gm-o.trong{min-width:40px}
+.gm-chon{display:flex;gap:6px;justify-content:flex-end;align-items:center;font-size:13px;color:var(--muc-phu);font-weight:700}
+.gm-chon button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:0 12px;font-size:20px;font-weight:700}
+.gm-chon button.dang{background:var(--la);color:#fff;border-color:var(--la)}
+.gm-goi{font-size:13.5px;color:var(--muc-phu);font-weight:700;text-align:center}
+.gm-don{margin-top:auto;background:#fff;border-radius:18px;border:2px dashed var(--vien);padding:6px 14px 8px;min-height:0;display:flex;flex-direction:column}
+.gm-don-dau{display:flex;align-items:center;gap:8px;font:800 15px "Baloo 2";color:var(--la-dam)}
+.gm-don-dau .nut{margin-left:auto;font-size:12.5px;padding:2px 10px}
+.gm-don-ds{overflow:auto;min-height:0;max-height:124px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-content:start}
+.gm-dong{display:flex;align-items:baseline;gap:8px;padding:1px 0;border-bottom:1px dotted var(--vien)}
+.gm-dong .zh{font-size:19px;font-weight:700}
+.gm-dong .py{font-size:12.5px}
+.gm-dong .sl{margin-left:auto;font-weight:800;white-space:nowrap}
+.gm-dong button{border:0;background:var(--la-nhat);border-radius:50%;width:24px;height:24px;font-weight:900;color:var(--la-dam);flex:none;align-self:center}
+.gm-trong{font-size:13.5px;color:var(--muc-phu);padding:4px 0;grid-column:1/-1}
+.gm-tong{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:800}
+.gm-tong .so{font:800 22px "Nunito";color:var(--la-dam)}
+.gm-tong .so.an{filter:blur(8px)}
+.gm-tong .py{font-size:14px}
+.gm.an-py .gm-td-dau .py,.gm.an-py .gm-mon .py,.gm.an-py .gm-bong .py,.gm.an-py .gm-tong .py-so{visibility:hidden}   /* 🔤 ẩn phiên âm (cô yêu cầu 08/12): ẩn sẵn, nút / phím P để hiện */
+.gm-bong:not(.an){cursor:default}
 /* ── mở chương ── */
 .so-tron{width:86px;height:86px;border-radius:50%;background:var(--la);color:#fff;display:grid;place-items:center;font:800 26px "Baloo 2";box-shadow:0 4px 0 var(--la-dam);margin-bottom:10px;line-height:1}
 .so-tron small{font:700 15px var(--zh);display:block;text-align:center}
@@ -321,6 +376,31 @@ button{font:inherit;cursor:pointer}
 .hoi.mo .d{filter:none;opacity:1}
 .hoi:not(.mo) .d::after{content:""}
 .nut-lop{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+/* hàng nút luyện kiểu HSK4 (cô yêu cầu 07/12/2026): 🖼 Nhìn ảnh · 🎭 Tình huống · ➕ Mở rộng · 💡 Mẹo & bẫy · 🗒 Ghi chú GV */
+.o-chu-hang .ve-lai{align-self:flex-end;width:34px;height:34px;padding:0;border-radius:50%;font-size:17px;flex:none}
+.lx-cau{display:flex;flex-direction:column;gap:2px;margin:8px 0 4px}
+.lx-cau .zh{font-size:34px;font-weight:700;line-height:1.3}
+.lx-cau .py{font-size:17px}
+.lx-vi{font:800 22px "Baloo 2";line-height:1.35;color:#33402A}
+.lx-th{background:var(--la-nhat);border-radius:18px;padding:12px 18px;margin:4px 0 8px}
+.lx-th .pill{margin-bottom:6px}
+.lx-mo{align-self:flex-start;margin:6px 8px 0 0}
+.lx-dap{display:none;margin-top:10px;background:#fff;border:2px dashed var(--vien);border-radius:16px;padding:8px 16px;cursor:pointer}
+.lx-dap.mo{display:block}
+.lx-dap .zh{font-size:32px;font-weight:700;display:block;line-height:1.3;color:var(--la-dam)}
+.lx-dap .py{font-size:16px}
+.lx-anh{max-width:100%;max-height:250px;display:block;margin:0 auto 6px;border-radius:14px}
+.lx-o{border-radius:16px;padding:10px 16px;margin:8px 0;font-size:17px;line-height:1.55}
+.lx-o>b{display:block;font:800 16px "Nunito";color:var(--la-dam);margin-bottom:2px}
+.lx-o.xanh{background:var(--la-nhat)}.lx-o.vang{background:#FFF6CC}.lx-o.hong{background:#FCE6E1}.lx-o.hong>b{color:#B4533F}
+.lx-o .zh{font-size:21px;font-weight:700}
+#lop .hop:has(.lx-2cot){max-height:660px}
+.lx-2cot{display:grid;grid-template-columns:5fr 7fr;gap:0 16px;align-items:start}
+.lx-2cot.bon{grid-template-columns:1fr}.lx-2cot.bon>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+.lx-2cot.bon .lx-gon{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.lx-2cot.bon .lx-gon>b{grid-column:1/-1}.lx-2cot.bon .lx-gon .chu-o:nth-last-child(2){border-bottom:0}
+.lx-gon .chu-o{grid-template-columns:70px 1fr;gap:4px 10px;padding:6px 0}.lx-gon .chu-o:last-child{border-bottom:0}
+.lx-gon .chu-o p{font-size:13.5px!important;line-height:1.35;font-weight:600}.lx-gon .chu-o b.zh{font-size:20px!important}
+.lx-o p{margin:2px 0}
 .mr-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
 .mr{position:relative;border:2px dashed var(--vien);background:#fff;border-radius:18px;padding:16px 18px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer}
 .mr .pill{position:absolute;top:-12px;left:14px;font-size:12.5px;padding:2px 12px}
@@ -786,6 +866,8 @@ const DATA = {
           cau: ['你快点儿吧。', 'Nǐ kuài diǎnr ba.'],
           hoi: [{ q: '朋友还在吃饭，你说什么？', qv: 'Bạn vẫn đang ăn, em nói gì?', d: '你快点儿吧。' }, { q: '弟弟还在睡觉，你说什么？', qv: 'Em trai vẫn ngủ, bạn nói gì?', d: '你快起床吧！' }],
           mo: [['快下来', 'kuài xiàlái', 'mau xuống đây', 'cụm hay gặp'], ['快坐吧', 'kuài zuò ba', 'ngồi đi nào', 'cụm hay gặp'], ['跑得很快', 'pǎo de hěn kuài', 'chạy rất nhanh (Bài 7)', 'cụm hay gặp'], ['慢', 'màn', 'chậm', 'trái nghĩa']],
+          th: 'Đã bảy rưỡi rồi mà bạn em vẫn ăn sáng từ từ. Em giục bạn.',
+          th_d: '快吃吧，已经七点半了！', th_d_py: 'Kuài chī ba, yǐjīng qī diǎn bàn le!',
           chu: '快' },
         { w: '一会儿', py: 'yíhuìr', loai: 'số lượng từ · 数量词', hv: 'NHẤT HỘI NHI', nghia: 'một lát; lát nữa', anh: 'tu-一会儿.jpg',
           khi: 'Khi nói một khoảng thời gian NGẮN: làm việc gì trong chốc lát, hoặc lát nữa mới làm.',
@@ -795,6 +877,8 @@ const DATA = {
           cau: ['我一会儿就去。', 'Wǒ yíhuìr jiù qù.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你累了吗？', qv: 'Em mệt rồi à?', d: '有点儿累，我们在这里坐一会儿吧。' }, { q: '你什么时候去超市？', qv: 'Bao giờ bạn đi siêu thị?', d: '我一会儿就去。' }],
           mo: [['等一会儿', 'děng yíhuìr', 'đợi một lát', 'cụm hay gặp'], ['一下', 'yíxià', 'một chút (làm thử, làm nhanh)', 'gần nghĩa'], ['一点儿', 'yìdiǎnr', 'một chút (số lượng)', 'cùng nhóm']],
+          th: 'Bạn gọi điện cho em đúng lúc em đang bận. Em hẹn lát nữa sẽ gọi lại.',
+          th_d: '我现在很忙，一会儿再给你打电话。', th_d_py: 'Wǒ xiànzài hěn máng, yíhuìr zài gěi nǐ dǎ diànhuà.',
           chu: '一会儿' },
         { w: '等', py: 'děng', loai: 'động từ · 动词', hv: 'ĐẲNG', nghia: 'đợi, chờ', anh: 'pm-等.jpg',
           // slide 7 của cô: ảnh 6 khung có chữ sẵn (老婆 · 车 · 公交车 · 地铁 · 五分钟 · 儿子吃完饭); 老婆 và 地铁 là từ ngoài bài
@@ -807,6 +891,8 @@ const DATA = {
           cau: ['我在车站等你。', 'Wǒ zài chēzhàn děng nǐ.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你在等谁？', qv: 'Em đang đợi ai thế?', d: '我在等朋友。' }, { q: '公交车还没来，我们打车去吧？', qv: 'Xe buýt chưa tới, mình bắt taxi đi nhé?', d: '我们等一会儿吧。' }],
           mo: [['等一下', 'děng yíxià', 'đợi một chút', 'cụm hay gặp'], ['等车', 'děng chē', 'đợi xe', 'cụm hay gặp'], ['等五分钟', 'děng wǔ fēnzhōng', 'đợi năm phút', 'cụm hay gặp'], ['再等一下', 'zài děng yíxià', 'đợi thêm chút nữa', 'cụm hay gặp']],
+          th: 'Bạn nhắn tin: tớ sắp tới trường rồi. Em bảo bạn: tớ chờ cậu ở trước trường.',
+          th_d: '我在学校前边等你。', th_d_py: 'Wǒ zài xuéxiào qiánbian děng nǐ.',
           chu: '等' },
         { w: '下来', py: 'xiàlái', loai: 'động từ · 动词', hv: 'HẠ LAI', nghia: 'xuống đây (về phía người nói)', anh: 'pm-下来.jpg',
           khi: 'Khi NGƯỜI NÓI đang ở dưới và muốn người kia đi xuống chỗ mình.',
@@ -816,6 +902,8 @@ const DATA = {
           cau: ['家月，快下来吧……', 'Jiāyuè, kuài xiàlái ba……'],
           hoi: [{ q: '你在下面，朋友还在上面。你说什么？', qv: 'Em ở dưới, bạn còn ở trên. Em nói gì?', d: '你快下来吧！' }, { q: '晚饭做好了，孩子们还在上面。妈妈说什么？', qv: 'Cơm tối xong rồi mà các con còn ở trên. Mẹ nói gì?', d: '孩子们，快下来吃饭！' }],
           mo: [['下来看看', 'xiàlái kànkan', 'xuống đây xem', 'cụm hay gặp'], ['拿下来', 'ná xiàlái', 'lấy xuống (đây)', 'cụm hay gặp'], ['下去', 'xiàqù', 'đi xuống (rời người nói)', 'cùng nhóm'], ['上来', 'shànglái', 'lên đây', 'trái nghĩa']],
+          th: 'Em đang ở dưới nhà thì có người đến tìm bạn em. Bạn đang ở trên tầng. Em gọi bạn xuống.',
+          th_d: '有人找你，你下来一下。', th_d_py: 'Yǒu rén zhǎo nǐ, nǐ xiàlái yíxià.',
           chu: '下来' },
         { w: '上来', py: 'shànglái', loai: 'động từ · 动词', hv: 'THƯỢNG LAI', nghia: 'lên đây (về phía người nói)', anh: 'tu-上来.jpg',
           khi: 'Khi NGƯỜI NÓI đang ở trên và muốn người kia đi lên chỗ mình.',
@@ -825,6 +913,8 @@ const DATA = {
           cau: ['还有时间，你上来吧。', 'Hái yǒu shíjiān, nǐ shànglái ba.'],
           hoi: [{ q: '你在上面，朋友在下面。你说什么？', qv: 'Em ở trên, bạn ở dưới. Em nói gì?', d: '你上来吧！' }, { q: '上面好看吗？', qv: 'Trên đó có đẹp không?', d: '很好看，你快上来看看吧！' }],
           mo: [['快上来', 'kuài shànglái', 'mau lên đây', 'cụm hay gặp'], ['拿上来', 'ná shànglái', 'mang lên đây', 'cụm hay gặp'], ['上去', 'shàngqù', 'đi lên (rời người nói)', 'cùng nhóm'], ['下来', 'xiàlái', 'xuống đây', 'trái nghĩa']],
+          th: 'Em đang ngồi ở tầng trên của quán. Bạn đến, gọi điện hỏi em ở đâu. Em bảo bạn lên.',
+          th_d: '我在上面，你上来吧。', th_d_py: 'Wǒ zài shàngmiàn, nǐ shànglái ba.',
           chu: '上来' },
         { w: '上去', py: 'shàngqù', loai: 'động từ · 动词', hv: 'THƯỢNG KHỨ', nghia: 'đi lên (rời xa người nói)', anh: 'pm-上去.jpg',
           khi: 'Khi NGƯỜI NÓI đang ở dưới và nói về việc đi lên trên kia.',
@@ -834,6 +924,8 @@ const DATA = {
           cau: ['我不上去了，就在下面等你。', 'Wǒ bú shàngqù le, jiù zài xiàmiàn děng nǐ.'],
           hoi: [{ q: '还有时间，你上来吧？', qv: '(Bạn ở trên gọi) Còn thời gian mà, cậu lên đây đi?', d: '我不上去了，就在下面等你。' }, { q: '朋友在上面等你，你做什么？', qv: 'Bạn đang đợi em ở trên, em làm gì?', d: '我上去找他。' }],
           mo: [['上去看看', 'shàngqù kànkan', 'lên đó xem', 'cụm hay gặp'], ['拿上去', 'ná shàngqù', 'mang lên (trên đó)', 'cụm hay gặp'], ['上来', 'shànglái', 'lên đây', 'cùng nhóm'], ['下去', 'xiàqù', 'đi xuống', 'trái nghĩa']],
+          th: 'Em và bạn đang ở dưới nhà thì mẹ ở trên gọi em. Em nói với bạn là em lên một lát.',
+          th_d: '妈妈叫我，我上去一下。', th_d_py: 'Māma jiào wǒ, wǒ shàngqù yíxià.',
           chu: '上去' },
         { w: '下去', py: 'xiàqù', loai: 'động từ · 动词', hv: 'HẠ KHỨ', nghia: 'đi xuống (rời xa người nói)', anh: 'pm-下去.jpg',
           khi: 'Khi NGƯỜI NÓI đang ở trên và nói về việc đi xuống dưới kia.',
@@ -843,6 +935,8 @@ const DATA = {
           cau: ['那我一会儿就下去。', 'Nà wǒ yíhuìr jiù xiàqù.'],
           hoi: [{ q: '大家都在下面等你呢！', qv: 'Mọi người đang đợi cậu ở dưới đấy!', d: '不好意思，我一会儿就下去。' }, { q: '家月到下面了，谁去接她？', qv: 'Gia Nguyệt đến dưới nhà rồi, ai đi đón bạn ấy?', d: '我下去接她。' }],
           mo: [['下去看看', 'xiàqù kànkan', 'xuống đó xem', 'cụm hay gặp'], ['走下去', 'zǒu xiàqù', 'đi bộ xuống', 'cụm hay gặp'], ['下来', 'xiàlái', 'xuống đây', 'cùng nhóm'], ['上去', 'shàngqù', 'đi lên', 'trái nghĩa']],
+          th: 'Em và em gái đang ở trên tầng. Mẹ ở dưới gọi ăn cơm. Em rủ em gái xuống.',
+          th_d: '妈妈叫我们吃饭，我们下去吧。', th_d_py: 'Māma jiào wǒmen chī fàn, wǒmen xiàqù ba.',
           chu: '下去' },
         { w: '下面', py: 'xiàmiàn', loai: 'danh từ · 名词', hv: 'HẠ DIỆN', nghia: 'bên dưới, phía dưới', anh: 'pm-下面.jpg',
           // slide 14 của cô: ảnh 4 khung N + 下面. Khung ③ (em bé dưới gầm giường) cần chữ 床 của Bài 6 → không đưa câu, chỉ ghi chú
@@ -855,6 +949,8 @@ const DATA = {
           cau: ['小猫在桌子下面。', 'Xiǎomāo zài zhuōzi xiàmiàn.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '桌子下面有什么？', qv: 'Dưới gầm bàn có gì? (nhìn ảnh)', d: '桌子下面有一只小猫。' }, { q: '你在哪儿等我？', qv: 'Cậu đợi tớ ở đâu?', d: '我在下面等你。' }],
           mo: [['上面', 'shàngmiàn', 'bên trên', 'trái nghĩa'], ['前面', 'qiánmiàn', 'phía trước', 'cùng nhóm'], ['后面', 'hòumiàn', 'phía sau', 'cùng nhóm'], ['下边', 'xiàbian', 'bên dưới (= 下面)', 'gần nghĩa']],
+          th: 'Bạn tìm mãi không thấy điện thoại. Em nhìn thấy nó nằm dưới ghế. Em chỉ cho bạn.',
+          th_d: '你的手机在椅子下面。', th_d_py: 'Nǐ de shǒujī zài yǐzi xiàmiàn.',
           chu: '下面' },
         { w: '面', py: 'miàn', loai: 'hậu tố · 后缀', hv: 'DIỆN', nghia: 'đuôi chỉ phía, mặt: 上面 · 下面 · 前面', anh: 'tu-面.jpg',
           khi: 'Khi cần biến 上 · 下 · 前 · 后 · 里 · 外 thành danh từ chỉ vị trí.',
@@ -864,6 +960,8 @@ const DATA = {
           cau: ['……就在下面等你。', '…… jiù zài xiàmiàn děng nǐ.'],
           hoi: [{ q: '杯子在哪儿？', qv: 'Cái cốc ở đâu? (nhìn ảnh)', d: '杯子在桌子上面。' }, { q: '请问，书店在哪儿？', qv: 'Xin hỏi, hiệu sách ở đâu?', d: '书店就在前面。' }],
           mo: [['里面', 'lǐmiàn', 'bên trong', 'cùng nhóm'], ['外面', 'wàimiàn', 'bên ngoài', 'cùng nhóm'], ['后面', 'hòumiàn', 'phía sau', 'cùng nhóm'], ['面条儿', 'miàntiáor', 'mì sợi (HSK1)', 'cùng chữ']],
+          th: 'Bạn gọi điện tìm bố em. Bố đang rửa xe ở ngoài sân. Em trả lời bạn.',
+          th_d: '我爸爸在外面洗车呢。', th_d_py: 'Wǒ bàba zài wàimiàn xǐ chē ne.',
           chu: '面' },
       ],
       np: [
@@ -961,6 +1059,8 @@ const DATA = {
           cau: ['家月、安妮，快进来！', 'Jiāyuè, Ānnī, kuài jìnlái!'],
           hoi: [{ q: '朋友来你家了，你说什么？', qv: 'Bạn đến nhà em rồi, em nói gì?', d: '快进来！请坐。' }, { q: '上课了，同学们还在外边。老师说什么？', qv: 'Vào học rồi mà các bạn còn ở ngoài. Cô nói gì?', d: '你们快进教室来吧。' }],
           mo: [['进来坐', 'jìnlái zuò', 'vào ngồi đi', 'cụm hay gặp'], ['请进', 'qǐng jìn', 'mời vào', 'cụm hay gặp'], ['进去', 'jìnqù', 'đi vào (rời người nói) — Bài 4', 'cùng nhóm'], ['出去', 'chūqù', 'đi ra — Bài 3', 'trái nghĩa']],
+          th: 'Em ngồi trong lớp, thấy bạn đứng ngoài cửa không dám vào. Cô giáo chưa đến. Em gọi bạn vào.',
+          th_d: '老师还没来，你进来吧。', th_d_py: 'Lǎoshī hái méi lái, nǐ jìnlái ba.',
           chu: '进来' },
         { w: '爷爷', py: 'yéye', loai: 'danh từ · 名词', hv: 'GIA GIA', nghia: 'ông (nội)', anh: 'pm-爷爷.jpg',
           khi: 'Khi gọi ông nội — hoặc gọi thân mật một cụ ông lớn tuổi dù không họ hàng.',
@@ -970,6 +1070,8 @@ const DATA = {
           cau: ['这是我爷爷。', 'Zhè shì wǒ yéye.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '这是谁？', qv: 'Đây là ai? (nhìn ảnh)', d: '这是爷爷。' }, { q: '你爷爷喜欢喝什么？', qv: 'Ông của em thích uống gì?', d: '我爷爷喜欢喝茶。' }],
           mo: [['爷爷好', 'yéye hǎo', 'cháu chào ông', 'cụm hay gặp'], ['奶奶', 'nǎinai', 'bà (nội)', 'cùng nhóm'], ['爸爸', 'bàba', 'bố (HSK1)', 'cùng nhóm']],
+          th: 'Bạn hỏi ông nội em năm nay bao nhiêu tuổi. Ông em tám mươi tuổi rồi.',
+          th_d: '我爷爷今年八十岁了。', th_d_py: 'Wǒ yéye jīnnián bāshí suì le.',
           chu: '爷' },
         { w: '奶奶', py: 'nǎinai', loai: 'danh từ · 名词', hv: 'NÃI NÃI', nghia: 'bà (nội)', anh: 'pm-奶奶.jpg',
           khi: 'Khi gọi bà nội — hoặc gọi thân mật một cụ bà lớn tuổi.',
@@ -979,6 +1081,8 @@ const DATA = {
           cau: ['……这是孩子们的爷爷、奶奶。', '…… zhè shì háizimen de yéye, nǎinai.'],
           hoi: [{ q: '朋友的奶奶来了，你说什么？', qv: 'Bà của bạn đến, em nói gì?', d: '刘奶奶，您好！请坐。' }, { q: '你奶奶做的菜好吃吗？', qv: 'Món bà em nấu có ngon không?', d: '我奶奶做的菜非常好吃。' }],
           mo: [['奶奶好', 'nǎinai hǎo', 'cháu chào bà', 'cụm hay gặp'], ['奶奶做的菜', 'nǎinai zuò de cài', 'món bà nấu', 'cụm hay gặp'], ['牛奶', 'niúnǎi', 'sữa bò (HSK1)', 'cùng chữ'], ['奶茶', 'nǎichá', 'trà sữa (bài khoá 3)', 'cùng chữ']],
+          th: 'Bạn rủ thứ bảy đi chơi. Thứ bảy em phải đi thăm bà nội. Em trả lời bạn.',
+          th_d: '星期六我要去看奶奶。', th_d_py: 'Xīngqīliù wǒ yào qù kàn nǎinai.',
           chu: '奶' },
         { w: '准备', py: 'zhǔnbèi', loai: 'động từ · 动词', hv: 'CHUẨN BỊ', nghia: 'chuẩn bị; định (làm gì)', anh: 'pm-准备.jpg',
           khi: 'Khi sắp sẵn một thứ gì — hoặc sắp sửa, định làm một việc.',
@@ -988,6 +1092,8 @@ const DATA = {
           cau: ['一雪姐，这是给孩子们准备的礼物。', 'Yīxuě jiě, zhè shì gěi háizimen zhǔnbèi de lǐwù.'],
           hoi: [{ q: '明天去朋友家，你准备什么？', qv: 'Mai đến nhà bạn, em chuẩn bị gì?', d: '我给孩子们准备礼物。' }, { q: '晚饭做好了吗？', qv: 'Cơm tối xong chưa?', d: '做好了，你们准备吃饭吧。' }],
           mo: [['准备好了', 'zhǔnbèi hǎo le', 'chuẩn bị xong rồi', 'cụm hay gặp'], ['准备上课', 'zhǔnbèi shàngkè', 'chuẩn bị vào học', 'cụm hay gặp'], ['准备去中国', 'zhǔnbèi qù Zhōngguó', 'định đi Trung Quốc', 'cụm hay gặp']],
+          th: 'Ngày mai có khách đến nhà. Mẹ hỏi em đã sắp sẵn gì để mời khách. Em có hoa quả và trà.',
+          th_d: '我准备了水果和茶。', th_d_py: 'Wǒ zhǔnbèile shuǐguǒ hé chá.',
           chu: '准备' },
         { w: '礼物', py: 'lǐwù', loai: 'danh từ · 名词', hv: 'LỄ VẬT', nghia: 'quà, món quà', anh: 'pm-礼物.jpg',
           // slide 26 của cô: poster 10 món quà có chữ và pinyin (鲜花 · 巧克力 · 香水 · 保温杯 · 围巾 · 手表 · 护肤品 · 茶叶 · 玩具 · 马克杯) — từ mở rộng
@@ -1000,6 +1106,8 @@ const DATA = {
           cau: ['这是送你们的礼物。', 'Zhè shì sòng nǐmen de lǐwù.'],
           hoi: [{ q: '第一次去中国朋友家，你送什么礼物？', qv: 'Lần đầu đến nhà bạn Trung Quốc, bạn tặng quà gì?', d: '我送茶和水果。' }, { q: '朋友们给你拿来很多礼物，你说什么？', qv: 'Các bạn mang đến cho em rất nhiều quà, em nói gì?', d: '你们太客气了，还拿这么多礼物来！' }],
           mo: [['买礼物', 'mǎi lǐwù', 'mua quà', 'cụm hay gặp'], ['拿礼物来', 'ná lǐwù lái', 'mang quà đến', 'cụm hay gặp'], ['生日礼物', 'shēngrì lǐwù', 'quà sinh nhật (Bài 6)', 'từ ghép']],
+          th: 'Sắp đến sinh nhật bạn thân. Em hỏi bạn muốn được tặng gì.',
+          th_d: '你想要什么礼物？', th_d_py: 'Nǐ xiǎng yào shénme lǐwù?',
           chu: '礼物' },
       ],
       np: [
@@ -1108,6 +1216,8 @@ const DATA = {
           cau: ['奶茶也很好喝，是您自己做的吗？', 'Nǎichá yě hěn hǎohē, shì nín zìjǐ zuò de ma?'],
           hoi: [{ q: '你喜欢喝奶茶吗？', qv: 'Em có thích uống trà sữa không?', d: '喜欢，我很喜欢喝奶茶。' }, { q: '爷爷在哪儿？', qv: 'Ông đâu rồi?', d: '爷爷在前面买奶茶。' }],
           mo: [['一杯奶茶', 'yì bēi nǎichá', 'một cốc trà sữa', 'cụm hay gặp'], ['奶茶店', 'nǎichá diàn', 'quán trà sữa', 'từ ghép'], ['牛奶', 'niúnǎi', 'sữa bò (HSK1)', 'cùng chữ'], ['茶', 'chá', 'trà (HSK1)', 'cùng chữ']],
+          th: 'Trời nóng quá. Em rủ bạn đi uống trà sữa.',
+          th_d: '天太热了，我们去喝奶茶吧。', th_d_py: 'Tiān tài rè le, wǒmen qù hē nǎichá ba.',
           chu: '奶茶' },
         { w: '跟', py: 'gēn', loai: 'giới từ / liên từ · 介 / 连', hv: 'CÂN', nghia: 'với, cùng; theo', anh: 'pm-跟.jpg',
           khi: 'Khi nêu NGƯỜI cùng làm một việc với mình — đi cùng ai, nói với ai.',
@@ -1117,6 +1227,8 @@ const DATA = {
           cau: ['……吃完饭你们可以跟我去看看。', '…… chīwán fàn nǐmen kěyǐ gēn wǒ qù kànkan.'],
           hoi: [{ q: '你跟谁去买礼物？', qv: 'Em đi mua quà với ai?', d: '我跟朋友去买礼物。' }, { q: '我去商场，你去吗？', qv: 'Tớ ra trung tâm thương mại, cậu đi không?', d: '去，你等我一下，我跟你去。' }],
           mo: [['跟……一起', 'gēn…… yìqǐ', 'cùng với…', 'cụm hay gặp'], ['跟朋友说', 'gēn péngyou shuō', 'nói với bạn', 'cụm hay gặp'], ['和', 'hé', 'và, với (HSK1)', 'gần nghĩa']],
+          th: 'Bạn hỏi kỳ nghỉ này em đi du lịch với ai. Em đi cùng bố mẹ.',
+          th_d: '我跟爸爸妈妈一起去旅游。', th_d_py: 'Wǒ gēn bàba māma yìqǐ qù lǚyóu.',
           chu: '跟' },
       ],
       np: [
@@ -1201,6 +1313,8 @@ const DATA = {
           cau: ['……我们吃完饭是走回酒店的。', '…… wǒmen chīwán fàn shì zǒuhuí jiǔdiàn de.'],
           hoi: [{ q: '你们怎么回酒店？', qv: 'Các em về khách sạn bằng cách nào?', d: '我们走回酒店。' }, { q: '都十二点了，我们什么时候走？', qv: '12 giờ rồi đấy, bao giờ mình đi?', d: '我们现在就走吧。' }],
           mo: [['走路', 'zǒulù', 'đi bộ (Bài 9)', 'từ ghép'], ['走进教室', 'zǒujìn jiàoshì', 'bước vào lớp', 'cụm hay gặp'], ['往前走', 'wǎng qián zǒu', 'đi về phía trước (Bài 7)', 'cụm hay gặp'], ['跑', 'pǎo', 'chạy (Bài 7)', 'cùng nhóm']],
+          th: 'Bạn rủ bắt taxi đến siêu thị. Em thấy siêu thị gần, em rủ bạn đi bộ sang.',
+          th_d: '超市不远，我们走过去吧。', th_d_py: 'Chāoshì bù yuǎn, wǒmen zǒu guòqù ba.',
           chu: '走' },
         { w: '酒店', py: 'jiǔdiàn', loai: 'danh từ · 名词', hv: 'TỬU ĐIẾM', nghia: 'khách sạn', anh: 'pm-酒店.jpg',
           khi: 'Khi nói về khách sạn — chỗ nghỉ lại khi đi xa.',
@@ -1210,6 +1324,8 @@ const DATA = {
           cau: ['我在酒店等你。', 'Wǒ zài jiǔdiàn děng nǐ.'], cauNhan: 'Câu ví dụ',
           hoi: [{ q: '你们什么时候回酒店？', qv: 'Bao giờ các em về khách sạn?', d: '我们吃完饭就回酒店。' }, { q: '安妮在哪儿等白家月？', qv: 'Annie đợi Gia Nguyệt ở đâu?', d: '她在酒店下面等白家月。' }],
           mo: [['住酒店', 'zhù jiǔdiàn', 'ở khách sạn', 'cụm hay gặp'], ['饭店', 'fàndiàn', 'nhà hàng; khách sạn (HSK1)', 'gần nghĩa'], ['商店', 'shāngdiàn', 'cửa hàng (HSK1)', 'cùng chữ'], ['书店', 'shūdiàn', 'hiệu sách', 'cùng chữ']],
+          th: 'Em sang Trung Quốc chơi. Bạn hỏi em ở đâu. Em ở khách sạn trước cửa sân bay.',
+          th_d: '我住在机场前边的酒店。', th_d_py: 'Wǒ zhù zài jīchǎng qiánbian de jiǔdiàn.',
           chu: '酒店' },
       ],
     },
@@ -1587,7 +1703,7 @@ DATA.phan.forEach((p, k) => {
   // np.sau = 'khoa' → sau bài khoá
   const nps = [].concat(p.np || []);
   const npSau = dk => nps.forEach((g, n) => { if (dk(g)) them('nguphap', { c, k, n }); });
-  (p.day ? p.day.map(x => p.tu.findIndex(w => w.w.replace(/\u200B/g, '') === x)) : p.tu.map((_, j) => j)).forEach(j => { const w = p.tu[j]; them('the', { c, k, j }); (w.sauThe || []).forEach((x, n) => them('anhto', { c, k, j, n })); });   // sauThe: trang ảnh to (poster mở rộng) ngay sau thẻ từ
+  (p.day ? p.day.map(x => p.tu.findIndex(w => w.w.replace(/\u200B/g, '') === x)) : p.tu.map((_, j) => j)).forEach(j => { const w = p.tu[j]; them('the', { c, k, j }); (w.sauThe || []).forEach((x, n) => them('anhto', { c, k, j, n })); (w.troChoi || []).forEach((x, n) => them(x.kieu, { c, k, j, n })); });   // sauThe: trang ảnh to (poster mở rộng) ngay sau thẻ từ · troChoi: trò chơi (vd 'goimon') ngay sau đó
   npSau(g => g.sau !== 'khoa');
   (p.vanDung || []).forEach((x, n) => them('vandung', { c, k, n }));   // nhìn tranh đặt câu, sau ngữ pháp, trước bài khoá
   if (p.nghe) them('nghe', { c, k });                                  // nghe ghi âm, chọn đáp án — trước khi đọc bài khoá
@@ -1680,6 +1796,104 @@ VE.anhto = (t, el) => {
     </div>`, x.vang || '');
 };
 
+/* 🍽 TRÒ CHƠI GỌI MÓN sau thẻ từ: tu[].troChoi = [{ kieu: 'goimon', tieu, vang, goiY,
+     thucDon: [{ w, py, gia (số tiền, 块), anh, uong?: true }],
+     buoc: [{ nhan, goi?, loi: [{ ai: 'fw' | 'k', zh, py, an?: true }] }] }]
+   Ô trống trong câu: {n} số người · {mon} các món ăn đã gọi · {mon1} món vừa bấm · {gia1} giá món vừa bấm · {uong} đồ uống kèm số cốc · {tong} tổng tiền.
+   Bấm món trên thực đơn = gọi thêm một phần (đọc tên món); câu có an: true bị làm mờ, bấm lần 1 hiện, lần 2 đọc. */
+const SO_ZH = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'], SO_PY = ['líng', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
+function soTien(n) {   // 128 → ['一百二十八', 'yìbǎi èrshíbā'] · 2 → 两 · 105 → 一百零五 · 12 → 十二 · 200 → 两百
+  if (n === 2) return ['两', 'liǎng'];
+  const d = [Math.floor(n / 1000) % 10, Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10], dv = ['千', '百', '十', ''], dvp = ['qiān', 'bǎi', 'shí', ''];
+  let zh = '', khuc = [], khong = false, bd = false;
+  d.forEach((v, i) => {
+    if (!v) { if (bd) khong = true; return; }
+    if (khong) { zh += '零'; khuc.push(' líng '); khong = false; }
+    let c = SO_ZH[v], p = SO_PY[v];
+    if (i < 2 && v === 2) { c = '两'; p = 'liǎng'; }
+    if (i < 2 && v === 1) p = 'yì';
+    if (i === 2 && v === 1 && !bd) { c = ''; p = ''; }
+    zh += c + dv[i]; khuc.push(p + dvp[i] + (i < 2 ? ' ' : '')); bd = true;
+  });
+  const py = khuc.reduce((a, b) => a && !/\s$/.test(a) && /^[aeoāáǎàēéěèōóǒò]/.test(b) ? a + "'" + b : a + b, '').replace(/\s+/g, ' ').trim();
+  return [zh, py];
+}
+const soDem = n => n === 1 ? ['一', 'yì'] : soTien(n);   // trước lượng từ thanh 1 (杯): 一杯 yì bēi · 两杯
+VE.goimon = (t, el) => {
+  const x = DATA.phan[t.k].tu[t.j].troChoi[t.n], TD = x.thucDon;
+  const G = TD.map(() => 0);
+  let b = 0, moi = -1, nguoi = 0, hienTong = false;
+  const moThu = new Set();
+  const NGUOI = [2, 3, 4, 5];
+  const ghep = ds => ds.length < 2 ? (ds[0] || null) : [ds.slice(0, -1).map(a => a[0]).join('、') + '和' + ds[ds.length - 1][0], ds.slice(0, -1).map(a => a[1]).join(', ') + ' hé ' + ds[ds.length - 1][1]];
+  const tong = () => TD.reduce((s, m, i) => s + m.gia * G[i], 0);
+  const O = {
+    n: () => nguoi ? soDem(nguoi) : null,
+    mon: () => ghep(TD.map((m, i) => G[i] && !m.uong ? [m.w, m.py] : null).filter(Boolean)),
+    mon1: () => moi >= 0 ? [TD[moi].w, TD[moi].py] : null,
+    gia1: () => moi >= 0 ? soTien(TD[moi].gia) : null,
+    uong: () => ghep(TD.map((m, i) => { if (!G[i] || !m.uong) return null; const [a, p] = soDem(G[i]); return [a + '杯' + m.w, p + ' bēi ' + m.py]; }).filter(Boolean)),
+    tong: () => tong() ? soTien(tong()) : null,
+  };
+  const dien = (s, laPy) => {   // → [html, chữ để đọc]
+    let html = '', chu = '';
+    s.split(/(\{\w+\})/).forEach(m => {
+      const o = /^\{(\w+)\}$/.exec(m);
+      if (!o) { html += esc(m); chu += m; return; }
+      const v = O[o[1]]();
+      html += v ? `<span class="gm-o">${esc(v[laPy ? 1 : 0])}</span>` : `<span class="gm-o trong">${laPy ? '··' : '＿'}</span>`;
+      if (v) chu += v[0];
+    });
+    if (laPy) html = html.replace(/^(<span class="gm-o">)?([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])/, (a, s1, c) => (s1 || '') + c.toUpperCase());
+    return [html, chu];
+  };
+  el.innerHTML = khung('', x.tieu, '🍽', x.goiY || 'Bấm món để gọi · phím P: phiên âm', `<div class="gm${anPyGm ? ' an-py' : ''}">
+    <div class="gm-td"><div class="gm-td-dau">📋 <span class="zh" style="font-size:21px">菜单</span><span class="py">càidān</span><small>Giá tính bằng 块 · bấm món để gọi thêm một phần</small><button class="nut" id="an-pyk" title="Hiện / ẩn phiên âm (phím P)" style="font-size:12.5px;padding:2px 10px"></button></div>
+      <div class="gm-luoi">${TD.map((m, i) => `<button class="gm-mon${m.uong ? ' uong' : ''}" data-m="${i}"><img src="${md(m.anh)}" alt=""><span class="gm-gia">${m.gia}块</span><span class="gm-dem"></span>
+        <span class="zh">${esc(m.w)}</span><span class="py">${esc(m.py)}</span></button>`).join('')}</div></div>
+    <div class="gm-phai"><div class="gm-buoc">${x.buoc.map((s, i) => `<button data-b="${i}">${esc(s.nhan)}</button>`).join('')}</div>
+      <div class="gm-thoai"></div><div class="gm-goi"></div>
+      <div class="gm-don"><div class="gm-don-dau">🧾 Món đã gọi<button class="nut" id="gm-moi">🔄 Bàn mới</button></div><div class="gm-don-ds"></div>
+        <div class="gm-tong">Tổng: <span class="so"></span><span class="py"></span><button class="nut" id="gm-tinh" style="margin-left:auto;font-size:12.5px;padding:2px 10px">👁 Xem tổng</button></div></div></div>
+  </div>`, x.vang || '');
+  const ve = () => {
+    $$('[data-b]', el).forEach(nb => nb.classList.toggle('dang', +nb.dataset.b === b));
+    const s = x.buoc[b];
+    $('.gm-thoai', el).innerHTML = s.loi.map((l, i) => {
+      const [zh] = dien(l.zh), [py] = dien(l.py, true), an = l.an && !moThu.has(b + '-' + i);
+      return `<div class="gm-loi ${l.ai}">${l.ai === 'fw' ? `<img class="gm-av" src="${md(x.anhFw || 'av-服务员.jpg')}" alt="">` : '<span class="gm-av">🙋</span>'}
+        <button class="gm-bong${an ? ' an' : ''}" data-l="${i}"><small>${l.ai === 'fw' ? '服务员' : 'KHÁCH'}${an ? ' · bấm để xem' : ''}</small><span class="zh">${zh}</span><span class="py">${py}</span></button></div>`
+        + (/\{n\}/.test(l.zh) ? `<div class="gm-chon">Số người:${NGUOI.map(v => `<button class="zh${v === nguoi ? ' dang' : ''}" data-ng="${v}">${soDem(v)[0]}</button>`).join('')}</div>` : '');
+    }).join('');
+    $('.gm-goi', el).textContent = s.goi || '';
+    $$('[data-l]', $('.gm-thoai', el)).forEach(nb => nb.onclick = () => {
+      const kh = b + '-' + nb.dataset.l;
+      if (nb.classList.contains('an')) { moThu.add(kh); ve(); }   // không đọc câu: học sinh tự đọc (cô dặn 08/12)
+    });
+    $$('[data-ng]', el).forEach(nb => nb.onclick = () => { nguoi = +nb.dataset.ng; ve(); });
+    $$('[data-m]', el).forEach(nb => { const i = +nb.dataset.m; nb.classList.toggle('co', G[i] > 0); $('.gm-dem', nb).textContent = '×' + G[i]; });
+    const ds = TD.map((m, i) => G[i] ? `<div class="gm-dong"><span class="zh">${esc(m.w)}</span><span class="sl">×${G[i]} · ${m.gia * G[i]}块</span><button data-bot="${i}" title="Bớt một phần">−</button></div>` : '').join('');
+    $('.gm-don-ds', el).innerHTML = ds || '<div class="gm-trong">Chưa gọi món nào — bấm món trên 菜单.</div>';
+    $$('[data-bot]', el).forEach(nb => nb.onclick = () => { G[+nb.dataset.bot]--; ve(); });
+    const tg = tong(), [tz, tp] = tg ? soTien(tg) : ['', ''];
+    $('.gm-tong .so', el).textContent = tg ? tg + '块' : '—';
+    $('.gm-tong .so', el).classList.toggle('an', !!tg && !hienTong);
+    $('.gm-tong .py', el).innerHTML = tg && hienTong ? `<span class="zh" style="font-size:18px;font-weight:700">${tz}块</span> <span class="py-so">${esc(tp)} kuài</span>` : '';
+  };
+  $$('[data-b]', el).forEach(nb => nb.onclick = () => { b = +nb.dataset.b; ve(); });
+  $$('[data-m]', el).forEach(nb => nb.onclick = () => {
+    const i = +nb.dataset.m; G[i]++; moi = i; hienTong = false;
+    moThu.forEach(kh => { const [bb, ii] = kh.split('-'); if (/\{(gia1|tong)\}/.test(x.buoc[bb].loi[ii].zh)) moThu.delete(kh); });   // giá / tổng đổi → làm mờ lại
+    doc(TD[i].w); nb.classList.remove('vua'); void nb.offsetWidth; nb.classList.add('vua'); ve();
+  });
+  $('#gm-moi', el).onclick = () => { G.fill(0); moi = -1; nguoi = 0; hienTong = false; moThu.clear(); b = 0; ve(); };
+  $('#gm-tinh', el).onclick = () => { if (!tong()) return; hienTong = true; ve(); };
+  const bp = $('#an-pyk', el), vePy = () => { $('.gm', el).classList.toggle('an-py', anPyGm); bp.classList.toggle('bat', !anPyGm); bp.textContent = anPyGm ? '🔤 Hiện phiên âm' : '🔤 Ẩn phiên âm'; };
+  bp.onclick = () => { anPyGm = !anPyGm; vePy(); };
+  vePy(); ve();
+};
+let anPyGm = true;   // trò chơi gọi món: phiên âm ẩn sẵn, giữ lựa chọn khi lật trang
+
 VE.vanhoa = (t, el) => {
   const v = DATA.vanHoa;
   const o = x => `<div class="vh-o"><figure class="polar vh-anh" data-anh="${x.anh}"><img src="${md(x.anh)}" alt=""></figure>
@@ -1745,11 +1959,13 @@ VE.bang = (t, el) => {
 VE.the = (t, el) => {
   const p = DATA.phan[t.k], w = p.tu[t.j], chu = [...w.chu];
   const px = chu.length > 2 ? 100 : 124;
+  // thẻ có dữ liệu luyện (anh_d / th) → hàng nút kiểu HSK4; ✍️ Chữ Hán gộp vào 💡 Mẹo & bẫy, ↻ Xem lại nét chuyển cạnh ô chữ
+  const luyen = !!(w.anh_d || w.th);
   el.innerHTML = `<div class="tam"><div class="the-tu">
     <div class="the-trai">
       ${w.anh ? `<div class="anh" data-anh="${w.anh}" data-tieu="${esc(w.w)}"><img src="${md(w.anh)}" alt=""></div>` : `<div class="anh khong">${w.emoji || '💬'}</div>`}
       <span class="hv">${esc(w.hv)}</span>${w.rieng ? '<span class="pill vang-p rieng">专有名词</span>' : ''}
-      <div class="o-chu-hang" data-doc="${esc(w.w)}" style="cursor:pointer">${chu.map((c, i) => MI(c, px, 'hw' + i)).join('')}</div>
+      <div class="o-chu-hang" data-doc="${esc(w.w)}" style="cursor:pointer">${chu.map((c, i) => MI(c, px, 'hw' + i)).join('')}${luyen ? '<button class="nut ve-lai" id="b-ve" title="Xem lại nét">↻</button>' : ''}</div>
       <div class="py-to">${esc(w.py)}</div>
       <div class="nghia">${esc(w.nghia)}</div>
       <div class="loai">${esc(w.loai)}</div>
@@ -1762,28 +1978,52 @@ VE.the = (t, el) => {
         <div class="cau-bai ${[...w.cau[0]].length > 8 ? 'dai' : ''}" data-doc="${esc(w.cau[0])}"><span class="zh">${hl(w.cau[0])}</span><span class="py">${esc(w.cau[1])}</span><span style="font-size:22px">🔊</span></div></div>
       <div class="khoi"><span class="pill">Hỏi nhanh</span>
         <div class="hoi-hang">${w.hoi.map((h, i) => `<div class="hoi" data-hoi="${i}"><span class="so">${i + 1}</span><div class="q">${hl(h.q)}</div><div class="qv">${esc(h.qv)}</div><div class="d">→ ${hl(h.d)}</div></div>`).join('')}</div></div>
-      <div class="nut-lop">
+      <div class="nut-lop">${luyen ? `
+        ${w.anh_d ? '<button class="nut" id="b-anh">🖼 Nhìn ảnh</button>' : ''}${w.th ? '<button class="nut" id="b-th">🎭 Tình huống</button>' : ''}
+        ${w.mo && w.mo.length ? '<button class="nut" id="b-mo">➕ Mở rộng</button>' : ''}<button class="nut" id="b-meo">💡 Mẹo & bẫy</button><button class="nut" id="b-gv">🗒 Ghi chú GV</button>
+      </div>` : `
         ${w.mo && w.mo.length ? '<button class="nut chinh" id="b-mo">➕ Mở rộng</button>' : ''}
         <button class="nut" id="b-meo">💡 Mẹo nhớ</button>
         <button class="nut" id="b-chu">✍️ Chữ Hán (${chu.length})</button>
         <button class="nut" id="b-gv">🗒 Ghi chú GV</button>
         <button class="nut" id="b-ve">↻ Xem lại nét</button>
-      </div>
+      </div>`}
     </div></div>
     ${tt(MEO(false), 'right:-30px;bottom:-24px;width:96px;height:106px', 'bob')}</div>`;
   const ma = phien;
   vietChu(chu.map((c, i) => 'hw' + i), chu, ma);
-  $('#b-ve', el).onclick = () => { chu.forEach((c, i) => { const o = $('#hw' + i, el); if (o) o.innerHTML = ''; }); vietChu(chu.map((c, i) => 'hw' + i), chu, phien); };
+  $('#b-ve', el).onclick = e => { e.stopPropagation(); chu.forEach((c, i) => { const o = $('#hw' + i, el); if (o) o.innerHTML = ''; }); vietChu(chu.map((c, i) => 'hw' + i), chu, phien); };
   $$('[data-hoi]', el).forEach(h => h.onclick = () => { if (!h.classList.contains('mo')) { h.classList.add('mo'); sao(`the${t.k}-${t.j}-${h.dataset.hoi}`, 1, h); } });   // không phát âm (cô chốt 28/11)
   const bm = $('#b-mo', el); if (bm) bm.onclick = () => moLop('➕ Mở rộng', `Từ <span class="zh">${esc(w.w)}</span> còn đi với…`,
     `<div class="mr-luoi">${w.mo.map(m => `<button class="mr" data-doc="${esc(m[0])}">${m[3] ? `<span class="pill">${esc(m[3])}</span>` : ''}<span class="zh">${hl(m[0])}</span><span class="py">${esc(m[1])}</span><span class="vi">${esc(m[2])}</span></button>`).join('')}</div>`);
-  $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`, `<p>${w.meo}</p>`);
-  $('#b-chu', el).onclick = () => moLop('✍️ Chữ Hán', `Tháo từng chữ của <span class="zh">${esc(w.w)}</span>`, chu.map(c => { const x = DATA.chu[c]; return `<div class="chu-o">${MI(c, 110)}<div>
+  const thaoChu = (px = 110) => chu.map(c => { const x = DATA.chu[c]; return x ? `<div class="chu-o">${MI(c, px)}<div>
       <p><b class="zh" style="font-size:26px">${c}</b> <span class="py">${x.py}</span> — bộ <b class="zh">${esc(x.bo)}</b> ${x.viet ? '<span class="pill">★ phải viết tay</span>' : '<span class="pill trang">chỉ nhận mặt</span>'}</p>
-      <p>${esc(x.meo)}</p><p style="color:var(--muc-phu)">Dễ nhầm — ${esc(x.nham)}</p></div></div>`; }).join(''));
-  $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)}`, `<dl class="ghi-gv">
+      <p>${esc(x.meo)}</p><p style="color:var(--muc-phu)">Dễ nhầm — ${esc(x.nham)}</p></div></div>` : ''; }).join('');
+  if (!luyen) {
+    $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`, `<p>${w.meo}</p>`);
+    $('#b-chu', el).onclick = () => moLop('✍️ Chữ Hán', `Tháo từng chữ của <span class="zh">${esc(w.w)}</span>`, thaoChu());
+    $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)}`, `<dl class="ghi-gv">
       <dt>🕐 Dùng khi nào</dt><dd>${esc(w.khi)}</dd><dt>🔧 Dùng thế nào</dt><dd>${esc(w.the)}</dd>
       <dt>🔁 Nhịp luyện</dt><dd>GV hỏi cả lớp → gọi 2–3 em → cho học viên hỏi nhau theo cặp.</dd></dl>`);
+    return;
+  }
+  // ── hàng nút kiểu HSK4. Lớp phủ: bấm 👁 mới hiện câu mẫu; slide từ vựng không tự đọc câu (bấm câu mẫu mới đọc)
+  const moLx = (kicker, tieuDe, noiDung) => { moLop(kicker, tieuDe, noiDung); $$('#lop-noi [data-mo]').forEach(b => b.onclick = () => $(b.dataset.mo).classList.add('mo')); };
+  const cauMau = (id, zh, py) => `<button class="nut chinh lx-mo" data-mo="#${id}">👁 Xem câu mẫu</button><div class="lx-dap" id="${id}" data-doc="${esc(zh)}"><span class="zh">${hl(zh)}</span><span class="py">${esc(py || '')}</span></div>`;
+  const ba = $('#b-anh', el); if (ba) ba.onclick = () => moLx('🖼 Luyện bước 1 · Nhìn ảnh', `<span class="zh">${esc(w.w)}</span> — nhìn ảnh, nói cụm / câu ngắn`,
+    `${w.anh ? `<img class="lx-anh" src="${md(w.anh)}" alt="">` : `<div class="anh khong" style="font-size:110px;text-align:center">${w.emoji || '💬'}</div>`}
+     ${w.anh_q ? `<div class="lx-cau"><span class="zh">${hl(w.anh_q)}</span><span class="py">${esc(w.anh_q_py || '')}</span></div>` : ''}${w.anh_qv ? `<div class="lx-vi">${esc(w.anh_qv)}</div>` : ''}
+     ${cauMau('lx-m1', w.anh_d, w.anh_d_py)}`);
+  const bt = $('#b-th', el); if (bt) bt.onclick = () => moLx(w.anh_d ? '🎭 Luyện bước 2 · Tình huống' : '🎭 Luyện · Tình huống', `<span class="zh">${esc(w.w)}</span> — nghe tình huống, nói tiếng Trung`,
+    `<div class="lx-th"><span class="pill">GIÁO VIÊN ĐỌC BẰNG TIẾNG VIỆT</span><div class="lx-vi">${esc(w.th)}</div></div>${cauMau('lx-m2', w.th_d, w.th_d_py)}`);
+  $('#b-meo', el).onclick = () => moLop('💡 Mẹo nhớ & bẫy', `<span class="zh">${esc(w.w)}</span> · ${esc(w.hv)}`,
+    `<div class="lx-2cot${chu.length > 3 ? ' bon' : ''}"><div><div class="lx-o xanh"><b>💡 Mẹo nhớ</b>${w.meo}</div>${w.bay ? `<div class="lx-o hong"><b>⚠ Dễ sai</b>${hl(w.bay)}</div>` : ''}</div>
+     <div class="lx-o vang lx-gon"><b>✍️ Tháo chữ (${chu.length})</b>${thaoChu(64)}</div></div>`);
+  $('#b-gv', el).onclick = () => moLop('🗒 Ghi chú giáo viên', `<span class="zh">${esc(w.w)}</span> ${esc(w.py)} — dùng khi nào · dùng thế nào`,
+    `<div class="lx-o hong"><b>🕐 Dùng khi nào</b>${esc(w.khi)}</div><div class="lx-o vang"><b>🔧 Dùng thế nào</b>${hl(w.the)}</div>
+     <div class="lx-o vang"><b>⏱ Nhịp dạy</b>展示 → 领读 → luyện ${w.anh_d ? '🖼 Nhìn ảnh → ' : ''}🎭 Tình huống → Hỏi nhanh · cuối thẻ hỏi lại: “Khi nào thì dùng ${esc(w.w)}?”</div>
+     ${w.th ? `<div class="lx-o xanh"><b>❶ Hỏi “dùng khi nào” — nêu tình huống</b>${esc(w.th)}<br>→ <span class="zh">${hl(w.th_d)}</span></div>` : ''}
+     <div style="font-size:14px;color:var(--muc-phu)">Nhịp luyện: GV hỏi cả lớp → gọi 2–3 em → cho học viên hỏi nhau theo cặp.</div>`);
 };
 
 
@@ -2287,7 +2527,7 @@ document.addEventListener('click', e => {
   const h = e.target.closest('[data-anh]'); if (h) { xemAnh(h.dataset.anh, h.dataset.tieu || ''); return; }
   const d = e.target.closest('[data-doc]'); if (d) { doc(d.dataset.doc); return; }
 });
-const NHAN_TRANG = { bia: 'Bìa', chuong: 'Mở chặng', bang: 'Bảng từ', tau: '🚂 Tàu', sosanh: 'So sánh', viettay: 'Viết tay', bothu: 'Bộ thủ', nham: 'Chữ dễ nhầm', khoidong: 'Nhìn tranh', vandung: '🖼 Vận dụng', nghe: '🎧 Nghe', vanhoa: '🏮 Văn hoá', anhto: '🖼 Ảnh mở rộng', rao: 'Nói nhanh', quiz: 'Quiz', check: 'Tự kiểm', cuoi: 'Kết thúc' };
+const NHAN_TRANG = { bia: 'Bìa', chuong: 'Mở chặng', bang: 'Bảng từ', tau: '🚂 Tàu', sosanh: 'So sánh', viettay: 'Viết tay', bothu: 'Bộ thủ', nham: 'Chữ dễ nhầm', khoidong: 'Nhìn tranh', vandung: '🖼 Vận dụng', nghe: '🎧 Nghe', vanhoa: '🏮 Văn hoá', anhto: '🖼 Ảnh mở rộng', goimon: '🍽 Gọi món', rao: 'Nói nhanh', quiz: 'Quiz', check: 'Tự kiểm', cuoi: 'Kết thúc' };
 function nhanTrang(t) {
   if (t.loai === 'the') return `<span class="zh">${esc(DATA.phan[t.k].tu[t.j].w.replace(/\u200B/g, ''))}</span>`;
   if (t.loai === 'nguphap') { const g = [].concat(DATA.phan[t.k].np)[t.n || 0]; return `📘 <span class="zh">${esc(g.ten)}</span>`; }
