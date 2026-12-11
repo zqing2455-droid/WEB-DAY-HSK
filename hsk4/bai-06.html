@@ -911,6 +911,13 @@ body{background:#ECE7D3}
 .ds-the button:hover{border-color:var(--rung,#687D3A)}
 .ds-the button.dang{background:var(--rung,#687D3A);border-color:var(--rung,#687D3A);color:#fff}
 .ds-the button.dang small{color:#E8F2DA}
+/* THANH-AM-1012 · thanh tua ghi âm bài khoá */
+.thanh-am{--ta:var(--ruou,var(--la,#687D3A));display:flex;align-items:center;gap:4px;width:100%;max-width:520px;box-sizing:border-box;margin:6px 0 4px;padding:2px 10px 2px 4px;border:1.5px solid var(--vien,#ccc);border-radius:99px;background:var(--trang,#fff);line-height:1;white-space:nowrap}
+.thanh-am .ta-nho{border:0;background:none;cursor:pointer;font:700 12.5px/1 inherit;font-family:inherit;color:var(--ta);padding:5px 5px;border-radius:7px;box-shadow:none}
+.thanh-am .ta-nho:hover{background:rgba(0,0,0,.07)}
+.thanh-am input[type=range]{flex:1 1 auto;width:auto;min-width:50px;margin:0 2px;accent-color:var(--ta);cursor:pointer;height:18px;background:none;border:0;padding:0}
+.thanh-am .ta-gio{font-variant-numeric:tabular-nums;flex:0 0 auto;text-align:right;color:var(--muc-phu,#6b6b6b);font-size:12.5px;font-weight:700;font-family:inherit}
+.nut.ta-chay{background:var(--cam,#B5703F);border-color:var(--cam,#B5703F);color:#fff}
 </style>
 </head>
 <body>
@@ -1062,6 +1069,74 @@ function phatAm(ds, nut) {   // ds = danh sách tệp phát nối tiếp (như P
       chay, e => { dungAm(); nut.innerHTML = '⚠ Không phát được' + (e && (e.name || e.code) ? ' (' + (e.name || 'mã ' + e.code) + ')' : ''); console.warn('ghi âm lỗi', ds[so - 1], e); });
   };
   chay();
+}
+/* ══════════ THANH-AM-1012 · thanh tua ghi âm bài khoá (cô dặn 10/12): ⏪ 5s · kéo thanh chọn đoạn · 5s ⏩ ══════════ */
+function mayTua(ten) {   // <audio> Blob URL; trình duyệt từ chối → Web Audio (phát được từ giây bất kỳ)
+  const m = { t: 0, d: 0, chay: false, bao: () => {} };
+  const a = new Audio(); a.preload = 'metadata'; a.src = amUrl(ten);
+  let wa = null;
+  a.onloadedmetadata = () => { if (!wa && isFinite(a.duration)) { m.d = a.duration; m.bao(); } };
+  a.ontimeupdate = () => { if (!wa && m.chay) { m.t = a.currentTime; m.bao(); } };
+  a.onended = () => { if (wa) return; m.chay = false; m.t = m.d; m.bao(); };
+  const waTat = () => { if (!wa) return; clearInterval(wa.tm); if (wa.src) { wa.src.onended = null; try { wa.src.stop(); } catch (_) {} wa.src = null; } };
+  const waBat = () => {
+    const s = actx.createBufferSource(); s.buffer = wa.buf; s.connect(actx.destination);
+    wa.bd = actx.currentTime - m.t; s.start(0, m.t); wa.src = s;
+    wa.tm = setInterval(() => { m.t = Math.min(actx.currentTime - wa.bd, m.d); m.bao(); }, 200);
+    s.onended = () => { clearInterval(wa.tm); wa.src = null; m.chay = false; m.t = m.d; m.bao(); };
+  };
+  const sangWA = () => {
+    if (!actx) return Promise.reject(new Error('không có AudioContext'));
+    const u = amByte(ten); if (!u) return Promise.reject(new Error('không có dữ liệu'));
+    return actx.resume().then(() => actx.decodeAudioData(u.buffer.slice(0))).then(buf => { wa = { buf }; m.d = buf.duration; });
+  };
+  m.phat = () => {
+    if (m.d && m.t >= m.d - 0.1) m.t = 0;
+    m.chay = true; m.bao();
+    if (wa) { waBat(); return Promise.resolve(); }
+    try { a.currentTime = m.t; } catch (_) {}
+    return Promise.resolve(a.play())
+      .catch(() => { try { a.pause(); } catch (_) {} return sangWA().then(() => { if (m.chay) waBat(); }); })
+      .catch(e => { m.chay = false; m.bao(); throw e; });
+  };
+  m.dung = () => {
+    if (!m.chay) return; m.chay = false;
+    if (wa) { if (wa.src) m.t = Math.min(actx.currentTime - wa.bd, m.d); waTat(); } else { a.pause(); m.t = a.currentTime; }
+    m.bao();
+  };
+  m.tua = t => {
+    m.t = Math.max(0, Math.min(t, m.d || 0));
+    if (wa) { if (m.chay) { waTat(); waBat(); } } else { try { a.currentTime = m.t; } catch (_) {} }
+    m.bao();
+  };
+  return m;
+}
+function ganThanh(nut, ten, khiBam) {   // gắn thanh tua thành một hàng ngay dưới hàng nút 🎧 · nút = phát / tạm dừng / nghe tiếp
+  if (!nut || !ten) return;
+  const nhan = nut.innerHTML, m = mayTua(ten), th = document.createElement('div');
+  th.className = 'thanh-am';
+  th.innerHTML = '<button class="ta-nho" title="Lùi 5 giây">⏪ 5s</button><input type="range" min="0" max="1000" step="1" value="0" title="Kéo để chọn đoạn nghe"><button class="ta-nho" title="Tới 5 giây">5s ⏩</button><span class="ta-gio">0:00 / –:––</span>';
+  (nut.closest('.hang-nut') || nut).after(th);   // hàng riêng ngay dưới hàng nút — vừa cả cột hẹp
+  const [lui, tien] = th.querySelectorAll('.ta-nho'), keo = th.querySelector('input'), gi = th.querySelector('.ta-gio');
+  let dangKeo = false;
+  m.bao = () => {
+    if (!dangKeo && m.d) keo.value = Math.round(1000 * m.t / m.d);
+    gi.textContent = gio(dangKeo ? keo.value / 1000 * m.d : m.t) + ' / ' + (m.d ? gio(m.d) : '–:––');
+    nut.classList.toggle('ta-chay', m.chay);
+    nut.innerHTML = m.chay ? '⏸ Tạm dừng' : (m.t > 0.2 && m.t < m.d - 0.1 ? '▶ Nghe tiếp' : nhan);
+  };
+  keo.oninput = () => { dangKeo = true; m.bao(); };
+  keo.onchange = () => { dangKeo = false; if (m.d) m.tua(keo.value / 1000 * m.d); keo.blur(); };   // nhả chuột → trả phím ← → cho việc lật trang
+  keo.addEventListener('pointerup', () => setTimeout(() => keo.blur(), 0));
+  lui.onclick = () => m.tua(m.t - 5); tien.onclick = () => m.tua(m.t + 5);
+  nut.onclick = () => {
+    if (m.chay) { m.dung(); return; }
+    dungDoc();
+    try { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); } if (actx) actx.resume(); } catch (e) {}
+    ghiAm = { dung: () => m.dung() };
+    if (khiBam) khiBam();
+    m.phat().catch(e => { nut.innerHTML = '⚠ Không phát được'; console.warn('ghi âm lỗi', ten, e); });
+  };
 }
 function xemAnh(ten, tieuDe) { moLop('Ảnh trong PPT', tieuDe, `<img class="anh-lon to" src="${md(ten)}" alt="">`); }
 
@@ -1505,7 +1580,8 @@ function baiKhoa(t, k) {
   o().forEach(e => e.onclick = () => { dungDoc(); o().forEach(x => x.classList.remove('dang-doc')); e.classList.add('dang-doc'); doc(cau[+e.dataset.i], () => e.classList.remove('dang-doc')); });
   if ($('#nghe-bai')) $('#nghe-bai').onclick = () => docLan(cau, i => { o().forEach(x => x.classList.remove('dang-doc')); const e = o()[i]; if (e) { e.classList.add('dang-doc'); e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else sao('khoa' + k, 1, $('#nghe-bai')); });
   $('#dung').onclick = () => { dungDoc(); o().forEach(x => x.classList.remove('dang-doc')); };
-  if (B.am) $('#am-khoa').onclick = e => { o().forEach(x => x.classList.remove('dang-doc')); phatAm(B.am.tep, e.currentTarget); sao('amkhoa' + k, 1, e.currentTarget); };
+  if (B.am) { if (B.am.tep.length === 1) ganThanh($('#am-khoa'), B.am.tep[0], () => { o().forEach(x => x.classList.remove('dang-doc')); sao('amkhoa' + k, 1, $('#am-khoa')); });
+    else $('#am-khoa').onclick = e => { o().forEach(x => x.classList.remove('dang-doc')); phatAm(B.am.tep, e.currentTarget); sao('amkhoa' + k, 1, e.currentTarget); }; }
   const ak = $('#anh-khoa'); if (ak) ak.onclick = () => xemAnh(B.anh, '<span class="han">' + esc(B.ten) + '</span>');
   // chế độ ẨN BÀI KHOÁ (mặc định khi mở trang): chỉ thấy tên vai + vạch câu → nghe, trả lời câu hỏi rồi mới mở chữ ra đọc
   $('#an-bai').onclick = e => { const an = bk.classList.toggle('an-bai'), b = e.currentTarget; b.classList.toggle('bat', an);
