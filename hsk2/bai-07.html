@@ -834,7 +834,7 @@ const DATA = {
           tranh: [
             { anh: 'vd-1-1.jpg', canh: 'Tan làm là về nhà ngay', goi: ['一下班', '就'], zh: '他一下班就回家。', py: 'Tā yí xiàbān jiù huí jiā.' },
             { anh: 'vd-1-2.jpg', canh: 'Vừa xuống máy bay đã thấy cô ấy', goi: ['一下飞机', '就', '看见'], zh: '他一下飞机就看见她了。', py: 'Tā yí xià fēijī jiù kànjiàn tā le.' },
-            { anh: 'vd-1-3.jpg', canh: 'Mèo con thấy cá', goi: ['一看见鱼', '就', '过来'], zh: '小猫一看见鱼就过来了。', py: 'Xiǎo māo yí kànjiàn yú jiù guòlái le.' },
+            { anh: 'vd-1-3.jpg', canh: 'Mèo con vừa thấy cá là chạy vụt tới', goi: ['一看见鱼', '就', '跑过去'], zh: '小猫一看见鱼，就很快地跑过去了。', py: 'Xiǎo māo yí kànjiàn yú, jiù hěn kuài de pǎo guòqù le.' },
           ] },
       ],
       zh: '在教室', vi: 'Vừa tan học đã chạy đi đâu thế?', anh: 'pm-khoa-1.jpg', amKhoa: 'am-khoa-1.mp3', amTu: 'am-tu-1.mp3', so: '7-1', soTu: '7-2',
@@ -967,9 +967,9 @@ const DATA = {
         { tieu: 'Vận dụng · 动词 + 得 — Làm thế nào? Đến mức nào?', cong: 'S + động từ + <b>得</b> + (很 / 不 / 还) + tính từ', vang: 'Nhìn tranh, nhận xét: hát thế nào · ăn thế nào · ngủ thế nào',
           luot: 'Theo cặp: A hỏi “你……得怎么样？” với thẻ 唱 · 跑 · 睡 · 写 · 说, B đáp bằng 得 + tính từ rồi hỏi lại bạn khác.',
           tranh: [
-            { anh: 'vd-2-1.jpg', canh: 'Nghe này, bạn ấy hát thế nào?', goi: ['唱', '好听'], zh: '她唱得很好听。', py: 'Tā chàng de hěn hǎotīng.' },
-            { anh: 'vd-2-2.jpg', canh: 'Em gái không thích món này lắm', goi: ['吃', '少'], zh: '她吃得很少。', py: 'Tā chī de hěn shǎo.' },
-            { anh: 'vd-2-3.jpg', canh: 'Tối qua bạn ấy ngủ thế nào?', goi: ['睡', '好'], zh: '他睡得很好。', py: 'Tā shuì de hěn hǎo.' },
+            { anh: 'vd-2-1.jpg', canh: 'Sở thích của bạn ấy là hát — hát thế nào?', goi: ['爱好', '唱', '好听'], zh: '她的爱好是唱歌，唱得非常好听。', py: 'Tā de àihào shì chàng gē, chàng de fēicháng hǎotīng.' },
+            { anh: 'vd-2-2.jpg', canh: 'Bé không thích món rau này, ăn thế nào?', goi: ['不喜欢', '吃', '少'], zh: '她不喜欢吃这个菜，吃得很少。', py: 'Tā bù xǐhuan chī zhège cài, chī de hěn shǎo.' },
+            { anh: 'vd-2-3.jpg', canh: 'Hôm nay vận động một tiếng, tối ngủ thế nào?', goi: ['运动', '睡', '好'], zh: '今天运动了一个小时，他晚上睡得很好。', py: 'Jīntiān yùndòngle yí gè xiǎoshí, tā wǎnshang shuì de hěn hǎo.' },
           ] },
       ],
       zh: '在校园（一）', vi: 'Cậu còn thích môn thể thao nào?', anh: 'pm-khoa-2.jpg', amKhoa: 'am-khoa-2.mp3', amTu: 'am-tu-2.mp3', so: '7-3', soTu: '7-4',
@@ -1681,7 +1681,7 @@ DATA.phan.forEach((p, k) => {
   // np.sau = 'khoa' → sau bài khoá
   const nps = [].concat(p.np || []);
   const npSau = dk => nps.forEach((g, n) => { if (dk(g)) them('nguphap', { c, k, n }); });
-  (p.day ? p.day.map(x => p.tu.findIndex(w => w.w.replace(/\u200B/g, '') === x)) : p.tu.map((_, j) => j)).forEach(j => { const w = p.tu[j]; them('the', { c, k, j }); (w.sauThe || []).forEach((x, n) => them('anhto', { c, k, j, n })); (w.troChoi || []).forEach((x, n) => them(x.kieu, { c, k, j, n })); });   // sauThe: trang ảnh to (poster mở rộng) ngay sau thẻ từ · troChoi: trò chơi (vd 'goimon') ngay sau đó
+  (p.day ? p.day.map(x => p.tu.findIndex(w => w.w.replace(/\u200B/g, '') === x)) : p.tu.map((_, j) => j)).forEach(j => { const w = p.tu[j]; them('the', { c, k, j }); (w.sauThe || []).forEach((x, n) => them('anhto', { c, k, j, n })); (w.troChoi || []).forEach((x, n) => them(x.kieu, { c, k, j, n })); (w.vanDung || []).forEach((x, n) => them('vandung', { c, k, j, n })); });   // sauThe: trang ảnh to (poster mở rộng) ngay sau thẻ từ · troChoi: trò chơi (vd 'goimon') ngay sau đó
   npSau(g => g.sau !== 'khoa');
   (p.vanDung || []).forEach((x, n) => them('vandung', { c, k, n }));   // nhìn tranh đặt câu, sau ngữ pháp, trước bài khoá
   if (p.nghe) them('nghe', { c, k });                                  // nghe ghi âm, chọn đáp án — trước khi đọc bài khoá
@@ -1735,7 +1735,7 @@ VE.khoidong = (t, el) => {
    { tieu, cong: 'A + <b>给</b> + B + động từ', vang, luot, tranh: [{ anh, canh, goi: ['打电话'], zh, py }] }
    bấm tranh lần 1 → hiện câu mẫu (không đọc); bấm lần 2 → đọc to */
 VE.vandung = (t, el) => {
-  const x = t.cuoi ? DATA.vanDungCuoi[t.n] : DATA.phan[t.k].vanDung[t.n];
+  const x = t.cuoi ? DATA.vanDungCuoi[t.n] : t.j != null ? DATA.phan[t.k].tu[t.j].vanDung[t.n] : DATA.phan[t.k].vanDung[t.n];   // tu[].vanDung: trang nhìn tranh + từ khoá đặt câu ngay sau thẻ từ (cô yêu cầu 12/12/2026, HSK2 Bài 9 · 那么 / 这样)
   el.innerHTML = khung('', x.tieu, '🖼', 'Bấm tranh để xem câu mẫu', `<div class="vd-than">
     ${x.cong ? `<div class="vd-cong"><span class="pill">Công thức</span><span class="cong">${x.cong}</span></div>` : ''}
     <div class="vd-tranh ${x.tranh.length > 3 ? 'vd-bon' : ''}">${x.tranh.map((y, i) => `<button class="vdt" data-v="${i}"><img src="${md(y.anh)}" alt="">
@@ -1743,7 +1743,7 @@ VE.vandung = (t, el) => {
       <div class="vdt-dap"><span class="zh">${hl(y.zh)}</span><span class="py">${esc(y.py)}</span></div></button>`).join('')}</div>
     ${x.luot ? `<div class="vd-luot">★ ${esc(x.luot)}</div>` : ''}</div>`, x.vang || 'Nhìn tranh, nói câu theo công thức');
   $$('[data-v]', el).forEach(b => b.onclick = () => { const y = x.tranh[b.dataset.v];
-    if (!b.classList.contains('mo')) { b.classList.add('mo'); sao(`vd${t.cuoi ? 'c' : t.k}.${t.n}-${b.dataset.v}`, 1, b); } else doc(y.zh); });
+    if (!b.classList.contains('mo')) { b.classList.add('mo'); sao(`vd${t.cuoi ? 'c' : t.k}.${t.j != null ? 't' + t.j + '.' : ''}${t.n}-${b.dataset.v}`, 1, b); } else doc(y.zh); });
 };
 
 /* 🎧 Nghe chọn đáp án (phan[k].nghe = [{ q, qv, o: ['A', 'B', 'C'], d: chỉ số đúng, ghi }], phan[k].ngheVang) — đứng trước trang bài khoá */
