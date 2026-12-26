@@ -667,7 +667,7 @@ button{font:inherit;cursor:pointer}
 .thanh-am input[type=range]{flex:1 1 auto;width:auto;min-width:50px;margin:0 2px;accent-color:var(--ta);cursor:pointer;height:18px;background:none;border:0;padding:0}
 .thanh-am .ta-gio{font-variant-numeric:tabular-nums;flex:0 0 auto;text-align:right;color:var(--muc-phu,#6b6b6b);font-size:12.5px;font-weight:700;font-family:inherit}
 .nut.ta-chay{background:var(--cam,#B5703F);border-color:var(--cam,#B5703F);color:#fff}
-/* ══════════ VIET-2612 · ✍️ Viết lên slide (chữ Hán có bộ gõ + bút vẽ) — cô dặn 26/12/2026 ══════════ */
+/* ══════════ VIET-2612b · ✍️ Viết lên slide (chữ Hán có bộ gõ + bút vẽ, chỉnh cỡ chữ / nét bút) — cô dặn 26/12/2026 ══════════ */
 #viet-lop{position:absolute;inset:0;z-index:35;pointer-events:none;font-family:var(--zh)}
 #viet-nen{position:absolute;inset:0;width:1280px;height:720px}
 #viet-chu{position:absolute;inset:0}
@@ -685,9 +685,9 @@ button{font:inherit;cursor:pointer}
 #khung.viet-bat #viet-lop[data-che="chu"] .viet-o:hover .vo-x,#khung.viet-bat #viet-lop[data-che="chu"] .viet-o.sua .vo-x{display:block}
 #khung:not(.viet-bat) .viet-o,#viet-lop:not([data-che="chu"]) .viet-o{pointer-events:none}
 #khung.viet-bat #chan{z-index:36 !important}   /* ‹ › ☰ ⛶ vẫn bấm được khi lớp viết đang mở */
-#viet-thanh{display:none;position:absolute;right:6px;top:62px;width:60px;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;background:rgba(255,255,255,.95);border:2px solid var(--viet-nhan);border-radius:16px;box-shadow:0 6px 18px rgba(40,60,20,.28);font-family:"Nunito",system-ui,sans-serif;cursor:default;user-select:none;-webkit-user-select:none}
+#viet-thanh{display:none;position:absolute;right:6px;top:40px;width:60px;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:rgba(255,255,255,.95);border:2px solid var(--viet-nhan);border-radius:16px;box-shadow:0 6px 18px rgba(40,60,20,.28);font-family:"Nunito",system-ui,sans-serif;cursor:default;user-select:none;-webkit-user-select:none}
 #khung.viet-bat #viet-thanh{display:flex}
-#viet-thanh>button{width:50px;height:46px;border:0;border-radius:11px;background:transparent;font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:#333;padding:0;font-family:inherit;box-shadow:none}
+#viet-thanh>button{width:50px;height:44px;border:0;border-radius:11px;background:transparent;font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:#333;padding:0;font-family:inherit;box-shadow:none}
 #viet-thanh>button small{font-size:10px;font-weight:800;line-height:1;letter-spacing:0}
 #viet-thanh>button:hover{background:rgba(0,0,0,.06)}
 #viet-thanh>button.bat{background:var(--viet-nhan);color:#fff}
@@ -695,7 +695,18 @@ button{font:inherit;cursor:pointer}
 #viet-thanh .vt-mau button{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #999;cursor:pointer;padding:0;transition:.12s}
 #viet-thanh .vt-mau button.bat{box-shadow:0 0 0 2.5px #333;transform:scale(1.25)}
 #viet-thanh .vt-vach{width:40px;height:0;border-top:1.5px dashed #bbb;margin:2px 0}
+#viet-thanh .vt-co{display:none;flex-direction:column;align-items:center;gap:2px;padding:2px 0 4px}
+#viet-lop[data-che="chu"] .vt-co[data-cho="chu"],#viet-lop[data-che="but"] .vt-co[data-cho="but"],#viet-lop[data-che="tay"] .vt-co[data-cho="but"]{display:flex}
+#viet-thanh .vt-co small{font-size:10px;font-weight:800;color:#555;line-height:1}
+#viet-thanh .vt-co span{display:flex;align-items:center;gap:2px}
+#viet-thanh .vt-co span button{width:17px;height:22px;border:0;border-radius:6px;background:rgba(0,0,0,.07);font:800 15px/1 "Nunito",system-ui,sans-serif;cursor:pointer;padding:0;color:#333}
+#viet-thanh .vt-co span button:hover{background:rgba(0,0,0,.16)}
+#viet-thanh .vt-co b{min-width:18px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#333}
+#viet-thanh .vt-co b i{display:block;border-radius:50%;background:#333}
 #viet-nut.bat{background:#D7302A !important;color:#fff !important;border-color:#D7302A !important}
+#viet-nhac{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:820px;padding:10px 20px;border-radius:14px;background:rgba(30,30,30,.9);color:#fff;font:600 17px/1.45 "Nunito",system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:45}
+#viet-nhac.hien{opacity:1}
+#viet-nhac b{color:#FFD84D}
 </style>
 </head>
 <body>
@@ -2124,7 +2135,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'g' || e.key === 'G') batDS();
   else if ((e.key === 'p' || e.key === 'P') && $('#an-pyk')) $('#an-pyk').click();
   else if ((e.key === 't' || e.key === 'T') && window.VIET) VIET.lat();   /* VIET-2612 */
-  else if (e.key === 'Escape') { dongLop(); dongDS(); }
+  else if (e.key === 'Escape') { if (window.VIET) VIET.esc(); else { dongLop(); dongDS(); } }   /* VIET-2612b: đóng từng lớp, hết thì thoát toàn màn hình */
 });
 $$('[data-toc]').forEach(b => { b.classList.toggle('bat', +b.dataset.toc === S.toc); b.onclick = () => { S.toc = +b.dataset.toc; luu(); $$('[data-toc]').forEach(x => x.classList.toggle('bat', x === b)); }; });
 $('#ten-bai').textContent = `Bài ${DATA.bai} · ${DATA.ten}`;
@@ -2136,9 +2147,13 @@ function vua() {
   k.style.top = (innerHeight - 720 * s) / 2 + 'px';
 }
 addEventListener('resize', vua); vua();
-/* ══════════ VIET-2612 · ✍️ Viết lên slide: ô chữ thật (bộ gõ chữ Hán hiện gợi ý) + bút vẽ, theo từng slide — cô dặn 26/12/2026 ══════════ */
+/* ══════════ VIET-2612b · ✍️ Viết lên slide: ô chữ thật (bộ gõ chữ Hán hiện gợi ý) + bút vẽ, theo từng slide; chỉnh cỡ chữ / nét bút; Esc thoát từng lớp — cô dặn 26/12/2026 ══════════ */
 var VIET = (() => {   // var (không const) để window.VIET có — keydown của khuôn gọi qua window.VIET
-  const K = $('#khung'), KHOA_V = KHOA + '-viet', V = { mo: false, che: 'chu', mau: '#D7302A', dang: null };
+  const K = $('#khung'), KHOA_V = KHOA + '-viet', KHOA_CAI = 'webday-viet-cai';
+  const CO = [24, 32, 40, 48, 56, 64, 80, 96], NET = [2, 3, 5, 8, 12, 18];   // nấc cỡ chữ (px) · nấc nét bút
+  const V = { mo: false, che: 'chu', mau: '#D7302A', c: 48, w: 5, dang: null };
+  try { const cai = JSON.parse(localStorage.getItem(KHOA_CAI) || '{}'); if (CO.includes(cai.c)) V.c = cai.c; if (NET.includes(cai.w)) V.w = cai.w; if (/^#[0-9A-Fa-f]{6}$/.test(cai.m || '')) V.mau = cai.m; } catch (e) {}
+  const luuCai = () => { try { localStorage.setItem(KHOA_CAI, JSON.stringify({ c: V.c, w: V.w, m: V.mau })); } catch (e) {} };
   let kho = {}; try { kho = JSON.parse(sessionStorage.getItem(KHOA_V) || '{}') || {}; } catch (e) { kho = {}; }
   const lop = document.createElement('div'); lop.id = 'viet-lop'; lop.dataset.che = 'chu';
   lop.innerHTML = `<canvas id="viet-nen" width="2560" height="1440"></canvas><div id="viet-chu"></div>
@@ -2147,12 +2162,16 @@ var VIET = (() => {   // var (không const) để window.VIET có — keydown c�
     <button data-che="but" title="Bút vẽ tay">✏️<small>Bút</small></button>
     <button data-che="tay" title="Tẩy: quét qua nét để xoá">🧽<small>Tẩy</small></button>
     <span class="vt-mau"><button data-mau="#D7302A" style="background:#D7302A" title="Đỏ"></button><button data-mau="#1F5FBF" style="background:#1F5FBF" title="Xanh"></button><button data-mau="#222222" style="background:#222" title="Đen"></button></span>
+    <span class="vt-co" data-cho="chu" title="Cỡ chữ (đổi cả chữ đang sửa)"><small>Cỡ chữ</small><span><button data-co="-1">−</button><b id="viet-co-chu">48</b><button data-co="1">+</button></span></span>
+    <span class="vt-co" data-cho="but" title="Độ dày nét bút"><small>Nét bút</small><span><button data-net="-1">−</button><b><i id="viet-co-but"></i></b><button data-net="1">+</button></span></span>
     <span class="vt-vach"></span>
     <button id="viet-lui" title="Bỏ nét / chữ vừa thêm (⌘Z)">↶<small>Lùi</small></button>
     <button id="viet-xoa" title="Xoá hết chữ và nét trên slide này">🗑<small>Xoá hết</small></button>
     <button id="viet-dong" title="Đóng công cụ (T hoặc Esc) — chữ đã viết vẫn còn trên slide">✕<small>Đóng</small></button>
   </div>`;
   K.appendChild(lop);
+  const nhacO = document.createElement('div'); nhacO.id = 'viet-nhac'; K.appendChild(nhacO); let nhacHen = 0;
+  const nhac = (html, ms) => { nhacO.innerHTML = html; nhacO.classList.add('hien'); clearTimeout(nhacHen); nhacHen = setTimeout(() => nhacO.classList.remove('hien'), ms || 4500); };
   const cv = $('#viet-nen', lop), ctx = cv.getContext('2d'), vungChu = $('#viet-chu', lop), thanh = $('#viet-thanh', lop), nut = $('#viet-nut');
   const ds = () => (kho[S.i] = kho[S.i] || []);
   const luuV = () => { try { sessionStorage.setItem(KHOA_V, JSON.stringify(kho)); } catch (e) {} };
@@ -2170,7 +2189,7 @@ var VIET = (() => {   // var (không const) để window.VIET có — keydown c�
   }
   function veChu() { vungChu.innerHTML = ''; ds().forEach(x => { if (x.k === 'chu') vungChu.appendChild(oChu(x)); }); }
   function oChu(x) {
-    const o = document.createElement('div'); o.className = 'viet-o'; o.style.left = x.x + 'px'; o.style.top = x.y + 'px'; o.style.color = x.m;
+    const o = document.createElement('div'); o.className = 'viet-o'; o.style.left = x.x + 'px'; o.style.top = x.y + 'px'; o.style.color = x.m; o.style.fontSize = (x.c || 48) + 'px';
     o.innerHTML = `<span class="vo-t" lang="zh-CN" spellcheck="false"></span><button class="vo-x" title="Xoá chữ này">✕</button>`;
     const t = $('.vo-t', o), bx = $('.vo-x', o); t.textContent = x.t;
     bx.onpointerdown = e => e.stopPropagation();
@@ -2190,7 +2209,8 @@ var VIET = (() => {   // var (không const) để window.VIET có — keydown c�
     return o;
   }
   function sua(x, o, moi) {
-    const t = $('.vo-t', o); V.dang = { x, o, moi, cu: x.t };
+    const t = $('.vo-t', o); V.dang = { x, o, moi, cu: x.t, coCu: x.c || 48 };
+    if (!moi) { V.c = x.c || 48; veThanh(); }   // bấm sửa chữ cũ → nấc cỡ trên thanh theo chữ đó
     o.classList.add('sua'); t.contentEditable = 'true'; t.focus();
     if (!moi) { try { const r = document.createRange(); r.selectNodeContents(t); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} }
     t.onkeydown = e => {
@@ -2211,7 +2231,7 @@ var VIET = (() => {   // var (không const) để window.VIET có — keydown c�
   function huy() {
     const d = V.dang; if (!d) return; V.dang = null;
     const t = xong(d);
-    if (d.moi) { bo(d.x); d.o.remove(); } else t.textContent = d.cu;
+    if (d.moi) { bo(d.x); d.o.remove(); } else { t.textContent = d.cu; d.x.c = d.coCu; d.o.style.fontSize = d.coCu + 'px'; }
     luuV();
   }
   let net = null;
@@ -2220,9 +2240,9 @@ var VIET = (() => {   // var (không const) để window.VIET có — keydown c�
     if (V.dang) { chot(); return; }   // bấm ra ngoài khi đang gõ → chỉ chốt, không mở ô mới
     e.preventDefault();   // chặn mousedown mặc định (nó dời focus khỏi ô chữ vừa tạo)
     const [x, y] = toaDo(e);
-    if (V.che === 'chu') { const it = { k: 'chu', x: Math.min(x - 10, 1180), y: Math.max(-6, y - 34), t: '', m: V.mau }; ds().push(it); const o = oChu(it); vungChu.appendChild(o); sua(it, o, true); return; }
+    if (V.che === 'chu') { const it = { k: 'chu', x: Math.min(x - 10, 1180), y: Math.max(-6, y - Math.round(V.c * .7)), t: '', m: V.mau, c: V.c }; ds().push(it); const o = oChu(it); vungChu.appendChild(o); sua(it, o, true); return; }
     lop.setPointerCapture(e.pointerId);
-    if (V.che === 'but') { net = { k: 'net', m: V.mau, w: 5, p: [[x, y]] }; ds().push(net); veNet(); } else tay(x, y);
+    if (V.che === 'but') { net = { k: 'net', m: V.mau, w: V.w, p: [[x, y]] }; ds().push(net); veNet(); } else tay(x, y);
   };
   lop.onpointermove = e => {
     if (!lop.hasPointerCapture(e.pointerId)) return;
@@ -2232,28 +2252,44 @@ var VIET = (() => {   // var (không const) để window.VIET có — keydown c�
   };
   lop.onpointerup = lop.onpointercancel = e => { if (net) { net = null; luuV(); } if (lop.hasPointerCapture(e.pointerId)) lop.releasePointerCapture(e.pointerId); };
   function tay(x, y) {
-    const d = ds(), truoc = d.length;
-    for (let i = d.length - 1; i >= 0; i--) if (d[i].k === 'net' && d[i].p.some(q => Math.hypot(q[0] - x, q[1] - y) < 16)) d.splice(i, 1);
+    const d = ds(), truoc = d.length, bk = Math.max(16, V.w * 2.5);   // tẩy to theo nét bút
+    for (let i = d.length - 1; i >= 0; i--) if (d[i].k === 'net' && d[i].p.some(q => Math.hypot(q[0] - x, q[1] - y) < bk)) d.splice(i, 1);
     if (d.length !== truoc) { veNet(); luuV(); }
   }
-  const veThanh = () => { $$('[data-che]', thanh).forEach(b => b.classList.toggle('bat', b.dataset.che === V.che)); $$('[data-mau]', thanh).forEach(b => b.classList.toggle('bat', b.dataset.mau === V.mau)); lop.dataset.che = V.che; };
+  const veThanh = () => {
+    $$('[data-che]', thanh).forEach(b => b.classList.toggle('bat', b.dataset.che === V.che)); $$('[data-mau]', thanh).forEach(b => b.classList.toggle('bat', b.dataset.mau === V.mau)); lop.dataset.che = V.che;
+    $('#viet-co-chu', thanh).textContent = V.c; const i = $('#viet-co-but', thanh); i.style.width = i.style.height = Math.min(18, V.w + 1) + 'px';
+  };
   $$('[data-che]', thanh).forEach(b => b.onclick = () => { chot(); V.che = b.dataset.che; veThanh(); });
-  $$('[data-mau]', thanh).forEach(b => b.onclick = () => { V.mau = b.dataset.mau; if (V.dang) { V.dang.x.m = V.mau; V.dang.o.style.color = V.mau; $('.vo-t', V.dang.o).focus(); } veThanh(); });
+  $$('[data-mau]', thanh).forEach(b => b.onclick = () => { V.mau = b.dataset.mau; luuCai(); if (V.dang) { V.dang.x.m = V.mau; V.dang.o.style.color = V.mau; $('.vo-t', V.dang.o).focus(); } veThanh(); });
+  const nac = (ds_, v, h) => ds_[Math.max(0, Math.min(ds_.length - 1, ds_.indexOf(v) + h))];
+  $$('[data-co]', thanh).forEach(b => b.onclick = () => {   // cỡ chữ: đổi nấc mặc định + chữ đang sửa (nếu có)
+    V.c = nac(CO, V.c, +b.dataset.co); luuCai(); veThanh();
+    if (V.dang) { V.dang.x.c = V.c; V.dang.o.style.fontSize = V.c + 'px'; $('.vo-t', V.dang.o).focus(); luuV(); }
+  });
+  $$('[data-net]', thanh).forEach(b => b.onclick = () => { V.w = nac(NET, V.w, +b.dataset.net); luuCai(); veThanh(); });
   const lui = () => { chot(); ds().pop(); veNet(); veChu(); luuV(); };
   $('#viet-lui', thanh).onclick = lui;
   $('#viet-xoa', thanh).onclick = () => { huy(); kho[S.i] = []; veNet(); veChu(); luuV(); };
   $('#viet-dong', thanh).onclick = () => V.dong();
   thanh.onpointerdown = e => e.stopPropagation();
-  $$('[data-mau]', thanh).forEach(b => b.onpointerdown = e => e.preventDefault());   // đổi màu lúc đang gõ: không làm mất focus ô chữ
+  $$('[data-mau],[data-co],[data-net]', thanh).forEach(b => b.onpointerdown = e => e.preventDefault());   // đổi màu / cỡ lúc đang gõ: không làm mất focus ô chữ
   V.mo = () => { V.dangMo = true; K.classList.add('viet-bat'); if (nut) nut.classList.add('bat'); veThanh(); };
   V.dong = () => { chot(); V.dangMo = false; K.classList.remove('viet-bat'); if (nut) nut.classList.remove('bat'); };
   V.lat = () => V.dangMo ? V.dong() : V.mo();
   V.doi = () => { if (V.dang) chot(); veNet(); veChu(); };   // sang slide khác → vẽ chữ/nét của slide đó
+  const coLopMo = () => { const l = $('#lop'); return !!(l && getComputedStyle(l).display !== 'none') || !!$('#ds-slide.mo'); };   // bảng (HSK1: #lop.mo · HSK4: #lop chỉ có khi mở) · danh sách slide
+  V.esc = () => {   // Esc: đóng thứ đang mở trên cùng; hết thứ để đóng → thoát toàn màn hình
+    if (coLopMo()) { dongLop(); dongDS(); return; }
+    if (V.dangMo) { V.dong(); return; }
+    if (document.fullscreenElement) { document.exitFullscreen && document.exitFullscreen(); return; }
+    if (innerWidth >= screen.width - 2 && innerHeight >= screen.height - 2)
+      nhac('Đang là toàn màn hình <b>của hệ thống</b> nên Esc không thoát được — bấm <b>Ctrl + ⌘ + F</b> (hoặc đưa chuột lên mép trên, bấm nút tròn xanh) để thoát.', 6000);
+  };
   if (nut) nut.onclick = V.lat;
   document.addEventListener('keydown', e => {
     if (V.dang) return;
-    if (e.key === 'Escape' && V.dangMo) V.dong();
-    else if ((e.metaKey || e.ctrlKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z') && V.dangMo) { e.preventDefault(); lui(); }
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z') && V.dangMo) { e.preventDefault(); lui(); }
   });
   return V;
 })();
