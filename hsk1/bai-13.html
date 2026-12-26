@@ -678,6 +678,7 @@ button{font:inherit;cursor:pointer}
 .ket-tau{text-align:center;min-height:64px}
 .ket-tau .zh{font-size:30px;font-weight:700;color:var(--la-dam)}
 .ket-tau .py{font-size:18px;color:var(--muc-phu)}
+.tau-wrap.an-py .toa .py,.tau-wrap.an-py .kho-toa .py,.tau-wrap.an-py .ket-tau .py{display:none}   /* 🔤 ẩn phiên âm toa tàu (TAU-PY-2612): nút / phím P, nhớ trong localStorage */
 .ket-tau .loi{color:var(--do);font-weight:800;font-size:17px}
 /* THANH-AM-1012 · thanh tua ghi âm bài khoá */
 .thanh-am{--ta:var(--ruou,var(--la,#687D3A));display:flex;align-items:center;gap:4px;width:100%;max-width:520px;box-sizing:border-box;margin:6px 0 4px;padding:2px 10px 2px 4px;border:1.5px solid var(--vien,#ccc);border-radius:99px;background:var(--trang,#fff);line-height:1;white-space:nowrap}
@@ -2142,6 +2143,9 @@ function phunKhoi(n) {   // khói bay ra từ ống khói, trôi ngược về s
     ray.appendChild(k); setTimeout(() => k.remove(), 2200 + i * 70);
   }
 }
+const KHOA_TAU_PY = KHOA.replace(/-bai-\d+$/, '') + '-tau-an-py';   /* TAU-PY-2612: nhớ chung cho cả cấp */
+let anPyTau = false; try { anPyTau = localStorage.getItem(KHOA_TAU_PY) === '1'; } catch (e) {}
+const luuPyTau = () => { try { localStorage.setItem(KHOA_TAU_PY, anPyTau ? '1' : '0'); } catch (e) {} };
 VE.tau = (t, el) => {
   const p = DATA.phan[t.k], ds = chuyenTau(p); let c = 0;
   if (!ds.length) { el.innerHTML = khung('', `Xếp toa tàu · Bài khoá ${t.k + 1}`, '🚂', '', '<p>Bài khoá này chưa có câu để xếp.</p>'); return; }
@@ -2152,10 +2156,10 @@ VE.tau = (t, el) => {
     while (xao.every((o, j) => o.s === dung[j]) && lan++ < 20) xao = tron(xao);
     const toa = Array(n).fill(null);
     el.innerHTML = khung('', 'Chuyến tàu định mệnh', '🚂', '', `
-      <div class="tau-wrap"><div class="chuyen"><small>Chuyến ${c + 1}/${ds.length}</small><span>“${esc(x.vi)}”</span></div>
+      <div class="tau-wrap${anPyTau ? ' an-py' : ''}"><div class="chuyen"><small>Chuyến ${c + 1}/${ds.length}</small><span>“${esc(x.vi)}”</span></div>
         <div class="duong-ray" id="ray"><div class="doan-tau vao" id="dt">${toa.map((_, j) => `<button class="toa" data-j="${j}"></button>`).join('')}<span class="dau-may">${DAU_MAY}</span></div></div>
         <div class="kho-toa" id="kt">${xao.map((o, j) => `<button data-j="${j}" style="${gioNgauNhien()}"><span class="py">${esc(o.py)}</span><span class="zh">${esc(o.s)}</span></button>`).join('')}</div>
-        <div class="hang-nut" style="justify-content:center"><button class="nut" id="xep-lai">↺ Xếp lại</button><button class="nut" id="goi-y">💡 Gợi ý</button>
+        <div class="hang-nut" style="justify-content:center"><button class="nut" id="xep-lai">↺ Xếp lại</button><button class="nut" id="goi-y">💡 Gợi ý</button><button class="nut" id="an-pyk" title="Ẩn / hiện phiên âm (phím P)"></button>
           <button class="nut chinh" id="tiep">${c < ds.length - 1 ? 'Chuyến tiếp →' : 'Làm lại từ chuyến 1'}</button></div>
         <div class="ket-tau" id="kq"></div></div>`);
     const veToa = () => {
@@ -2175,6 +2179,8 @@ VE.tau = (t, el) => {
     $$('#kt button', el).forEach(b => b.onclick = () => { const j = +b.dataset.j, o = toa.indexOf(null); if (o < 0 || toa.includes(j)) return; toa[o] = j; veToa(); });
     $$('.toa', el).forEach((b, j) => b.onclick = () => { if ($('#dt', el).classList.contains('chay') || $$('.toa.dung', el).length === n) return; toa[j] = null; veToa(); });
     $('#xep-lai', el).onclick = () => { toa.fill(null); veToa(); };
+    const bp = $('#an-pyk', el), vePy = () => { $('.tau-wrap', el).classList.toggle('an-py', anPyTau); bp.classList.toggle('bat', anPyTau); bp.textContent = anPyTau ? '🔤 Hiện phiên âm' : '🔤 Ẩn phiên âm'; };
+    bp.onclick = () => { anPyTau = !anPyTau; luuPyTau(); vePy(); }; vePy();
     $('#goi-y', el).onclick = () => {
       const o = toa.findIndex((v, j) => v == null || xao[v].s !== dung[j]); if (o < 0) return;
       const src = xao.findIndex((q, j) => q.s === dung[o] && !toa.includes(j)); if (toa[o] != null) toa[o] = null;
