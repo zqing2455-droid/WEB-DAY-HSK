@@ -299,6 +299,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 .ket-tau{text-align:center;min-height:56px}
 .ket-tau .han{font-size:23px;color:var(--xanh)}
 .ket-tau .py{font-size:15px}
+.sao-tau .py{font:inherit;color:inherit}.tau-wrap.an-py .ket-tau .py,.tau-wrap.an-py .sao-tau .py{display:none}   /* 🔤 ẩn phiên âm xếp toa tàu (TAU-PY-2612): nút / phím P, nhớ trong localStorage */
 
 /* ── trò chơi ── */
 .cham{display:flex;gap:6px;justify-content:center}
@@ -1867,6 +1868,9 @@ function phunKhoi(n) {   // làn khói bay ra từ ống khói, trôi ngược v
     ray.appendChild(k); setTimeout(() => k.remove(), 2200 + i * 70);
   }
 }
+const KHOA_TAU_PY = KHOA.replace(/-bai-\d+$/, '') + '-tau-an-py';   /* TAU-PY-2612: nhớ chung cho cả cấp */
+let anPyTau = false; try { anPyTau = localStorage.getItem(KHOA_TAU_PY) === '1'; } catch (e) {}
+const luuPyTau = () => { try { localStorage.setItem(KHOA_TAU_PY, anPyTau ? '1' : '0'); } catch (e) {} };
 function xepTau(t, k) {
   const ds = t.tau; let c = 0;
   if (!ds.length) { $('#trang').innerHTML = khung(kk(k, 'Thử thách'), 'Xếp toa tàu', '', ''); return; }
@@ -1878,10 +1882,10 @@ function xepTau(t, k) {
     const toa = Array(n).fill(null);
     kho.innerHTML = khung(kk(k, 'Thử thách'), 'Xếp toa tàu · <span class="han">' + esc(tenMau(t.np)) + '</span>',
       'Bấm thẻ chữ để nối toa theo thứ tự · bấm toa để gỡ',
-      `<div class="tau-wrap"><div class="chuyen"><small>Chuyến ${c + 1}/${ds.length}</small>“${esc(x.vi)}”${(x.sao || []).length ? `<span class="tau-sao" title="Từ tự học ở nhà">☆ ${x.sao.length} từ tự học</span>` : ''}</div>
+      `<div class="tau-wrap${anPyTau ? ' an-py' : ''}"><div class="chuyen"><small>Chuyến ${c + 1}/${ds.length}</small>“${esc(x.vi)}”${(x.sao || []).length ? `<span class="tau-sao" title="Từ tự học ở nhà">☆ ${x.sao.length} từ tự học</span>` : ''}</div>
         <div class="duong-ray" id="ray"><div class="doan-tau vao" id="dt">${toa.map((_, j) => `<button class="toa" data-j="${j}"></button>`).join('')}<span class="dau-may">${DAU_MAY}</span></div></div>
         <div class="kho-toa" id="kt">${xao.map((o, j) => `<button data-j="${j}" style="${gioNgauNhien()}">${esc(o.s)}</button>`).join('')}</div>
-        <div class="hang-nut" style="justify-content:center"><button class="nut" id="xep-lai">↺ Xếp lại</button><button class="nut" id="goi-y">💡 Gợi ý</button>
+        <div class="hang-nut" style="justify-content:center"><button class="nut" id="xep-lai">↺ Xếp lại</button><button class="nut" id="goi-y">💡 Gợi ý</button><button class="nut" id="an-pyk" title="Ẩn / hiện phiên âm (phím P)"></button>
           <button class="nut chinh" id="tiep">${c < ds.length - 1 ? 'Chuyến tiếp →' : 'Làm lại từ chuyến 1'}</button></div>
         <div class="ket-tau" id="kq"></div></div>`);
     const veToa = () => {
@@ -1892,7 +1896,7 @@ function xepTau(t, k) {
         if (ok) {
           $$('.toa').forEach(b => { b.classList.add('dung'); if ((x.sao || []).some(t => b.textContent.includes(t.w))) b.classList.add('tu-hoc'); });
           const cuoi = /[。？！?!…]$/.test(dung[n - 1]) ? '' : '。';
-          $('#kq').innerHTML = `<div class="han">✅ ${esc(dung.join(''))}${cuoi}</div><div class="py">${esc(x.py)}</div>${(x.sao || []).length ? `<div class="sao-tau">${x.sao.map(t => `<span><b class="han">☆ ${esc(t.w)}</b> ${esc(t.py)} · ${esc(t.nghia)}</span>`).join('')}</div>` : ''}<div style="font-size:13px;color:var(--muc-phu);margin-top:2px">Bấm “Chuyến tiếp” — tàu phun khói chạy đi 🚂💨</div>`;
+          $('#kq').innerHTML = `<div class="han">✅ ${esc(dung.join(''))}${cuoi}</div><div class="py">${esc(x.py)}</div>${(x.sao || []).length ? `<div class="sao-tau">${x.sao.map(t => `<span><b class="han">☆ ${esc(t.w)}</b><span class="py"> ${esc(t.py)} ·</span> ${esc(t.nghia)}</span>`).join('')}</div>` : ''}<div style="font-size:13px;color:var(--muc-phu);margin-top:2px">Bấm “Chuyến tiếp” — tàu phun khói chạy đi 🚂💨</div>`;
           doc(dung.join('')); sao('tau' + k + '-' + c, 1, $('#dt'));
           phunKhoi(6); $('#tiep').classList.add('bat');
         } else {
@@ -1904,6 +1908,8 @@ function xepTau(t, k) {
     $$('#kt button').forEach(b => b.onclick = () => { const j = +b.dataset.j; const o = toa.indexOf(null); if (o < 0 || toa.includes(j)) return; toa[o] = j; veToa(); });
     $$('.toa').forEach((b, j) => b.onclick = () => { if ($('#dt').classList.contains('chay') || $$('.toa.dung').length === n) return; toa[j] = null; veToa(); });
     $('#xep-lai').onclick = () => { toa.fill(null); veToa(); };
+    const bp = $('#an-pyk'), vePy = () => { $('.tau-wrap').classList.toggle('an-py', anPyTau); bp.classList.toggle('bat', anPyTau); bp.textContent = anPyTau ? '🔤 Hiện phiên âm' : '🔤 Ẩn phiên âm'; };
+    bp.onclick = () => { anPyTau = !anPyTau; luuPyTau(); vePy(); }; vePy();
     $('#goi-y').onclick = () => { const o = toa.findIndex((v, j) => v == null || xao[v].s !== dung[j]); if (o < 0) return;
       const src = xao.findIndex((q, j) => q.s === dung[o] && !toa.includes(j)); if (toa[o] != null) toa[o] = null;
       if (src >= 0) { const cu = toa.indexOf(src); if (cu >= 0) toa[cu] = null; toa[o] = src; } veToa(); };
@@ -2068,6 +2074,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); sang(S.i - 1); }
   else if (e.key === 'f' || e.key === 'F') $('#toan-man').click();
   else if (e.key === 'g' || e.key === 'G') batDS();
+  else if ((e.key === 'p' || e.key === 'P') && $('#an-pyk')) $('#an-pyk').click();   /* TAU-PY-2612 */
   else if (e.key === 'Escape') { dongLop(); dongDS(); }
 });
 /* ══ MÈO tự vẽ (nét mảnh, trắng đốm) cho giao diện ca-rô ══ */
